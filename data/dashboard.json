@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "project": "엄지푸드 쿠팡윙 위탁판매",
+    "subtitle": "수급처 단가 분석 → 등록 → 주문·발주 → 배송·후기까지 한 줄 파이프라인",
+    "updatedAt": "2026-11-30T10:55:00Z",
+    "updatedLabel": "2026-11-30 19:55 (KST)",
+    "currentStage": 1,
+    "privacyNote": "이 페이지는 공개 주소로 열리는 요약 대시보드입니다. 수급처 단가 원본, 연락처, 계좌, 판매자 계정 정보, 내부 문서 링크는 의도적으로 넣지 않았습니다. 수치가 필요한 상세 자료는 케이에게 요청하세요.",
+    "dataFile": "data/dashboard.json"
+  },
+  "stats": [
+    { "label": "현재 단계", "value": "1 / 5", "hint": "1단계 진행 중" },
+    { "label": "수급처 자료", "value": "5 / 5", "hint": "신규 5건 모두 확보" },
+    { "label": "검토 후보", "value": "—", "hint": "1단계 분석 후 산출" },
+    { "label": "확인 대기", "value": "5", "hint": "준오님 결정 필요" }
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "title": "수급처 단가표·발주규정 분석 & 12월 트렌드 조사",
+      "status": "in_progress",
+      "progress": 35,
+      "summary": "신규 수급처 5건의 위탁단가표를 품목 단위로 펴고, 발주·CS 규정과 12월 수요 신호를 함께 정리합니다.",
+      "tasks": [
+        { "label": "신규 수급처 5건 단가표·리스트 확보", "state": "done" },
+        { "label": "위탁단가표 구조 파악 및 상품 목록 추출 (1,565개 상품행)", "state": "doing" },
+        { "label": "발주·교환·반품 규정 정리 (수급처별 마감·최소수량)", "state": "todo" },
+        { "label": "12월 시즌 수요 품목 트렌드 조사", "state": "doing" }
+      ],
+      "output": "품목별 위탁단가 마스터 표 + 12월 유망 품목 후보 리스트"
+    },
+    {
+      "id": 2,
+      "title": "마진·쿠팡 가격경쟁력 필터 및 등록 후보 확정",
+      "status": "waiting",
+      "progress": 0,
+      "summary": "위탁단가 + 쿠팡 수수료 + 배송비 + 반품 리스크를 반영해 남는 품목만 남기고, 쿠팡 기존 등록 상품과 가격을 비교합니다.",
+      "tasks": [
+        { "label": "마진 계산식 확정 (수수료·배송비·반품 리스크 반영률)", "state": "todo" },
+        { "label": "쿠팡 동일·유사 상품 판매가 수집", "state": "todo" },
+        { "label": "경쟁력 필터 적용 (마진 하한선 + 최저가 대비)", "state": "todo" },
+        { "label": "등록 후보 1차 확정 → 준오님 승인", "state": "todo" }
+      ],
+      "output": "등록 후보 품목 리스트 (마진·경쟁력 근거 포함)"
+    },
+    {
+      "id": 3,
+      "title": "기존 쿠팡윙 상세페이지 분석 & 썸네일·상세페이지 제작",
+      "status": "waiting",
+      "progress": 0,
+      "summary": "이미 운영 중인 엄지푸드 상품의 톤·구성을 기준으로 삼아 후보 품목용 이미지 세트를 만듭니다.",
+      "tasks": [
+        { "label": "기존 엄지푸드 상세페이지 톤·강조 포인트 분석", "state": "todo" },
+        { "label": "썸네일 규격·문구 템플릿 정리", "state": "todo" },
+        { "label": "상세페이지 템플릿 제작", "state": "todo" },
+        { "label": "후보 품목별 썸네일·상세페이지 세트 제작", "state": "todo" }
+      ],
+      "output": "품목별 썸네일 + 상세페이지 세트"
+    },
+    {
+      "id": 4,
+      "title": "쿠팡윙 상품 등록 & 판매가 세팅",
+      "status": "waiting",
+      "progress": 0,
+      "summary": "승인된 후보를 쿠팡윙 등록 양식에 맞춰 올리고 판매가·배송비를 세팅합니다.",
+      "tasks": [
+        { "label": "등록 양식·카테고리 코드 매핑", "state": "todo" },
+        { "label": "판매가·배송비 정책 적용", "state": "todo" },
+        { "label": "쿠팡윙 등록 (승인 후 실행)", "state": "todo" },
+        { "label": "등록 결과 검수 (노출·가격·재고)", "state": "todo" }
+      ],
+      "output": "쿠팡윙에 노출되는 신규 상품"
+    },
+    {
+      "id": 5,
+      "title": "주문·수급처 발주(승인 큐)·배송·후기 응대 파이프라인",
+      "status": "waiting",
+      "progress": 0,
+      "summary": "판매 이후 루프를 자동화합니다. 돈이 나가는 발주·결제는 준오님 승인 큐를 거쳐 실행합니다.",
+      "tasks": [
+        { "label": "주문 수집 루프 (신규 주문 감지)", "state": "todo" },
+        { "label": "수급처 발주서 자동 생성 + 승인 큐", "state": "todo" },
+        { "label": "송장 입력·배송 추적", "state": "todo" },
+        { "label": "후기·문의 응대 초안 자동화", "state": "todo" }
+      ],
+      "output": "주문 → 발주 → 배송 → 후기까지 도는 운영 루프"
+    }
+  ],
+  "sources": {
+    "targetsTitle": "신규 수급처 자료 (확보 대상 5건)",
+    "targets": [
+      {
+        "name": "新 위탁단가_셀러용",
+        "type": "sheet",
+        "supplier": "산지이음",
+        "received": "2026-11-30",
+        "analysis": "원자료 추출 완료 · 1,565개 상품행 파싱",
+        "state": "parsed"
+      },
+      {
+        "name": "품목리스트",
+        "type": "sheet",
+        "supplier": "신규 공급처",
+        "received": "2026-11-30",
+        "analysis": "확보 · 분석 전",
+        "state": "received"
+      },
+      {
+        "name": "B2B 상품 단가 공급표/이미지",
+        "type": "sheet",
+        "supplier": "신규 공급처",
+        "received": "2026-11-30",
+        "analysis": "확보 · 분석 전",
+        "state": "received"
+      },
+      {
+        "name": "팡이유통 상품 리스트",
+        "type": "sheet",
+        "supplier": "팡이유통",
+        "received": "2026-11-30",
+        "analysis": "확보 · 분석 전",
+        "state": "received"
+      },
+      {
+        "name": "◆위탁 공개용 견적서◆",
+        "type": "sheet",
+        "supplier": "신규 공급처",
+        "received": "2026-11-27",
+        "analysis": "확보 · 분석 전",
+        "state": "received"
+      }
+    ],
+    "existing": [
+      {
+        "name": "산지이음 위탁 견적",
+        "type": "sheet",
+        "supplier": "산지이음",
+        "received": "2026-11-30",
+        "analysis": "新 위탁단가_셀러용으로 통합 관리",
+        "state": "parsed"
+      },
+      {
+        "name": "발주가이드",
+        "type": "pdf",
+        "supplier": "마루채움",
+        "received": "2025-02-25",
+        "analysis": "확보 · 발주 조건 정리 전",
+        "state": "received"
+      },
+      {
+        "name": "CS규정 (교환·반품·응대)",
+        "type": "doc",
+        "supplier": "마루채움",
+        "received": "—",
+        "analysis": "파일 단위 위치 확인 필요 (자료 묶음 내 포함 여부 확인 중)",
+        "state": "check"
+      },
+      {
+        "name": "마루채움 상세페이지 자료",
+        "type": "folder",
+        "supplier": "마루채움",
+        "received": "2025-04-09",
+        "analysis": "확보 · 상세페이지 벤치마크용",
+        "state": "received"
+      }
+    ]
+  },
+  "candidates": {
+    "status": "pending",
+    "note": "1단계 산출물(품목별 단가 마스터)이 나오면 이 표에 자동 반영됩니다. 지금은 표 구조만 잡아 둔 상태이고, 아래 '샘플 행'은 화면 확인용 가짜 숫자입니다.",
+    "columns": [
+      { "key": "name", "label": "품목", "type": "text" },
+      { "key": "category", "label": "카테고리", "type": "text" },
+      { "key": "wholesale", "label": "위탁단가", "type": "won" },
+      { "key": "price", "label": "판매가", "type": "won" },
+      { "key": "margin", "label": "건당 마진", "type": "won" },
+      { "key": "marginPct", "label": "마진율", "type": "pct" },
+      { "key": "rivalLow", "label": "경쟁 최저가", "type": "won" },
+      { "key": "comp", "label": "가격 경쟁력", "type": "chip" },
+      { "key": "verdict", "label": "판정", "type": "chip" }
+    ],
+    "rows": [],
+    "sampleRows": [
+      { "name": "[샘플] 제주 감귤 5kg", "category": "과일", "wholesale": 9800, "price": 15900, "margin": 1851, "marginPct": 11.6, "rivalLow": 14900, "comp": "보통", "verdict": "검토", "sample": true },
+      { "name": "[샘플] 성주 참외 3kg", "category": "과일", "wholesale": 11200, "price": 18900, "margin": 3121, "marginPct": 16.5, "rivalLow": 17500, "comp": "우위", "verdict": "후보", "sample": true },
+      { "name": "[샘플] 완도 전복 1kg", "category": "수산", "wholesale": 24000, "price": 35900, "margin": 4951, "marginPct": 13.8, "rivalLow": 33900, "comp": "열위", "verdict": "보류", "sample": true },
+      { "name": "[샘플] 대추방울토마토 2kg", "category": "채소", "wholesale": 7600, "price": 12900, "margin": 1381, "marginPct": 10.7, "rivalLow": 11900, "comp": "열위", "verdict": "보류", "sample": true }
+    ]
+  },
+  "approvals": [
+    {
+      "id": "A1",
+      "title": "쿠팡윙 판매자 계정 연동",
+      "detail": "자동 등록·주문 수집을 붙이려면 엄지푸드 판매자 계정 로그인 세션이 필요합니다. 연동 방식(케이가 직접 로그인 / 준오님이 로그인 후 세션 유지)을 정해 주세요.",
+      "priority": "높음",
+      "status": "대기"
+    },
+    {
+      "id": "A2",
+      "title": "등록 후보 품목 1차 승인",
+      "detail": "2단계 필터 결과가 나오면 후보 리스트를 올립니다. 쿠팡윙 등록 전에 준오님 승인이 필요합니다.",
+      "priority": "높음",
+      "status": "대기"
+    },
+    {
+      "id": "A3",
+      "title": "발주·결제 승인 방식",
+      "detail": "돈이 나가는 단계는 자동 실행하지 않고 승인 큐에 쌓는 원칙으로 잡았습니다. 건별 승인 / 금액 상한 이하 자동 승인 중 어느 쪽으로 할지 정해 주세요.",
+      "priority": "보통",
+      "status": "대기"
+    },
+    {
+      "id": "A4",
+      "title": "마진 기준선 확정",
+      "detail": "최소 마진율과 반품 리스크 반영률(반품률 가정치)을 정하면 2단계 필터를 바로 돌릴 수 있습니다.",
+      "priority": "보통",
+      "status": "대기"
+    },
+    {
+      "id": "A5",
+      "title": "썸네일·상세페이지 톤 기준",
+      "detail": "기존 엄지푸드 등록 상품의 스타일을 기준으로 삼는다는 원칙은 정해져 있습니다. 강조 포인트(가격/산지/사이즈) 우선순위만 확인해 주세요.",
+      "priority": "낮음",
+      "status": "대기"
+    }
+  ],
+  "logs": [
+    { "at": "2026-11-30 19:55", "title": "진행상황 대시보드 1차 배포", "detail": "5단계 파이프라인·수급처 자료 현황·후보 표·승인 큐 화면 구성", "type": "build" },
+    { "at": "2026-11-30 19:54", "title": "위탁단가표 원자료 파싱", "detail": "新 위탁단가_셀러용 원자료에서 상품 1,565행 추출 (탭 13개: MD추천·수입과일·국산과일·농산물·수산물·축산물·가공/반찬/김치/밀키트·선물세트 등)", "type": "data" },
+    { "at": "2026-11-30 19:46", "title": "팡이유통 상품 리스트 갱신 확인", "detail": "드라이브 공유본 최종 갱신", "type": "data" },
+    { "at": "2026-11-30 19:11", "title": "B2B 상품 단가 공급표/이미지 갱신 확인", "detail": "드라이브 공유본 최종 갱신", "type": "data" },
+    { "at": "2026-11-30 17:08", "title": "新 위탁단가_셀러용 갱신 확인", "detail": "산지이음 셀러용 단가표 최신본", "type": "data" },
+    { "at": "2026-11-30 13:25", "title": "품목리스트 공유 확인", "detail": "신규 공급처 품목리스트 수신", "type": "data" },
+    { "at": "2026-11-30 07:00", "title": "작업 우선순위 확정", "detail": "엄지푸드 → 데이터센터 수전 → 리멤버 명함 순으로 진행, 케이와 분담", "type": "plan" },
+    { "at": "2026-11-27 10:42", "title": "◆위탁 공개용 견적서◆ 공유 확인", "detail": "신규 공급처 위탁 견적서 수신", "type": "data" }
+  ]
+}
