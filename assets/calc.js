@@ -36,7 +36,7 @@
 
       var fee = Math.round(price * feePct / 100);
       var cs = Math.round(price * csPct / 100);
-      var cost = costOf(item, cfg);
+      var cost = Math.round(costOf(item, cfg));
       var margin = price - cost - fee - cs;
       var marginPct = price > 0 ? (margin / price) * 100 : 0;
 
@@ -54,7 +54,7 @@
       var target = num(cfg.targetMarginPct, 15);
       var denom = 1 - (feePct + csPct + target) / 100;
       if (denom <= 0.01) return null;
-      return roundWon(costOf(item, cfg) / denom);
+      return roundWon(Math.round(costOf(item, cfg)) / denom);
     },
 
     /** 경쟁 최저가 대비 위치 */

@@ -77,7 +77,7 @@
       ship: pick(cfg.ship, 0),
       feePct: pick(cfg.feePct, 11),
       csPct: pick(cfg.csPct, 1.5),
-      price: pick(first.price, 0),
+      price: 0,
       target: pick(cfg.targetMarginPct, 15)
     };
   }
