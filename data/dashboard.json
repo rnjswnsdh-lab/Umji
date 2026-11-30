@@ -24,13 +24,34 @@
       "progress": 100,
       "summary": "수급처 5건 단가표에서 상품 2,646행(산지이음 1,565 + 과일특화 공급사 1,081)을 펴고, 발주·CS 규정 4곳과 쿠팡 실판매가 7개 품목군·12월 수요 신호를 정리했습니다. 산출물은 보고서·마진 비교표·운영규정 정리 3건입니다.",
       "tasks": [
-        { "label": "신규 수급처 5건 단가표·리스트 확보", "state": "done" },
-        { "label": "위탁단가표 구조 파악 및 상품 목록 추출 (2,646개 상품행)", "state": "done" },
-        { "label": "발주·교환·반품 규정 정리 (수급처 4곳 마감·배송비·CS 기한)", "state": "done" },
-        { "label": "12월 시즌 수요 품목 트렌드 조사 (감귤·딸기·만감류)", "state": "done" },
-        { "label": "쿠팡 실판매가·리뷰수 실측 (7개 품목군)", "state": "done" },
-        { "label": "유망품목 마진 비교표·1단계 보고서 작성", "state": "done" },
-        { "label": "판매가·마진 컨트롤 도구 준비 (대시보드 계산기)", "state": "done" }
+        {
+          "label": "신규 수급처 5건 단가표·리스트 확보",
+          "state": "done"
+        },
+        {
+          "label": "위탁단가표 구조 파악 및 상품 목록 추출 (2,646개 상품행)",
+          "state": "done"
+        },
+        {
+          "label": "발주·교환·반품 규정 정리 (수급처 4곳 마감·배송비·CS 기한)",
+          "state": "done"
+        },
+        {
+          "label": "12월 시즌 수요 품목 트렌드 조사 (감귤·딸기·만감류)",
+          "state": "done"
+        },
+        {
+          "label": "쿠팡 실판매가·리뷰수 실측 (7개 품목군)",
+          "state": "done"
+        },
+        {
+          "label": "유망품목 마진 비교표·1단계 보고서 작성",
+          "state": "done"
+        },
+        {
+          "label": "판매가·마진 컨트롤 도구 준비 (대시보드 계산기)",
+          "state": "done"
+        }
       ],
       "output": "1단계 보고서 + 12월 유망품목 마진 비교표(4시트) + 수급처 운영규정 정리"
     },
@@ -41,11 +62,26 @@
       "progress": 30,
       "summary": "실측 TOP10에 쿠팡 최저가를 붙여 마진·경쟁력을 계산했습니다. 배송비 4,000원이 별도로 붙는 라인은 저단가 품목에서 원가가 역전되므로, 무료배송 라인 중심으로 후보를 좁히는 중입니다. 남은 일은 배송비 조건 확정과 TOP5 판매가 승인입니다.",
       "tasks": [
-        { "label": "마진 계산식 확정 (수수료 11.66% · CS 2% · 배송비 반영)", "state": "done" },
-        { "label": "쿠팡 동일·유사 상품 판매가 수집 (7개 품목군 실측)", "state": "done" },
-        { "label": "경쟁력 필터 적용 (마진 하한 12% + 동급 최저가 대비)", "state": "doing" },
-        { "label": "공급사 배송비 조건 확정 (4,000원 별도 여부)", "state": "todo" },
-        { "label": "등록 후보 TOP5 확정 → 준오님 승인", "state": "todo" }
+        {
+          "label": "마진 계산식 확정 (수수료 11.66% · CS 2% · 배송비 반영)",
+          "state": "done"
+        },
+        {
+          "label": "쿠팡 동일·유사 상품 판매가 수집 (7개 품목군 실측)",
+          "state": "done"
+        },
+        {
+          "label": "경쟁력 필터 적용 (마진 하한 12% + 동급 최저가 대비)",
+          "state": "doing"
+        },
+        {
+          "label": "공급사 배송비 조건 확정 (4,000원 별도 여부)",
+          "state": "todo"
+        },
+        {
+          "label": "등록 후보 TOP5 확정 → 준오님 승인",
+          "state": "todo"
+        }
       ],
       "output": "등록 후보 품목 리스트 (마진·경쟁력 근거 포함)"
     },
@@ -56,10 +92,22 @@
       "progress": 0,
       "summary": "이미 운영 중인 엄지푸드 상품의 톤·구성을 기준으로 삼아 후보 품목용 이미지 세트를 만듭니다. 시안 확인·수정 요청·승인은 '콘텐츠' 탭에서 합니다.",
       "tasks": [
-        { "label": "기존 엄지푸드 상세페이지 톤·강조 포인트 분석", "state": "todo" },
-        { "label": "썸네일 규격·문구 템플릿 정리", "state": "todo" },
-        { "label": "상세페이지 템플릿 제작", "state": "todo" },
-        { "label": "후보 품목별 썸네일·상세페이지 세트 제작", "state": "todo" }
+        {
+          "label": "기존 엄지푸드 상세페이지 톤·강조 포인트 분석",
+          "state": "todo"
+        },
+        {
+          "label": "썸네일 규격·문구 템플릿 정리",
+          "state": "todo"
+        },
+        {
+          "label": "상세페이지 템플릿 제작",
+          "state": "todo"
+        },
+        {
+          "label": "후보 품목별 썸네일·상세페이지 세트 제작",
+          "state": "todo"
+        }
       ],
       "output": "품목별 썸네일 + 상세페이지 세트"
     },
@@ -70,10 +118,22 @@
       "progress": 0,
       "summary": "승인된 후보를 쿠팡윙 등록 양식에 맞춰 올리고 판매가·배송비를 세팅합니다. 등록 체크리스트는 '쿠팡윙 등록' 탭입니다.",
       "tasks": [
-        { "label": "등록 양식·카테고리 코드 매핑", "state": "todo" },
-        { "label": "판매가·배송비 정책 적용", "state": "todo" },
-        { "label": "쿠팡윙 등록 (승인 후 실행)", "state": "todo" },
-        { "label": "등록 결과 검수 (노출·가격·재고)", "state": "todo" }
+        {
+          "label": "등록 양식·카테고리 코드 매핑",
+          "state": "todo"
+        },
+        {
+          "label": "판매가·배송비 정책 적용",
+          "state": "todo"
+        },
+        {
+          "label": "쿠팡윙 등록 (승인 후 실행)",
+          "state": "todo"
+        },
+        {
+          "label": "등록 결과 검수 (노출·가격·재고)",
+          "state": "todo"
+        }
       ],
       "output": "쿠팡윙에 노출되는 신규 상품"
     },
@@ -84,10 +144,22 @@
       "progress": 0,
       "summary": "판매 이후 루프를 자동화합니다. 돈이 나가는 발주·결제는 준오님 승인 큐를 거쳐 실행하며, 승인은 '발주·결제' 탭에서 합니다.",
       "tasks": [
-        { "label": "주문 수집 루프 (신규 주문 감지)", "state": "todo" },
-        { "label": "수급처 발주서 자동 생성 + 승인 큐", "state": "todo" },
-        { "label": "송장 입력·배송 추적", "state": "todo" },
-        { "label": "후기·문의 응대 초안 자동화", "state": "todo" }
+        {
+          "label": "주문 수집 루프 (신규 주문 감지)",
+          "state": "todo"
+        },
+        {
+          "label": "수급처 발주서 자동 생성 + 승인 큐",
+          "state": "todo"
+        },
+        {
+          "label": "송장 입력·배송 추적",
+          "state": "todo"
+        },
+        {
+          "label": "후기·문의 응대 초안 자동화",
+          "state": "todo"
+        }
       ],
       "output": "주문 → 발주 → 배송 → 후기까지 도는 운영 루프"
     }
@@ -95,17 +167,80 @@
   "sources": {
     "targetsTitle": "신규 수급처 자료 (확보 5건 · 1단계 전량 분석)",
     "targets": [
-      { "name": "新 위탁단가_셀러용", "type": "sheet", "supplier": "공급사 S (산지형)", "received": "2026-11-30", "analysis": "1,565개 상품행 파싱 · 발주·CS 규정·예약발송 캘린더 확보", "state": "parsed" },
-      { "name": "품목리스트", "type": "sheet", "supplier": "공급사 S (산지형)", "received": "2026-11-30", "analysis": "옵션 단위 리스트 확인 · 운영 조건 없음", "state": "parsed" },
-      { "name": "B2B 상품 단가 공급표/이미지", "type": "sheet", "supplier": "공급사 G (과일그로브)", "received": "2026-11-30", "analysis": "과일·농산물 단가 확인 · 배송비 조건(수산·축산 제외 무료) 확보", "state": "parsed" },
-      { "name": "팡이유통 상품 리스트", "type": "sheet", "supplier": "공급사 P (과일특화)", "received": "2026-11-30", "analysis": "과일 1,081행 파싱 · TOP10 후보 전량 이 라인 · 배송비 표기 없음(미확인)", "state": "parsed" },
-      { "name": "◆위탁 공개용 견적서◆", "type": "sheet", "supplier": "공급사 S (산지형)", "received": "2026-11-27", "analysis": "발주·CS 규정 원문 확보 · 셀러용 단가표와 동일 라인으로 통합 관리", "state": "parsed" }
+      {
+        "name": "新 위탁단가_셀러용",
+        "type": "sheet",
+        "supplier": "공급사 S (산지형)",
+        "received": "2026-11-30",
+        "analysis": "1,565개 상품행 파싱 · 발주·CS 규정·예약발송 캘린더 확보",
+        "state": "parsed"
+      },
+      {
+        "name": "품목리스트",
+        "type": "sheet",
+        "supplier": "공급사 S (산지형)",
+        "received": "2026-11-30",
+        "analysis": "옵션 단위 리스트 확인 · 운영 조건 없음",
+        "state": "parsed"
+      },
+      {
+        "name": "B2B 상품 단가 공급표/이미지",
+        "type": "sheet",
+        "supplier": "공급사 G (과일그로브)",
+        "received": "2026-11-30",
+        "analysis": "과일·농산물 단가 확인 · 배송비 조건(수산·축산 제외 무료) 확보",
+        "state": "parsed"
+      },
+      {
+        "name": "팡이유통 상품 리스트",
+        "type": "sheet",
+        "supplier": "공급사 P (과일특화)",
+        "received": "2026-11-30",
+        "analysis": "과일 1,081행 파싱 · TOP10 후보 전량 이 라인 · 배송비 표기 없음(미확인)",
+        "state": "parsed"
+      },
+      {
+        "name": "◆위탁 공개용 견적서◆",
+        "type": "sheet",
+        "supplier": "공급사 S (산지형)",
+        "received": "2026-11-27",
+        "analysis": "발주·CS 규정 원문 확보 · 셀러용 단가표와 동일 라인으로 통합 관리",
+        "state": "parsed"
+      }
     ],
     "existing": [
-      { "name": "산지이음 위탁 견적", "type": "sheet", "supplier": "공급사 S (산지형)", "received": "2026-11-30", "analysis": "新 위탁단가_셀러용으로 통합 관리", "state": "parsed" },
-      { "name": "발주가이드", "type": "pdf", "supplier": "공급사 M (마루채움)", "received": "2025-02-25", "analysis": "발주 절차·예치금 결제·사진자료 다운로드 위치 확인", "state": "parsed" },
-      { "name": "CS규정 (교환·반품·응대)", "type": "doc", "supplier": "공급사 M (마루채움)", "received": "—", "analysis": "별도 규정 문서 없이 건별 문의 방식 → 판매자 CS 기준은 가장 짧은 24시간으로 통일", "state": "parsed" },
-      { "name": "마루채움 상세페이지 자료", "type": "folder", "supplier": "공급사 M (마루채움)", "received": "2025-04-09", "analysis": "확보 · 상세페이지 벤치마크용", "state": "received" }
+      {
+        "name": "산지이음 위탁 견적",
+        "type": "sheet",
+        "supplier": "공급사 S (산지형)",
+        "received": "2026-11-30",
+        "analysis": "新 위탁단가_셀러용으로 통합 관리",
+        "state": "parsed"
+      },
+      {
+        "name": "발주가이드",
+        "type": "pdf",
+        "supplier": "공급사 M (마루채움)",
+        "received": "2025-02-25",
+        "analysis": "발주 절차·예치금 결제·사진자료 다운로드 위치 확인",
+        "state": "parsed"
+      },
+      {
+        "name": "CS규정 (교환·반품·응대)",
+        "type": "doc",
+        "supplier": "공급사 M (마루채움)",
+        "received": "—",
+        "analysis": "별도 규정 문서 없이 건별 문의 방식 → 판매자 CS 기준은 가장 짧은 24시간으로 통일",
+        "state": "parsed"
+      },
+      {
+        "name": "마루채움 상세페이지 자료",
+        "type": "folder",
+        "supplier": "공급사 M (마루채움)",
+        "received": "2025-04-09",
+        "analysis": "확보 · 상세페이지 벤치마크용",
+        "state": "received"
+      }
     ]
   },
   "items": [
@@ -123,8 +258,26 @@
       "priceStatus": "draft",
       "priceConfirmedAt": null,
       "memo": "1순위 후보. 쿠팡 실측 13,590~20,300원(동급 로얄과). 배송비 무료 가정 — 4,000원 별도 시 마진 39.6%→약 15%.",
-      "content": { "status": "todo", "note": "", "updatedAt": null, "thumbUrl": null, "detailUrl": null },
-      "listing": { "status": "todo", "category": "과일 > 감귤", "shipping": "무료배송", "checks": { "category": false, "price": false, "shipping": false, "thumb": false, "detail": false }, "registeredAt": null }
+      "content": {
+        "status": "todo",
+        "note": "",
+        "updatedAt": null,
+        "thumbUrl": null,
+        "detailUrl": null
+      },
+      "listing": {
+        "status": "todo",
+        "category": "과일 > 감귤",
+        "shipping": "무료배송",
+        "checks": {
+          "category": false,
+          "price": false,
+          "shipping": false,
+          "thumb": false,
+          "detail": false
+        },
+        "registeredAt": null
+      }
     },
     {
       "id": "P2",
@@ -140,8 +293,26 @@
       "priceStatus": "draft",
       "priceConfirmedAt": null,
       "memo": "쿠팡 실측 12,800~16,900원. 7,400~8,900원대는 쿠폰·타임특가·랜덤과라 동급 비교에서 제외.",
-      "content": { "status": "todo", "note": "", "updatedAt": null, "thumbUrl": null, "detailUrl": null },
-      "listing": { "status": "todo", "category": "과일 > 감귤", "shipping": "무료배송", "checks": { "category": false, "price": false, "shipping": false, "thumb": false, "detail": false }, "registeredAt": null }
+      "content": {
+        "status": "todo",
+        "note": "",
+        "updatedAt": null,
+        "thumbUrl": null,
+        "detailUrl": null
+      },
+      "listing": {
+        "status": "todo",
+        "category": "과일 > 감귤",
+        "shipping": "무료배송",
+        "checks": {
+          "category": false,
+          "price": false,
+          "shipping": false,
+          "thumb": false,
+          "detail": false
+        },
+        "registeredAt": null
+      }
     },
     {
       "id": "P3",
@@ -157,8 +328,26 @@
       "priceStatus": "draft",
       "priceConfirmedAt": null,
       "memo": "쿠팡 실측 10,900~18,900원. 12월 감귤 도매 반입 1위(48,785톤) — 10kg 대용량 롱테일 키워드로 접근.",
-      "content": { "status": "todo", "note": "", "updatedAt": null, "thumbUrl": null, "detailUrl": null },
-      "listing": { "status": "todo", "category": "과일 > 감귤", "shipping": "무료배송", "checks": { "category": false, "price": false, "shipping": false, "thumb": false, "detail": false }, "registeredAt": null }
+      "content": {
+        "status": "todo",
+        "note": "",
+        "updatedAt": null,
+        "thumbUrl": null,
+        "detailUrl": null
+      },
+      "listing": {
+        "status": "todo",
+        "category": "과일 > 감귤",
+        "shipping": "무료배송",
+        "checks": {
+          "category": false,
+          "price": false,
+          "shipping": false,
+          "thumb": false,
+          "detail": false
+        },
+        "registeredAt": null
+      }
     },
     {
       "id": "P4",
@@ -174,8 +363,26 @@
       "priceStatus": "draft",
       "priceConfirmedAt": null,
       "memo": "쿠팡 실측 26,500~33,900원 — 시세 하한에서도 마진이 남는 유일한 딸기 규격. 출하량 +4%·경락 −18.6%라 회전 중심.",
-      "content": { "status": "todo", "note": "", "updatedAt": null, "thumbUrl": null, "detailUrl": null },
-      "listing": { "status": "todo", "category": "과일 > 딸기", "shipping": "무료배송", "checks": { "category": false, "price": false, "shipping": false, "thumb": false, "detail": false }, "registeredAt": null }
+      "content": {
+        "status": "todo",
+        "note": "",
+        "updatedAt": null,
+        "thumbUrl": null,
+        "detailUrl": null
+      },
+      "listing": {
+        "status": "todo",
+        "category": "과일 > 딸기",
+        "shipping": "무료배송",
+        "checks": {
+          "category": false,
+          "price": false,
+          "shipping": false,
+          "thumb": false,
+          "detail": false
+        },
+        "registeredAt": null
+      }
     },
     {
       "id": "P5",
@@ -191,8 +398,26 @@
       "priceStatus": "draft",
       "priceConfirmedAt": null,
       "memo": "쿠팡 실측 16,900~20,500원. 같은 품목 로얄과(공급 14,500)보다 가정용 라인이 원가·마진 모두 유리.",
-      "content": { "status": "todo", "note": "", "updatedAt": null, "thumbUrl": null, "detailUrl": null },
-      "listing": { "status": "todo", "category": "과일 > 만감류", "shipping": "무료배송", "checks": { "category": false, "price": false, "shipping": false, "thumb": false, "detail": false }, "registeredAt": null }
+      "content": {
+        "status": "todo",
+        "note": "",
+        "updatedAt": null,
+        "thumbUrl": null,
+        "detailUrl": null
+      },
+      "listing": {
+        "status": "todo",
+        "category": "과일 > 만감류",
+        "shipping": "무료배송",
+        "checks": {
+          "category": false,
+          "price": false,
+          "shipping": false,
+          "thumb": false,
+          "detail": false
+        },
+        "registeredAt": null
+      }
     },
     {
       "id": "P6",
@@ -208,8 +433,26 @@
       "priceStatus": "draft",
       "priceConfirmedAt": null,
       "memo": "쿠팡 실측 13,330~18,990원. 로켓프레시 리뷰 1.8만이 버텨 하한 대응 시 마진 5%까지 축소 — 1kg의 보조 옵션으로만.",
-      "content": { "status": "todo", "note": "", "updatedAt": null, "thumbUrl": null, "detailUrl": null },
-      "listing": { "status": "todo", "category": "과일 > 딸기", "shipping": "무료배송", "checks": { "category": false, "price": false, "shipping": false, "thumb": false, "detail": false }, "registeredAt": null }
+      "content": {
+        "status": "todo",
+        "note": "",
+        "updatedAt": null,
+        "thumbUrl": null,
+        "detailUrl": null
+      },
+      "listing": {
+        "status": "todo",
+        "category": "과일 > 딸기",
+        "shipping": "무료배송",
+        "checks": {
+          "category": false,
+          "price": false,
+          "shipping": false,
+          "thumb": false,
+          "detail": false
+        },
+        "registeredAt": null
+      }
     },
     {
       "id": "P7",
@@ -225,8 +468,26 @@
       "priceStatus": "draft",
       "priceConfirmedAt": null,
       "memo": "쿠팡 실측 19,800~27,800원. 12월 배 도매가가 연평균 대비 30% 저렴 — 세척·농협인증 키워드로 구분.",
-      "content": { "status": "todo", "note": "", "updatedAt": null, "thumbUrl": null, "detailUrl": null },
-      "listing": { "status": "todo", "category": "과일 > 사과", "shipping": "무료배송", "checks": { "category": false, "price": false, "shipping": false, "thumb": false, "detail": false }, "registeredAt": null }
+      "content": {
+        "status": "todo",
+        "note": "",
+        "updatedAt": null,
+        "thumbUrl": null,
+        "detailUrl": null
+      },
+      "listing": {
+        "status": "todo",
+        "category": "과일 > 사과",
+        "shipping": "무료배송",
+        "checks": {
+          "category": false,
+          "price": false,
+          "shipping": false,
+          "thumb": false,
+          "detail": false
+        },
+        "registeredAt": null
+      }
     },
     {
       "id": "P8",
@@ -242,8 +503,26 @@
       "priceStatus": "draft",
       "priceConfirmedAt": null,
       "memo": "쿠팡 실측 16,900~20,500원. 로얄과 라인은 5번(가정용)보다 마진이 7%p 낮아 후순위.",
-      "content": { "status": "todo", "note": "", "updatedAt": null, "thumbUrl": null, "detailUrl": null },
-      "listing": { "status": "todo", "category": "과일 > 만감류", "shipping": "무료배송", "checks": { "category": false, "price": false, "shipping": false, "thumb": false, "detail": false }, "registeredAt": null }
+      "content": {
+        "status": "todo",
+        "note": "",
+        "updatedAt": null,
+        "thumbUrl": null,
+        "detailUrl": null
+      },
+      "listing": {
+        "status": "todo",
+        "category": "과일 > 만감류",
+        "shipping": "무료배송",
+        "checks": {
+          "category": false,
+          "price": false,
+          "shipping": false,
+          "thumb": false,
+          "detail": false
+        },
+        "registeredAt": null
+      }
     },
     {
       "id": "P9",
@@ -259,8 +538,26 @@
       "priceStatus": "draft",
       "priceConfirmedAt": null,
       "memo": "1월 시즌 선점 등록 후보. 쿠팡 실측 37,900~48,000원. 후숙 2~3일 안내를 상세페이지에 넣어야 맛 클레임을 막음.",
-      "content": { "status": "todo", "note": "", "updatedAt": null, "thumbUrl": null, "detailUrl": null },
-      "listing": { "status": "todo", "category": "과일 > 만감류", "shipping": "무료배송", "checks": { "category": false, "price": false, "shipping": false, "thumb": false, "detail": false }, "registeredAt": null }
+      "content": {
+        "status": "todo",
+        "note": "",
+        "updatedAt": null,
+        "thumbUrl": null,
+        "detailUrl": null
+      },
+      "listing": {
+        "status": "todo",
+        "category": "과일 > 만감류",
+        "shipping": "무료배송",
+        "checks": {
+          "category": false,
+          "price": false,
+          "shipping": false,
+          "thumb": false,
+          "detail": false
+        },
+        "registeredAt": null
+      }
     },
     {
       "id": "P10",
@@ -276,8 +573,26 @@
       "priceStatus": "draft",
       "priceConfirmedAt": null,
       "memo": "1월 시즌 선점 등록 후보. 쿠팡 실측 24,900~30,800원. 5kg의 진입 옵션으로 3kg을 함께 둠.",
-      "content": { "status": "todo", "note": "", "updatedAt": null, "thumbUrl": null, "detailUrl": null },
-      "listing": { "status": "todo", "category": "과일 > 만감류", "shipping": "무료배송", "checks": { "category": false, "price": false, "shipping": false, "thumb": false, "detail": false }, "registeredAt": null }
+      "content": {
+        "status": "todo",
+        "note": "",
+        "updatedAt": null,
+        "thumbUrl": null,
+        "detailUrl": null
+      },
+      "listing": {
+        "status": "todo",
+        "category": "과일 > 만감류",
+        "shipping": "무료배송",
+        "checks": {
+          "category": false,
+          "price": false,
+          "shipping": false,
+          "thumb": false,
+          "detail": false
+        },
+        "registeredAt": null
+      }
     }
   ],
   "suppliers": [
@@ -348,17 +663,102 @@
     }
   ],
   "logs": [
-    { "at": "2026-11-30 20:15", "title": "1단계 실측 데이터 대시보드 반영", "detail": "1단계 100%·2단계 30% 완료(전체 26%) · [샘플] 4건을 실측 TOP10으로 교체 · 승인 큐 4건 갱신 · main·gh-pages 배포", "type": "build" },
-    { "at": "2026-11-30 19:58", "title": "1단계 분석 완료 (보고서·마진표·운영규정)", "detail": "수급처 4곳 발주·CS 규정 정리, 쿠팡 실판매가 7개 품목군 실측, 12월 유망품목 마진 비교표 4시트 작성", "type": "data" },
-    { "at": "2026-11-30 19:52", "title": "마진 계산 기준을 실측값으로 변경", "detail": "쿠팡 식품 수수료 10.6%+VAT=11.66%, 반품·CS 충당 2%, 배송비는 품목별 반영", "type": "plan" },
-    { "at": "2026-11-30 20:05", "title": "통합 컨트롤 4종 추가", "detail": "마진 계산기·판매가 확정, 콘텐츠 시안 미리보기, 쿠팡윙 등록 체크리스트, 발주·결제 승인 큐", "type": "build" },
-    { "at": "2026-11-30 19:55", "title": "진행상황 대시보드 1차 구축", "detail": "5단계 파이프라인·수급처 자료 현황·승인 큐 화면", "type": "build" },
-    { "at": "2026-11-30 19:54", "title": "위탁단가표 원자료 파싱", "detail": "新 위탁단가_셀러용 원자료에서 상품 1,565행 추출 (탭 13개)", "type": "data" },
-    { "at": "2026-11-30 19:46", "title": "팡이유통 상품 리스트 갱신 확인", "detail": "드라이브 공유본 최종 갱신", "type": "data" },
-    { "at": "2026-11-30 19:11", "title": "B2B 상품 단가 공급표/이미지 갱신 확인", "detail": "드라이브 공유본 최종 갱신", "type": "data" },
-    { "at": "2026-11-30 17:08", "title": "新 위탁단가_셀러용 갱신 확인", "detail": "산지이음 셀러용 단가표 최신본", "type": "data" },
-    { "at": "2026-11-30 13:25", "title": "품목리스트 공유 확인", "detail": "신규 공급처 품목리스트 수신", "type": "data" },
-    { "at": "2026-11-30 07:00", "title": "작업 우선순위 확정", "detail": "엄지푸드 → 데이터센터 수전 → 리멤버 명함 순으로 진행, 케이와 분담", "type": "plan" },
-    { "at": "2026-11-27 10:42", "title": "◆위탁 공개용 견적서◆ 공유 확인", "detail": "신규 공급처 위탁 견적서 수신", "type": "data" }
-  ]
+    {
+      "at": "2026-11-30 20:15",
+      "title": "1단계 실측 데이터 대시보드 반영",
+      "detail": "1단계 100%·2단계 30% 완료(전체 26%) · [샘플] 4건을 실측 TOP10으로 교체 · 승인 큐 4건 갱신 · main·gh-pages 배포",
+      "type": "build"
+    },
+    {
+      "at": "2026-11-30 19:58",
+      "title": "1단계 분석 완료 (보고서·마진표·운영규정)",
+      "detail": "수급처 4곳 발주·CS 규정 정리, 쿠팡 실판매가 7개 품목군 실측, 12월 유망품목 마진 비교표 4시트 작성",
+      "type": "data"
+    },
+    {
+      "at": "2026-11-30 19:52",
+      "title": "마진 계산 기준을 실측값으로 변경",
+      "detail": "쿠팡 식품 수수료 10.6%+VAT=11.66%, 반품·CS 충당 2%, 배송비는 품목별 반영",
+      "type": "plan"
+    },
+    {
+      "at": "2026-11-30 20:05",
+      "title": "통합 컨트롤 4종 추가",
+      "detail": "마진 계산기·판매가 확정, 콘텐츠 시안 미리보기, 쿠팡윙 등록 체크리스트, 발주·결제 승인 큐",
+      "type": "build"
+    },
+    {
+      "at": "2026-11-30 19:55",
+      "title": "진행상황 대시보드 1차 구축",
+      "detail": "5단계 파이프라인·수급처 자료 현황·승인 큐 화면",
+      "type": "build"
+    },
+    {
+      "at": "2026-11-30 19:54",
+      "title": "위탁단가표 원자료 파싱",
+      "detail": "新 위탁단가_셀러용 원자료에서 상품 1,565행 추출 (탭 13개)",
+      "type": "data"
+    },
+    {
+      "at": "2026-11-30 19:46",
+      "title": "팡이유통 상품 리스트 갱신 확인",
+      "detail": "드라이브 공유본 최종 갱신",
+      "type": "data"
+    },
+    {
+      "at": "2026-11-30 19:11",
+      "title": "B2B 상품 단가 공급표/이미지 갱신 확인",
+      "detail": "드라이브 공유본 최종 갱신",
+      "type": "data"
+    },
+    {
+      "at": "2026-11-30 17:08",
+      "title": "新 위탁단가_셀러용 갱신 확인",
+      "detail": "산지이음 셀러용 단가표 최신본",
+      "type": "data"
+    },
+    {
+      "at": "2026-11-30 13:25",
+      "title": "품목리스트 공유 확인",
+      "detail": "신규 공급처 품목리스트 수신",
+      "type": "data"
+    },
+    {
+      "at": "2026-11-30 07:00",
+      "title": "작업 우선순위 확정",
+      "detail": "엄지푸드 → 데이터센터 수전 → 리멤버 명함 순으로 진행, 케이와 분담",
+      "type": "plan"
+    },
+    {
+      "at": "2026-11-27 10:42",
+      "title": "◆위탁 공개용 견적서◆ 공유 확인",
+      "detail": "신규 공급처 위탁 견적서 수신",
+      "type": "data"
+    }
+  ],
+  "ledger": {
+    "purpose": "발주·마진 기록 — 발주 1건이 1행. 쌓인 기록이 곧 경쟁력(가격·반품·취소 패턴)이라 매일 추가한다.",
+    "updatedAt": null,
+    "privateNote": "공급가(supplyCost)·마진액(marginAmount)은 공개 저장소/페이지에 넣지 않는다. 같은 id로 로컬 비공개 파일 work/umjifood/발주기록_비공개.json 에 보관한다.",
+    "fields": [
+      "id",
+      "date",
+      "itemId",
+      "itemName",
+      "supplier",
+      "channel",
+      "qty",
+      "price",
+      "marginPct",
+      "cancelled",
+      "cancelNote",
+      "ship",
+      "note"
+    ],
+    "privateFields": [
+      "supplyCost",
+      "marginAmount"
+    ],
+    "rows": []
+  }
 }
