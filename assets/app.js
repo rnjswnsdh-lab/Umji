@@ -73,11 +73,11 @@
     var first = (Store.get().items || [])[0] || {};
     var pick = function (v, d) { return (v == null || v === '' || isNaN(Number(v))) ? d : Number(v); };
     return {
-      wholesale: pick(first.wholesale, 0),
+      wholesale: 0,
       ship: pick(cfg.ship, 0),
       feePct: pick(cfg.feePct, 11),
       csPct: pick(cfg.csPct, 1.5),
-      price: pick(first.price, 0),
+      price: 0,
       target: pick(cfg.targetMarginPct, 15)
     };
   }
@@ -239,10 +239,10 @@
     return '' +
     '<section class="card">' +
       '<div class="sec-head"><h2>마진 계산기</h2>' +
-        '<p class="sec-sub">위탁공급가 + 택배비 + 쿠팡 수수료 + 반품/CS 충당금 = 원가. 판매가를 바꾸면 마진이 바로 다시 계산됩니다.</p></div>' +
+        '<p class="sec-sub">원가 + 택배비 + 쿠팡 수수료 + 반품/CS 충당금을 빼고 마진을 봅니다. 이 화면은 공개 주소라 위탁공급가를 싣지 않습니다 — 원가는 직접 넣어 계산하세요(값은 이 브라우저에만 남습니다).</p></div>' +
       '<div class="calc">' +
         '<div class="calc-inputs">' +
-          calcField('위탁공급가', 'wholesale', App.calc.wholesale, '원') +
+          calcField('원가(직접 입력)', 'wholesale', App.calc.wholesale, '원') +
           calcField('택배비', 'ship', App.calc.ship, '원') +
           calcField('쿠팡 수수료', 'feePct', App.calc.feePct, '%') +
           calcField('반품/CS 충당', 'csPct', App.calc.csPct, '%') +
@@ -277,7 +277,7 @@
         '<label class="switch"><input type="checkbox" id="ponly"' + (App.filter.confirmedOnly ? ' checked' : '') + '><span>확정만</span></label>' +
       '</div>' +
       '<div class="table-wrap" id="p-table-wrap"' + (list.length ? '' : ' hidden') + '><table class="cand-table"><thead><tr>' +
-        '<th scope="col">품목</th><th class="num" scope="col">위탁단가</th><th class="num" scope="col">배송비</th>' +
+        '<th scope="col">품목</th><th class="num" scope="col">배송비</th>' +
         '<th class="num" scope="col">판매가</th><th class="num" scope="col">마진</th><th class="num" scope="col">마진율</th>' +
         '<th class="num" scope="col">경쟁 최저가</th><th scope="col">경쟁력</th><th scope="col">판정</th><th scope="col">확정</th>' +
       '</tr></thead><tbody id="p-body">' + pricingRows(list) + '</tbody></table></div>' +
@@ -307,7 +307,6 @@
       '</div>' +
       '<dl class="co-list">' +
         '<div><dt>판매가</dt><dd>' + won(b.price) + '원</dd></div>' +
-        '<div><dt>원가 합계</dt><dd>' + won(b.cost) + '원</dd></div>' +
         '<div><dt>· 수수료 ' + b.feePct + '%</dt><dd>' + won(b.fee) + '원</dd></div>' +
         '<div><dt>· 반품/CS ' + b.csPct + '%</dt><dd>' + won(b.cs) + '원</dd></div>' +
         '<div class="co-target"><dt>목표 ' + c.target + '% 최소 판매가</dt><dd>' + (min ? won(min) + '원' : '계산 불가') + '</dd></div>' +
@@ -358,7 +357,6 @@
     return '<td class="name" data-label="품목"><button class="link" data-act="open-item" data-id="' + esc(it.id) + '">' + esc(it.name) + '</button>' +
         ' <span class="tag sample">' + (it.sample ? '샘플' : '분석') + '</span>' +
         '<span class="row-sub">' + esc(Store.supplierName(it.supplierId)) + '</span></td>' +
-      '<td class="num" data-label="위탁단가">' + won(it.wholesale) + '</td>' +
       '<td class="num" data-label="배송비">' + (Number(it.ship) ? won(it.ship) : '무료') + '</td>' +
       '<td class="num" data-label="판매가">' +
         (isC
@@ -564,17 +562,18 @@
     var qty = live.reduce(function (a, r) { return a + (Number(r.qty) || 0); }, 0);
     var gmv = live.reduce(function (a, r) { return a + (Number(r.price) || 0) * (Number(r.qty) || 0); }, 0);
 
-    // 품목별 집계(건수·수량·평균 마진율·취소)
     var by = {};
     rows.forEach(function (r) {
       var k = r.itemName || r.itemId || '(품목 없음)';
       if (!by[k]) by[k] = { name: k, n: 0, qty: 0, mSum: 0, mN: 0, cancel: 0 };
       by[k].n += 1;
       if (r.cancelled) by[k].cancel += 1;
-      else { by[k].qty += Number(r.qty) || 0; if (r.marginPct != null) { by[k].mSum += Number(r.marginPct) || 0; by[k].mN += 1; } }
+      else {
+        by[k].qty += Number(r.qty) || 0;
+        if (r.marginPct != null && r.marginPct !== '') { by[k].mSum += Number(r.marginPct) || 0; by[k].mN += 1; }
+      }
     });
-    var itemRows = Object.keys(by).map(function (k) { return by[k]; })
-      .sort(function (a, b) { return b.n - a.n; });
+    var itemRows = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.n - a.n; });
 
     var sample = JSON.stringify({
       id: 'L-20261202-01', date: '2026-12-02', itemId: 'P1', itemName: '서귀포 타이벡감귤 5kg 로얄과',
@@ -585,7 +584,7 @@
     return '' +
     '<section class="card">' +
       '<div class="sec-head"><h2>발주·마진 기록</h2>' +
-        '<p class="sec-sub">발주 1건 = 1행. 이 기록이 쌓일수록 “어떤 품목을 언제 얼마에 발주하면 남는지”가 남습니다 — 남이 따라오기 어려운 부분입니다.</p></div>' +
+        '<p class="sec-sub">발주 1건 = 1행. 이 기록이 쌓일수록 “어떤 품목을 언제 얼마에 발주하면 남는지”가 남습니다 — 쉽게 따라올 수 없는 부분입니다.</p></div>' +
       '<div class="alert"><b>누적 ' + rows.length + '건 · 취소 ' + cancelled + '건(취소율 ' + pct(cancelRate) + ') · 평균 마진율 ' + pct(avgMargin) + '</b>' +
         '<span>정상 발주 ' + live.length + '건 · 수량 ' + won(qty) + '개 · 판매가 기준 금액 ' + won(gmv) + '원</span></div>' +
       '<p class="banner">공급가와 마진액은 <b>공개 페이지에 표시하지 않습니다</b>(마진율·판매가만). 공급가는 로컬 비공개 파일 <code>work/umjifood/발주기록_비공개.json</code>에 같은 <code>id</code>로 보관합니다.</p>' +
@@ -623,11 +622,12 @@
       '<div class="sec-head"><h2>기록 추가 형식</h2>' +
         '<p class="sec-sub"><code>data/dashboard.json</code>의 <code>ledger.rows</code> 배열에 아래 형식으로 한 줄 추가 → 배포 후 자동 반영</p></div>' +
       '<pre class="lg-fmt">' + esc(sample) + '</pre>' +
-      '<p class="table-foot">공급가를 넣어야 하면 같은 <code>id</code>로 로컬 비공개 파일에 <code>supplyCost</code>·<code>marginAmount</code>를 적습니다. 화면의 값은 저장값(localStorage)이 있으면 그 값이 우선합니다.</p>' +
+      '<p class="table-foot">공급가를 남겨야 하면 같은 <code>id</code>로 로컬 비공개 파일에 <code>supplyCost</code>·<code>marginAmount</code>를 적습니다. 화면의 값은 브라우저 저장값(localStorage)이 있으면 그 값이 우선합니다.</p>' +
     '</section>';
   }
 
-  function orderCard(o) {    var it = Store.item(o.itemId);
+  function orderCard(o) {
+    var it = Store.item(o.itemId);
     var sup = Store.supplier(o.supplierId);
     var st = ORDER_STATUS[o.status] || { label: o.status, cls: '' };
     return '<li class="oc">' +
@@ -971,7 +971,6 @@
     var min = Calc.minPriceFor(it, Store.cfg());
     return '<div class="im-row"><span>건당 마진</span><b>' + won(b.margin) + '원</b></div>' +
       '<div class="im-row"><span>마진율</span><b class="' + (b.marginPct >= (Store.cfg().minMarginPct || 12) ? 'ok-t' : 'warn-t') + '">' + pct(b.marginPct) + '</b></div>' +
-      '<div class="im-row"><span>원가 합계</span><span>' + won(b.cost) + '원</span></div>' +
       '<div class="im-row"><span>목표 ' + (Store.cfg().targetMarginPct || 15) + '% 최소가</span><span>' + (min ? won(min) + '원' : '—') + '</span></div>' +
       '<div class="im-row"><span>판정</span><span class="tag ' + v.cls + '">' + esc(v.label) + '</span></div>' +
       (v.reason ? '<p class="im-reason">' + esc(v.reason) + '</p>' : '');
@@ -986,7 +985,6 @@
         '<button class="x" data-close="1" aria-label="닫기">✕</button></div>' +
       '<div class="modal-body">' +
         '<div class="im-grid">' +
-          numField('위탁공급가', 'wholesale', it.wholesale, '원') +
           numField('택배비', 'ship', it.ship, '원') +
           numField('쿠팡 수수료', 'feePct', it.feePct, '%') +
           numField('반품/CS 충당', 'csPct', it.csPct, '%') +

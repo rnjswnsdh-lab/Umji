@@ -9,25 +9,39 @@
 
   function roundWon(n) { return Math.round(n / 10) * 10; }
 
+  /** 원가(공급가+배송비). 공개 페이지에는 공급단가를 싣지 않으므로,
+   *  기준 판매가에서의 마진율(marginRate)로부터 원가를 역산해 쓴다. */
+  function costOf(item, cfg) {
+    var ship = num(item.ship);
+    if (item.wholesale != null && item.wholesale !== '' && isFinite(Number(item.wholesale))) {
+      return num(item.wholesale) + ship;
+    }
+    var p = num(item.price);
+    var f = item.feePct != null && item.feePct !== '' ? num(item.feePct) : num(cfg && cfg.feePct, 11.66);
+    var c = item.csPct != null && item.csPct !== '' ? num(item.csPct) : num(cfg && cfg.csPct, 2);
+    var rate = num(item.marginRate);
+    return p * (1 - (f + c + rate) / 100);
+  }
+
   var Calc = {
     num: num,
+    costOf: costOf,
 
     /** 판매가 기준 마진 분해 */
     breakdown: function (item, cfg) {
       var price = num(item.price);
-      var wholesale = num(item.wholesale);
       var ship = num(item.ship);
       var feePct = item.feePct != null && item.feePct !== '' ? num(item.feePct) : num(cfg.feePct);
       var csPct = item.csPct != null && item.csPct !== '' ? num(item.csPct) : num(cfg.csPct);
 
       var fee = Math.round(price * feePct / 100);
       var cs = Math.round(price * csPct / 100);
-      var cost = wholesale + ship + fee + cs;
-      var margin = price - cost;
+      var cost = Math.round(costOf(item, cfg));
+      var margin = price - cost - fee - cs;
       var marginPct = price > 0 ? (margin / price) * 100 : 0;
 
       return {
-        price: price, wholesale: wholesale, ship: ship,
+        price: price, ship: ship,
         feePct: feePct, csPct: csPct, fee: fee, cs: cs,
         cost: cost, margin: margin, marginPct: marginPct
       };
@@ -35,14 +49,12 @@
 
     /** 목표 마진율을 만족하는 최소 판매가 */
     minPriceFor: function (item, cfg) {
-      var wholesale = num(item.wholesale);
-      var ship = num(item.ship);
       var feePct = item.feePct != null && item.feePct !== '' ? num(item.feePct) : num(cfg.feePct);
       var csPct = item.csPct != null && item.csPct !== '' ? num(item.csPct) : num(cfg.csPct);
       var target = num(cfg.targetMarginPct, 15);
       var denom = 1 - (feePct + csPct + target) / 100;
       if (denom <= 0.01) return null;
-      return roundWon((wholesale + ship) / denom);
+      return roundWon(Math.round(costOf(item, cfg)) / denom);
     },
 
     /** 경쟁 최저가 대비 위치 */
