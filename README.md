@@ -3,7 +3,8 @@
 엄지푸드 쿠팡윙 위탁판매 작업을 준오님이 직접 확인하고 컨트롤하는 정적 대시보드입니다.
 GitHub Pages로 배포되고, 데이터는 `data/dashboard.json`(기본값) + 브라우저 저장값(localStorage)으로 동작합니다.
 
-- 배포 주소: https://rnjswnsdh-lab.github.io/umjifood-dashboard/
+- 배포 주소: https://rnjswnsdh-lab.github.io/Umji/
+- 저장소: https://github.com/rnjswnsdh-lab/Umji
 
 ## 화면 구성
 
