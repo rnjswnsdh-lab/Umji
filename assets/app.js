@@ -111,6 +111,7 @@
     else if (App.tab === 'content') view.innerHTML = viewContent();
     else if (App.tab === 'listing') view.innerHTML = viewListing();
     else if (App.tab === 'orders') view.innerHTML = viewOrders();
+    else if (App.tab === 'ledger') view.innerHTML = viewLedger();
     else view.innerHTML = viewOverview();
   }
 
@@ -546,6 +547,82 @@
         '<p class="sec-sub">결제 방식과 정산 계좌를 적어 두는 자리입니다. 입력값은 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p></div>' +
       '<div class="sup-grid">' + (s.suppliers || []).map(supplierCard).join('') + '</div>' +
       '<p class="table-foot">계좌번호는 화면에서 가려 두었습니다. <b>내보내기 JSON에는 그대로 담기므로</b> 공개된 곳에 올리지 마세요.</p>' +
+    '</section>';
+  }
+
+  /* ───────── 6. 발주·마진 기록 ───────── */
+  function viewLedger() {
+    var s = Store.get();
+    var lg = s.ledger || { rows: [] };
+    var rows = (lg.rows || []).slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    var live = rows.filter(function (r) { return !r.cancelled; });
+    var cancelled = rows.length - live.length;
+    var cancelRate = rows.length ? (cancelled / rows.length * 100) : 0;
+    var avgMargin = live.length ? live.reduce(function (a, r) { return a + (Number(r.marginPct) || 0); }, 0) / live.length : 0;
+    var qty = live.reduce(function (a, r) { return a + (Number(r.qty) || 0); }, 0);
+    var gmv = live.reduce(function (a, r) { return a + (Number(r.price) || 0) * (Number(r.qty) || 0); }, 0);
+
+    var by = {};
+    rows.forEach(function (r) {
+      var k = r.itemName || r.itemId || '(품목 없음)';
+      if (!by[k]) by[k] = { name: k, n: 0, qty: 0, mSum: 0, mN: 0, cancel: 0 };
+      by[k].n += 1;
+      if (r.cancelled) by[k].cancel += 1;
+      else {
+        by[k].qty += Number(r.qty) || 0;
+        if (r.marginPct != null && r.marginPct !== '') { by[k].mSum += Number(r.marginPct) || 0; by[k].mN += 1; }
+      }
+    });
+    var itemRows = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.n - a.n; });
+
+    var sample = JSON.stringify({
+      id: 'L-20261202-01', date: '2026-12-02', itemId: 'P1', itemName: '서귀포 타이벡감귤 5kg 로얄과',
+      supplier: '공급사 P', channel: '쿠팡', qty: 20, price: 13900, marginPct: 29.5,
+      cancelled: false, cancelNote: '', ship: '무료', note: '오전 10시 마감 전 발주'
+    }, null, 2);
+
+    return '' +
+    '<section class="card">' +
+      '<div class="sec-head"><h2>발주·마진 기록</h2>' +
+        '<p class="sec-sub">발주 1건 = 1행. 이 기록이 쌓일수록 “어떤 품목을 언제 얼마에 발주하면 남는지”가 남습니다 — 쉽게 따라올 수 없는 부분입니다.</p></div>' +
+      '<div class="alert"><b>누적 ' + rows.length + '건 · 취소 ' + cancelled + '건(취소율 ' + pct(cancelRate) + ') · 평균 마진율 ' + pct(avgMargin) + '</b>' +
+        '<span>정상 발주 ' + live.length + '건 · 수량 ' + won(qty) + '개 · 판매가 기준 금액 ' + won(gmv) + '원</span></div>' +
+      '<p class="banner">공급가와 마진액은 <b>공개 페이지에 표시하지 않습니다</b>(마진율·판매가만). 공급가는 로컬 비공개 파일 <code>work/umjifood/발주기록_비공개.json</code>에 같은 <code>id</code>로 보관합니다.</p>' +
+      '<div class="scroll"><table class="cand-table">' +
+        '<thead><tr><th>발주일</th><th>품목</th><th>채널</th><th>수량</th><th>판매가</th><th>마진율</th><th>배송비</th><th>취소</th><th>메모</th></tr></thead><tbody>' +
+        (rows.length ? rows.map(function (r) {
+          return '<tr>' +
+            '<td>' + esc(r.date || '—') + '</td>' +
+            '<td><b>' + esc(r.itemName || r.itemId || '—') + '</b></td>' +
+            '<td>' + esc(r.channel || '—') + '</td>' +
+            '<td>' + won(r.qty) + '</td>' +
+            '<td>' + (Number(r.price) ? won(r.price) + '원' : '—') + '</td>' +
+            '<td>' + pct(r.marginPct) + '</td>' +
+            '<td>' + esc(r.ship || '—') + '</td>' +
+            '<td>' + (r.cancelled ? '<span class="chip warn">취소</span>' : '<span class="chip done">정상</span>') + '</td>' +
+            '<td>' + esc(r.cancelNote || r.note || '') + '</td>' +
+          '</tr>';
+        }).join('') : '<tr><td colspan="9"><div class="empty"><b>기록이 없습니다</b>첫 발주가 나가면 아래 형식으로 한 줄 추가하면 바로 이 표에 쌓입니다.</div></td></tr>') +
+        '</tbody></table></div>' +
+    '</section>' +
+
+    '<section class="card">' +
+      '<div class="sec-head"><h2>품목별 누적</h2>' +
+        '<p class="sec-sub">어느 품목이 실제로 남았는지 — 다음 달 발주량을 정하는 근거</p></div>' +
+      '<div class="scroll"><table class="cand-table">' +
+        '<thead><tr><th>품목</th><th>발주 건수</th><th>정상 수량</th><th>평균 마진율</th><th>취소</th></tr></thead><tbody>' +
+        (itemRows.length ? itemRows.map(function (r) {
+          return '<tr><td><b>' + esc(r.name) + '</b></td><td>' + r.n + '</td><td>' + won(r.qty) + '</td><td>' +
+            (r.mN ? pct(r.mSum / r.mN) : '—') + '</td><td>' + (r.cancel ? r.cancel + '건' : '—') + '</td></tr>';
+        }).join('') : '<tr><td colspan="5"><div class="empty"><b>집계할 기록이 없습니다</b>발주 기록이 1건 이상 쌓이면 품목별로 자동 집계됩니다.</div></td></tr>') +
+        '</tbody></table></div>' +
+    '</section>' +
+
+    '<section class="card">' +
+      '<div class="sec-head"><h2>기록 추가 형식</h2>' +
+        '<p class="sec-sub"><code>data/dashboard.json</code>의 <code>ledger.rows</code> 배열에 아래 형식으로 한 줄 추가 → 배포 후 자동 반영</p></div>' +
+      '<pre class="lg-fmt">' + esc(sample) + '</pre>' +
+      '<p class="table-foot">공급가를 남겨야 하면 같은 <code>id</code>로 로컬 비공개 파일에 <code>supplyCost</code>·<code>marginAmount</code>를 적습니다. 화면의 값은 브라우저 저장값(localStorage)이 있으면 그 값이 우선합니다.</p>' +
     '</section>';
   }
 

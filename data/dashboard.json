@@ -1027,5 +1027,30 @@
       "type": "data",
       "detail": "산지형 위탁 1,565행 + 과일특화 공급사 1,081행."
     }
-  ]
+  ],
+  "ledger": {
+    "purpose": "발주·마진 기록 — 발주 1건이 1행. 쌓인 기록이 곧 경쟁력(가격·반품·취소 패턴)이라 매일 추가한다.",
+    "updatedAt": null,
+    "privateNote": "공급가(supplyCost)·마진액(marginAmount)은 공개 저장소/페이지에 넣지 않는다. 같은 id로 로컬 비공개 파일 work/umjifood/발주기록_비공개.json 에 보관한다.",
+    "fields": [
+      "id",
+      "date",
+      "itemId",
+      "itemName",
+      "supplier",
+      "channel",
+      "qty",
+      "price",
+      "marginPct",
+      "cancelled",
+      "cancelNote",
+      "ship",
+      "note"
+    ],
+    "privateFields": [
+      "supplyCost",
+      "marginAmount"
+    ],
+    "rows": []
+  }
 }

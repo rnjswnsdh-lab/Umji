@@ -65,15 +65,20 @@
         config: clone(seed.config || {}),
         items: (seed.items || []).map(clone),
         suppliers: (seed.suppliers || []).map(clone),
-        orders: (seed.orders || []).map(clone)
+        orders: (seed.orders || []).map(clone),
+        ledger: clone(seed.ledger || { rows: [] })
       };
       if (!stored) return base;
       var storedOrders = (Array.isArray(stored.orders) ? stored.orders : []).filter(function (o) { return o && !o.sample; });
+      var storedLedger = (stored.ledger && Array.isArray(stored.ledger.rows)) ? stored.ledger.rows : null;
+      var ledger = clone(base.ledger);
+      if (storedLedger && storedLedger.length) ledger.rows = storedLedger.map(clone);
       return {
         config: deepMerge(base.config, stored.config || {}),
         items: mergeArr(seed.items, stored.items),
         suppliers: mergeArr(seed.suppliers, stored.suppliers),
-        orders: storedOrders.length ? storedOrders.map(clone) : base.orders
+        orders: storedOrders.length ? storedOrders.map(clone) : base.orders,
+        ledger: ledger
       };
     },
 
@@ -168,7 +173,10 @@
         config: deepMerge(this.seed.config || {}, s.config || {}),
         items: mergeArr(this.seed.items, s.items),
         suppliers: mergeArr(this.seed.suppliers, s.suppliers || []),
-        orders: Array.isArray(s.orders) ? s.orders : (this.seed.orders || [])
+        orders: Array.isArray(s.orders) ? s.orders : (this.seed.orders || []),
+        ledger: (s.ledger && Array.isArray(s.ledger.rows))
+          ? deepMerge(this.seed.ledger || {}, s.ledger)
+          : clone(this.seed.ledger || { rows: [] })
       };
       this.emit();
       return this.saveNow();
