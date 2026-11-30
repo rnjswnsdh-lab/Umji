@@ -18,7 +18,8 @@
     return out;
   }
 
-  /** 시드 배열에 저장값을 덮어쓰고, 시드에 없는 저장 항목은 뒤에 붙입니다. */
+  /** 시드 배열에 저장값을 덮어쓰고, 시드에 없는 저장 항목은 뒤에 붙입니다.
+   *  단, 시드에서 빠진 '샘플' 항목은 되살리지 않습니다(예전 샘플 품목·수급처가 새 데이터 위에 남는 것 방지). */
   function mergeArr(seedArr, storedArr) {
     var out = (seedArr || []).map(clone);
     var idx = {};
@@ -26,7 +27,7 @@
     (storedArr || []).forEach(function (st) {
       if (!st || !st.id) return;
       if (idx[st.id] != null) out[idx[st.id]] = deepMerge(out[idx[st.id]], st);
-      else { idx[st.id] = out.length; out.push(clone(st)); }
+      else if (!st.sample) { idx[st.id] = out.length; out.push(clone(st)); }
     });
     return out;
   }
@@ -67,11 +68,12 @@
         orders: (seed.orders || []).map(clone)
       };
       if (!stored) return base;
+      var storedOrders = (Array.isArray(stored.orders) ? stored.orders : []).filter(function (o) { return o && !o.sample; });
       return {
         config: deepMerge(base.config, stored.config || {}),
         items: mergeArr(seed.items, stored.items),
         suppliers: mergeArr(seed.suppliers, stored.suppliers),
-        orders: Array.isArray(stored.orders) && stored.orders.length ? stored.orders.map(clone) : base.orders
+        orders: storedOrders.length ? storedOrders.map(clone) : base.orders
       };
     },
 

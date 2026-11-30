@@ -10,7 +10,9 @@
 (function () {
   'use strict';
 
-  var STATE_KEY = 'umjifood.state.v1';
+  /* v2: 1단계 실측 데이터(샘플 품목 제거) 전환 시 저장 키를 올렸습니다.
+   * v1에 저장된 값은 지우지 않고 그대로 두며, 새 기준으로 다시 저장하면 v2에 기록됩니다. */
+  var STATE_KEY = 'umjifood.state.v2';
   var ENDPOINT_KEY = 'umjifood.apiEndpoint';
 
   function LocalApi() {}
