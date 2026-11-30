@@ -73,7 +73,7 @@
     var first = (Store.get().items || [])[0] || {};
     var pick = function (v, d) { return (v == null || v === '' || isNaN(Number(v))) ? d : Number(v); };
     return {
-      wholesale: pick(first.wholesale, 0),
+      wholesale: 0,
       ship: pick(cfg.ship, 0),
       feePct: pick(cfg.feePct, 11),
       csPct: pick(cfg.csPct, 1.5),
@@ -238,10 +238,10 @@
     return '' +
     '<section class="card">' +
       '<div class="sec-head"><h2>마진 계산기</h2>' +
-        '<p class="sec-sub">위탁공급가 + 택배비 + 쿠팡 수수료 + 반품/CS 충당금 = 원가. 판매가를 바꾸면 마진이 바로 다시 계산됩니다.</p></div>' +
+        '<p class="sec-sub">원가 + 택배비 + 쿠팡 수수료 + 반품/CS 충당금을 빼고 마진을 봅니다. 이 화면은 공개 주소라 위탁공급가를 싣지 않습니다 — 원가는 직접 넣어 계산하세요(값은 이 브라우저에만 남습니다).</p></div>' +
       '<div class="calc">' +
         '<div class="calc-inputs">' +
-          calcField('위탁공급가', 'wholesale', App.calc.wholesale, '원') +
+          calcField('원가(직접 입력)', 'wholesale', App.calc.wholesale, '원') +
           calcField('택배비', 'ship', App.calc.ship, '원') +
           calcField('쿠팡 수수료', 'feePct', App.calc.feePct, '%') +
           calcField('반품/CS 충당', 'csPct', App.calc.csPct, '%') +
@@ -276,7 +276,7 @@
         '<label class="switch"><input type="checkbox" id="ponly"' + (App.filter.confirmedOnly ? ' checked' : '') + '><span>확정만</span></label>' +
       '</div>' +
       '<div class="table-wrap" id="p-table-wrap"' + (list.length ? '' : ' hidden') + '><table class="cand-table"><thead><tr>' +
-        '<th scope="col">품목</th><th class="num" scope="col">위탁단가</th><th class="num" scope="col">배송비</th>' +
+        '<th scope="col">품목</th><th class="num" scope="col">배송비</th>' +
         '<th class="num" scope="col">판매가</th><th class="num" scope="col">마진</th><th class="num" scope="col">마진율</th>' +
         '<th class="num" scope="col">경쟁 최저가</th><th scope="col">경쟁력</th><th scope="col">판정</th><th scope="col">확정</th>' +
       '</tr></thead><tbody id="p-body">' + pricingRows(list) + '</tbody></table></div>' +
@@ -306,7 +306,6 @@
       '</div>' +
       '<dl class="co-list">' +
         '<div><dt>판매가</dt><dd>' + won(b.price) + '원</dd></div>' +
-        '<div><dt>원가 합계</dt><dd>' + won(b.cost) + '원</dd></div>' +
         '<div><dt>· 수수료 ' + b.feePct + '%</dt><dd>' + won(b.fee) + '원</dd></div>' +
         '<div><dt>· 반품/CS ' + b.csPct + '%</dt><dd>' + won(b.cs) + '원</dd></div>' +
         '<div class="co-target"><dt>목표 ' + c.target + '% 최소 판매가</dt><dd>' + (min ? won(min) + '원' : '계산 불가') + '</dd></div>' +
@@ -357,7 +356,6 @@
     return '<td class="name" data-label="품목"><button class="link" data-act="open-item" data-id="' + esc(it.id) + '">' + esc(it.name) + '</button>' +
         ' <span class="tag sample">' + (it.sample ? '샘플' : '분석') + '</span>' +
         '<span class="row-sub">' + esc(Store.supplierName(it.supplierId)) + '</span></td>' +
-      '<td class="num" data-label="위탁단가">' + won(it.wholesale) + '</td>' +
       '<td class="num" data-label="배송비">' + (Number(it.ship) ? won(it.ship) : '무료') + '</td>' +
       '<td class="num" data-label="판매가">' +
         (isC
@@ -896,7 +894,6 @@
     var min = Calc.minPriceFor(it, Store.cfg());
     return '<div class="im-row"><span>건당 마진</span><b>' + won(b.margin) + '원</b></div>' +
       '<div class="im-row"><span>마진율</span><b class="' + (b.marginPct >= (Store.cfg().minMarginPct || 12) ? 'ok-t' : 'warn-t') + '">' + pct(b.marginPct) + '</b></div>' +
-      '<div class="im-row"><span>원가 합계</span><span>' + won(b.cost) + '원</span></div>' +
       '<div class="im-row"><span>목표 ' + (Store.cfg().targetMarginPct || 15) + '% 최소가</span><span>' + (min ? won(min) + '원' : '—') + '</span></div>' +
       '<div class="im-row"><span>판정</span><span class="tag ' + v.cls + '">' + esc(v.label) + '</span></div>' +
       (v.reason ? '<p class="im-reason">' + esc(v.reason) + '</p>' : '');
@@ -911,7 +908,6 @@
         '<button class="x" data-close="1" aria-label="닫기">✕</button></div>' +
       '<div class="modal-body">' +
         '<div class="im-grid">' +
-          numField('위탁공급가', 'wholesale', it.wholesale, '원') +
           numField('택배비', 'ship', it.ship, '원') +
           numField('쿠팡 수수료', 'feePct', it.feePct, '%') +
           numField('반품/CS 충당', 'csPct', it.csPct, '%') +
