@@ -1051,37 +1051,6 @@
       "supplyCost",
       "marginAmount"
     ],
-    "rows": [
-      {
-        "id": "L-TEST-01",
-        "date": "2026-12-02",
-        "itemId": "",
-        "itemName": "테스트 감귤 5kg",
-        "supplier": "공급사 P",
-        "channel": "쿠팡",
-        "qty": 20,
-        "price": 13900,
-        "marginPct": 29.5,
-        "cancelled": false,
-        "cancelNote": "",
-        "ship": "무료",
-        "note": "자동반영 테스트"
-      },
-      {
-        "id": "L-TEST-02",
-        "date": "2026-12-03",
-        "itemId": "",
-        "itemName": "테스트 딸기 1kg",
-        "supplier": "공급사 P",
-        "channel": "당근",
-        "qty": 5,
-        "price": 29900,
-        "marginPct": 35.5,
-        "cancelled": true,
-        "cancelNote": "발주 전 취소",
-        "ship": "0",
-        "note": ""
-      }
-    ]
+    "rows": []
   }
 }
