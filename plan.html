@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>엄지푸드 12월·1월 판매계획</title>
+<meta name="description" content="엄지푸드 12월·1월 판매 품목·가격·채널 실행 계획 (결정 대기 표시)" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍯</text></svg>" />
+<style>
+  .plan-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .plan-nav a{font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:7px 12px;background:#fff}
+  .plan-nav a:hover{border-color:var(--brand);color:var(--brand)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+  .kpi{background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .kpi b{display:block;font-size:20px;letter-spacing:-.02em}
+  .kpi span{font-size:11.5px;color:var(--muted);font-weight:700}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:6px;white-space:nowrap}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.warn{background:var(--warn-soft);color:var(--warn)}
+  .tag.wait{background:var(--wait-soft);color:var(--wait)}
+  .tag.no{background:#fdeaea;color:var(--danger)}
+  .scroll{overflow-x:auto}
+  .weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .wk{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+  .wk h4{margin:0 0 6px;font-size:12.5px;color:var(--brand)}
+  .wk p{margin:0;font-size:11.5px;color:var(--ink2);line-height:1.55}
+  .decide{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+  .decide li{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+  .decide li:last-child{border:0}
+  .decide b{min-width:150px;color:var(--ink)}
+  .thumbgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .tg{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+  .tg b{display:block;font-size:12px;margin-bottom:4px}
+  .tg p{margin:0;font-size:11.5px;color:var(--ink2);line-height:1.5}
+  @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.weeks{grid-template-columns:1fr}.thumbgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🍯</span>
+      <div class="brand-txt">
+        <strong>엄지푸드 12월·1월 판매계획</strong>
+        <span id="brand-sub">품목 확정 → 채널 경쟁력 → 가격·마진</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="plan-nav">
+        <a href="./index.html">← 대시보드</a>
+        <a href="#dec12">12월</a>
+        <a href="#dec01">1월</a>
+        <a href="#process">실행 절차</a>
+        <a href="#decide">결정 대기</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card hero">
+    <div>
+      <div class="eyebrow">2026.12 – 2027.01</div>
+      <h1 style="font-size:20px;margin:0;letter-spacing:-.02em">12월은 감귤·딸기·황금향,<br />1월은 레드향·배·감귤 10kg</h1>
+      <p class="lede">네이버 데이터랩 3년 검색 트렌드 + 통계청 온라인쇼핑동향 + KAMIS 시세 + 쿠팡 경쟁 실측으로 품목·판매가를 좁혔습니다. 아래 표의 <b>권장가</b>는 쿠팡 수수료 11.66%·CS충당 2%를 넣고 순마진 10% 이상이 남는 가격입니다.</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>12월 품목</span><b>5개</b></div>
+      <div class="kpi"><span>1월 품목</span><b>5개</b></div>
+      <div class="kpi"><span>마진 하한</span><b>10%</b></div>
+      <div class="kpi"><span>결정 대기</span><b>6건</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="banner">⚠️ <b>분기점은 배송비입니다.</b> 공급사 P(과일특화) 배송비가 무료면 아래 10개 전부 마진 15~36%, <b>4,000원 별도면 딸기 1kg·감귤 10kg·배 5kg 3개만 10%를 넘습니다.</b> 배송비 확인 전에는 발주를 확정하지 않습니다.</p>
+    <div class="sec-head" style="margin-bottom:8px"><h2>이번 계획의 근거 4줄</h2></div>
+    <ul class="checklist" style="font-size:12.5px;color:var(--ink2);line-height:1.7">
+      <li>• <b>검색 트렌드</b> — 12월 지수(3년 월평균=100): 감귤 283·타이벡 393·딸기 210·황금향 322 / 1월: 레드향 473·한라봉 349·천혜향 276</li>
+      <li>• <b>1월 소비</b> — 통계청 2025년 1월 농축수산물 온라인 거래 1조4,787억원, 전년동월 +22.6%·전월대비 +32.0%</li>
+      <li>• <b>시세</b> — KAMIS 감귤 노지 5kg 18,975원(전월 +9.8%) / 사과 10kg 53,812원(<b>전년 −32%</b>, 사과 라인 제외 이유)</li>
+      <li>• <b>경쟁</b> — 쿠팡 타이벡감귤 5kg 중위 12,900원(앵커 리뷰 12,083건) · 딸기 1kg 중위 32,900원 · 레드향 3kg 중위 27,200원</li>
+    </ul>
+  </section>
+
+  <section class="card" id="dec12">
+    <div class="sec-head">
+      <h2>12월 판매 품목 (5개)</h2>
+      <p class="sec-sub">배송비 무료 기준 권장가 · 순마진은 쿠팡 수수료 11.66% + CS 2% 반영</p>
+    </div>
+    <div class="scroll">
+    <table class="cand-table">
+      <thead><tr><th>#</th><th>품목·규격</th><th>권장 판매가</th><th>순마진</th><th>마진율</th><th>배송비 4,000원일 때</th><th>경쟁 시세(중위)</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>설향딸기 1kg</b></td><td>29,900원</td><td>7,516원</td><td>25.1%</td><td>11.8%</td><td>32,900원</td><td><span class="tag ok">확정 가능</span></td></tr>
+        <tr><td>2</td><td><b>서귀포 노지감귤 5kg 로얄과</b></td><td>13,900원</td><td>4,701원</td><td>33.8%</td><td>5.0% → 14,900원(10.5%)</td><td>12,900원</td><td><span class="tag wait">결정 대기</span></td></tr>
+        <tr><td>3</td><td><b>서귀포 타이벡감귤 5kg 로얄과</b></td><td>13,900원</td><td>4,101원</td><td>29.5%</td><td>0.7% → 15,900원(11.5%)</td><td>12,900원</td><td><span class="tag wait">결정 대기</span></td></tr>
+        <tr><td>4</td><td><b>가정용 황금향 5kg</b></td><td>15,900원</td><td>2,528원</td><td>15.9%</td><td>−9.3% (중단)</td><td>16,910원</td><td><span class="tag warn">배송비 조건부</span></td></tr>
+        <tr><td>5</td><td><b>가정용 부사사과 5kg 랜덤과</b></td><td>12,900원</td><td>2,838원</td><td>22.0%</td><td>−9.0% (중단)</td><td>≈12,900원</td><td><span class="tag warn">배송비 조건부</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card" id="dec01">
+    <div class="sec-head">
+      <h2>1월 판매 품목 (5개)</h2>
+      <p class="sec-sub">2027년 설날 2월 7일 — 1월 말~2월 초가 선물 피크. 레드향·배는 12월 중순에 미리 등록</p>
+    </div>
+    <div class="scroll">
+    <table class="cand-table">
+      <thead><tr><th>#</th><th>품목·규격</th><th>권장 판매가</th><th>순마진</th><th>마진율</th><th>배송비 4,000원일 때</th><th>경쟁 시세(중위)</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>레드향 3kg</b></td><td>30,900원 (피크 32,900원)</td><td>4,779원</td><td>15.5%</td><td>2.5% → 32,900원(8.4%)</td><td>27,200원</td><td><span class="tag wait">결정 대기</span></td></tr>
+        <tr><td>2</td><td><b>레드향 5kg (선물)</b></td><td>47,900원</td><td>7,557원</td><td>15.8%</td><td>7.4% → 49,600원(10.0%)</td><td>37,900~48,000원</td><td><span class="tag wait">결정 대기</span></td></tr>
+        <tr><td>3</td><td><b>조생감귤 10kg</b></td><td>16,900원</td><td>6,091원</td><td>36.0%</td><td>12.4%</td><td>10,900~18,900원</td><td><span class="tag ok">확정 가능</span></td></tr>
+        <tr><td>4</td><td><b>A급 신고배(특상) 5kg 9~11과</b></td><td>21,900원</td><td>6,470원</td><td>29.5%</td><td>11.3%</td><td>≈15,900원(상단 22,050)</td><td><span class="tag ok">확정 가능(선물 포지션)</span></td></tr>
+        <tr><td>5</td><td><b>설향딸기 1kg (유지)</b></td><td>29,900원</td><td>7,516원</td><td>25.1%</td><td>11.8%</td><td>32,900원</td><td><span class="tag ok">확정 가능</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="table-foot" style="font-size:11.5px;color:var(--muted);margin-top:10px">제외: 세척 부사사과 5kg(사과값 전년 −32%로 원가 역전), 한라봉·천혜향(단가표 없음), 샤인머스캣·단감·방울토마토·감자·양파(시즌 아님), 절임배추(11월 예약 캘린더 종료).</p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><h2>채널 경쟁력 — 쿠팡 vs 당근</h2></div>
+    <div class="scroll">
+    <table class="cand-table">
+      <thead><tr><th>채널</th><th>수수료</th><th>배송비</th><th>신규 노출</th><th>정산</th><th>물량</th></tr></thead>
+      <tbody>
+        <tr><td><b>쿠팡</b></td><td>식품 10.6%+VAT = <b>11.66%</b></td><td>판매자 부담(무료배송 경쟁)</td><td>리뷰·판매량 순위 (신규 불리)</td><td>주문 확정 후</td><td>전국</td></tr>
+        <tr><td><b>당근 비즈프로필</b></td><td><b>3.3%</b>(부가세 포함)</td><td>구매자 부담 설정 가능</td><td>동네 피드·검색 (신규 유리)</td><td>구매확정 후 영업일 3일</td><td>동네 반경</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="checklist" style="font-size:12.5px;color:var(--ink2);line-height:1.7;margin-top:10px">
+      → 같은 판매가에서 <b>당근이 쿠팡보다 마진율 9~10%p 높습니다</b>(노지감귤 5kg 13,900원: 쿠팡 33.8% vs 당근 44.2%). <b>물량은 쿠팡, 마진은 당근</b> 2채널로 갑니다. 당근은 사업자등록증·통장사본 승인(3~5일)이 필요하므로 신청을 먼저 걸어 둡니다.
+    </p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <h2>썸네일 방향 — 기존 4요소 계승 (제작은 다음 단계)</h2>
+      <p class="sec-sub">기존 쿠팡윙 썸네일에서 검증된 구도를 그대로 쓰고, 문구·마스코트 소품만 품목별로 교체합니다</p>
+    </div>
+    <div class="thumbgrid">
+      <div class="tg"><b>① 좌상단 리본 배지</b><p>감귤 `산지직송` / 딸기 `당일수확` / 황금향 `고당도 12brix` / 레드향 `1월 제철` / 배 `설 선물` / 10kg `10kg 대용량`</p></div>
+      <div class="tg"><b>② 우하단 원형 로고</b><p>엄지푸드 원형 로고 고정. 축소 대비 최소 96px, 흰 테두리 2px.</p></div>
+      <div class="tg"><b>③ 강아지 셰프 마스코트</b><p>흰 셰프모자·앞치마, 엄지 척 고정. 소품만 교체(귤 바구니·딸기 한 알·배 한 알).</p></div>
+      <div class="tg"><b>④ 실사 + 3단 텍스트</b><p>상품이 화면 55~65%, 하단에 `중량 / 등급 / 가격` 3줄. 금지: 로켓배지 모사, 과장 문구, 크기 연출.</p></div>
+    </div>
+    <p class="table-foot" style="font-size:11.5px;color:var(--muted);margin-top:10px">규격 1080×1080 / 텍스트 3개 이내 / 상세페이지에 “수령 후 24시간 내 사진 3종 접수” CS 문구 필수(공급사 P 기준).</p>
+  </section>
+
+  <section class="card" id="process">
+    <div class="sec-head">
+      <h2>실행 절차 — 매일 7단계</h2>
+      <p class="sec-sub">지난번 “취소된 주문을 확인하지 못하고 배송”한 사고를 막기 위해 4·5단계에 취소 재확인을 고정합니다</p>
+    </div>
+    <div class="scroll">
+    <table class="cand-table">
+      <thead><tr><th>단계</th><th>무엇을</th><th>언제</th><th>완료 조건</th></tr></thead>
+      <tbody>
+        <tr><td>1. 품목 확정</td><td>아래 결정 대기 6건 승인 → 품목·판매가 확정</td><td>12/1~12/2</td><td>품목·판매가 확정 / 배송비 조건 확인</td></tr>
+        <tr><td>2. 썸네일·상세</td><td>4요소 썸네일 제작, 공급사 이미지·상세 자료 사용</td><td>확정 후 1~2일</td><td>1080×1080 / CS 문구 삽입</td></tr>
+        <tr><td>3. 채널 등록</td><td>쿠팡윙 등록 + 당근 비즈프로필 병행</td><td>12/2~12/4</td><td>중복 상품·재고 확인</td></tr>
+        <tr><td>4. 발주(예치금)</td><td>예치금 충전 → 주문 선택 → <b>결제 전 취소 확인</b> → 선택건 결제</td><td>매일 10:00 이전</td><td>상태 ‘주문접수’ / <b>취소 건 제외</b></td></tr>
+        <tr><td>5. 수취자·배송</td><td>주소·요청사항 입력, 송장 등록(12·14·16·18시)</td><td>발주 당일</td><td><b>발송 전 취소 재확인(2차)</b></td></tr>
+        <tr><td>6. CS·취소 점검</td><td>주문취소·반품 대기열 확인, CS 24시간 내 접수</td><td>매일 09:00 / 18:00</td><td>취소·환불 대기 0건 / 직권환불 별도 표시</td></tr>
+        <tr><td>7. 정산·기록</td><td>판매량·마진 실적 기록, 다음 주 발주량 조정</td><td>매주 월요일</td><td>마진 실측 vs 계획 비교</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><h2>12월·1월 주차 캘린더</h2></div>
+    <div class="weeks">
+      <div class="wk"><h4>12월 1주 (1~6)</h4><p>품목 확정·썸네일·등록<br />감귤·딸기·황금향 판매 개시</p></div>
+      <div class="wk"><h4>12월 2주 (7~13)</h4><p>1차 판매 데이터 점검<br />저성과 라인 가격 조정</p></div>
+      <div class="wk"><h4>12월 3주 (14~20)</h4><p><b>크리스마스 선물 수요</b><br />딸기·황금향 선물 포장</p></div>
+      <div class="wk"><h4>12월 4주 (21~27)</h4><p>연말 선물 피크<br />딸기 가격 변동 주의(재고 회전)</p></div>
+      <div class="wk"><h4>12월 5주 (28~31)</h4><p>1월 라인 사전 등록<br />연휴 배송 공지</p></div>
+      <div class="wk"><h4>1월 1주 (1~6)</h4><p>레드향·배 등록 점검<br />12월 잔여 재고 정리</p></div>
+      <div class="wk"><h4>1월 2주 (7~13)</h4><p>레드향 본 판매<br />감귤 10kg로 전환</p></div>
+      <div class="wk"><h4>1월 3주 (14~20)</h4><p><b>설 선물 예약판매 시작</b><br />(2027 설날 2/7)</p></div>
+      <div class="wk"><h4>1월 4주 (21~31)</h4><p>선물 마감·배송 지연 대비<br />2월 물량 축소</p></div>
+      <div class="wk"><h4>2월 초</h4><p>명절 직후 매출 −30~40%<br />(BC카드 지수 D+1 62~73)</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="decide">
+    <div class="sec-head">
+      <h2>결정 대기 — 준오님 확정 사항</h2>
+      <p class="sec-sub">확정되면 이 표의 값 그대로 등록·발주에 쓰면 됩니다</p>
+    </div>
+    <ul class="decide">
+      <li><b>① 12월 품목</b><span>위 5개 그대로 / 3개로 축소(딸기·노지감귤·황금향) — <span class="tag wait">대기</span></span></li>
+      <li><b>② 1월 품목</b><span>위 5개 / 레드향·배 2개 집중 — <span class="tag wait">대기</span></span></li>
+      <li><b>③ 판매가</b><span>권장가 그대로 / 500~1,000원 인하(마진 10% 하한 사수) — <span class="tag wait">대기</span></span></li>
+      <li><b>④ 공급사 P 배송비</b><span>무료 / 4,000원 별도 — <b>발주 전 필수 확인</b> <span class="tag no">미확인</span></span></li>
+      <li><b>⑤ 당근 병행</b><span>비즈프로필 신청 / 보류 (사업자등록증·통장사본, 승인 3~5일) — <span class="tag wait">대기</span></span></li>
+      <li><b>⑥ 썸네일 제작 착수</b><span>이번 주 / 다음 주 — <span class="tag wait">대기</span></span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><h2>근거와 한계</h2></div>
+    <ul class="checklist" style="font-size:12px;color:var(--ink2);line-height:1.75">
+      <li>• <b>사용</b> — 네이버 데이터랩 검색어트렌드(2023-11~2026-11 월간 25개 키워드) · 통계청 온라인쇼핑동향(2025년 1월·연간) · BC카드 BCiF 과일가게 매출지수 · KAMIS 중도매인 판매가격(2026년 11월) · 쿠팡 검색 실측(2026-12-01, 비로그인 랭킹순) · 당근 비즈니스 수수료 공식 안내</li>
+      <li>• <b>접근 실패(수치로 쓰지 않음)</b> — 네이버 쇼핑인사이트(JS 화면) · 11번가·G마켓 랭킹(미수집) · 유튜브·인스타그램 언급량(수집 불가) · KATI 반입량(미확보) · 당근 판매자 밀도(로그인 필요)</li>
+      <li>• <b>미확인</b> — 공급사 P 배송비 · 배가/한라봉 공급 라인 · 쿠팡 상품별 실제 판매량(순위만 확인)</li>
+      <li>• 이 페이지는 공개 주소로 열립니다. 공급사 원본 단가·계좌·연락처는 싣지 않았습니다(마진율·판매가만 표기).</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>
