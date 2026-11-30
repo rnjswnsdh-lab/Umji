@@ -70,10 +70,15 @@
 
   function initCalc() {
     var cfg = Store.cfg();
+    var first = (Store.get().items || [])[0] || {};
+    var pick = function (v, d) { return (v == null || v === '' || isNaN(Number(v))) ? d : Number(v); };
     return {
-      wholesale: 9800, ship: cfg.ship || 2500,
-      feePct: cfg.feePct || 11, csPct: cfg.csPct || 1.5,
-      price: 15400, target: cfg.targetMarginPct || 15
+      wholesale: pick(first.wholesale, 0),
+      ship: pick(cfg.ship, 0),
+      feePct: pick(cfg.feePct, 11),
+      csPct: pick(cfg.csPct, 1.5),
+      price: pick(first.price, 0),
+      target: pick(cfg.targetMarginPct, 15)
     };
   }
 
