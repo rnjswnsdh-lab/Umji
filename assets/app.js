@@ -554,7 +554,7 @@
   function viewLedger() {
     var s = Store.get();
     var lg = s.ledger || { rows: [] };
-    var rows = (lg.rows || []).slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    var rows = (lg.rows || []).filter(function (r) { return r && !/^L-TEST/i.test(String(r.id || '')); }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
     var live = rows.filter(function (r) { return !r.cancelled; });
     var cancelled = rows.length - live.length;
     var cancelRate = rows.length ? (cancelled / rows.length * 100) : 0;

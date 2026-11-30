@@ -72,7 +72,10 @@
       var storedOrders = (Array.isArray(stored.orders) ? stored.orders : []).filter(function (o) { return o && !o.sample; });
       var storedLedger = (stored.ledger && Array.isArray(stored.ledger.rows)) ? stored.ledger.rows : null;
       var ledger = clone(base.ledger);
-      if (storedLedger && storedLedger.length) ledger.rows = storedLedger.map(clone);
+      // 검증용 임시 행(L-TEST-*)은 저장값에 남아 있어도 화면에 되살리지 않습니다.
+      var dropTest = function (r) { return r && !/^L-TEST/i.test(String(r.id || '')); };
+      if (storedLedger && storedLedger.length) ledger.rows = storedLedger.filter(dropTest).map(clone);
+      if (Array.isArray(ledger.rows)) ledger.rows = ledger.rows.filter(dropTest);
       return {
         config: deepMerge(base.config, stored.config || {}),
         items: mergeArr(seed.items, stored.items),
