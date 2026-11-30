@@ -42,6 +42,12 @@ JSON에 새 품목을 추가하면 목록에 함께 나타납니다.
 - `suppliers[]`, `orders[]`: 수급처 결제 정보와 발주 큐
 - `logs[]`: `at`은 `YYYY-MM-DD HH:mm` (KST)
 
+## 배포
+
+- GitHub Pages 소스: **`gh-pages` 브랜치 / (root)** — 저장소에 `gh-pages` 브랜치를 push하면 GitHub이 Pages를 자동 생성합니다.
+- 수정 반영: `git push origin main` 후 `git push origin main:gh-pages`
+- (선택) Settings → Pages에서 소스를 `main`으로 바꾸면 gh-pages 없이 main만으로 배포됩니다.
+
 ## 보안 원칙
 
 이 저장소는 **공개**이고 페이지도 공개 주소로 열립니다. GitHub Free 계정은 Private 저장소의 Pages를 지원하지 않습니다(Pro 이상).
