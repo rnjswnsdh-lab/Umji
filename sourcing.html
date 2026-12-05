@@ -183,7 +183,7 @@ let DATA=null, SUP={};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
-function kpis(){
+function renderKpis(){
   const priced = DATA.suppliers.filter(s=>!s.price_public.startsWith('비공개') && !s.price_public.startsWith('부분')).length;
   const publicAll = DATA.suppliers.filter(s=>s.price_public.startsWith('공개')).length;
   document.getElementById('kpis').innerHTML = `
@@ -194,7 +194,7 @@ function kpis(){
   document.getElementById('meta-line').textContent = `기준 ${DATA.meta.basis} · 쿠팡 수수료 ${(DATA.meta.fee.coupang*100).toFixed(1)}% + CS ${(DATA.meta.fee.cs*100).toFixed(0)}% = ${(DATA.meta.fee.total*100).toFixed(2)}% 반영 · 배송비 0원 가정`;
 }
 
-function planTable(){
+function renderPlan(){
   const rows = DATA.plan.map(p=>{
     const s=SUP[p.supplier]||{name:p.supplier};
     return `<tr class="${p.margin>=20?'':'dim'}">
@@ -218,7 +218,7 @@ function planTable(){
     : '제외 품목 없음 — 7품목 모두 상한을 맞추는 조합이 있습니다.';
 }
 
-function supplierTable(){
+function renderSuppliers(){
   const rows = DATA.suppliers.map(s=>`
     <tr>
       <td class="name" data-label="업체"><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(s.name)}</a><span class="opt">${esc(s.type)}</span></td>
@@ -233,7 +233,7 @@ function supplierTable(){
     </tr></thead><tbody>${rows}</tbody></table>`;
 }
 
-function itemTables(){
+function renderItems(){
   document.getElementById('item-tables').innerHTML = DATA.items.map(it=>{
     const rows = DATA.prices.filter(p=>p.item===it.id)
       .sort((a,b)=> (b.comparable-a.comparable) || (a.price_per_kg-b.price_per_kg));
@@ -261,7 +261,7 @@ function itemTables(){
     </div>`}).join('');
 }
 
-function capTable(){
+function renderCaps(){
   const rows = DATA.items.map(it=>{
     const c=it.comp;
     return `<tr>
@@ -277,7 +277,7 @@ function capTable(){
     </tr></thead><tbody>${rows}</tbody></table>`;
 }
 
-function marginTable(){
+function renderMargins(){
   const rows = DATA.items.map(it=>{
     const p = DATA.plan.find(x=>x.item===it.id);
     const r = DATA.prices.find(x=>x.item===it.id && x.supplier===p.supplier && x.spec===p.spec) || {};
@@ -294,7 +294,7 @@ function marginTable(){
     </tr></thead><tbody>${rows}</tbody></table>`;
 }
 
-function rankTable(){
+function renderRank(){
   const rows = [...DATA.plan].sort((a,b)=>b.margin-a.margin).map((p,i)=>{
     const it = DATA.items.find(x=>x.id===p.item);
     const base = it.base_margin;
@@ -314,11 +314,11 @@ function rankTable(){
 
 fetch('./data/sourcing.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   DATA=d; SUP=Object.fromEntries(d.suppliers.map(s=>[s.id,s]));
-  kpis(); planTable(); supplierTable(); itemTables(); capTable(); marginTable(); rankTable();
+  renderKpis(); renderPlan(); renderSuppliers(); renderItems(); renderCaps(); renderMargins(); renderRank();
   document.getElementById('brand-sub').textContent = `${d.suppliers.length}곳 조사 · ${d.prices.length}건 가격`;
 }).catch(e=>{
   document.getElementById('view').insertAdjacentHTML('beforeend',
-    '<p class="note" style="color:#b3261e">데이터(data/sourcing.json)를 불러오지 못했습니다: '+esc(e.message)+'</p>');
+    '<p class="note" style="color:#b3261e">데이터를 불러오지 못했습니다: '+esc(e && e.message || e)+'</p>');
 });
 </script>
 </body>
