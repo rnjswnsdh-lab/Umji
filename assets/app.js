@@ -411,7 +411,7 @@
           ? '<span class="locked">' + won(it.price) + '</span> <span class="tag up">확정</span>'
           : '<input class="cell-input" type="number" min="0" step="100" inputmode="numeric" data-act="price" data-id="' + esc(it.id) + '" value="' + it.price + '" aria-label="' + esc(it.name) + ' 판매가">') +
       '</td>' +
-      '<td class="num" data-label="마진율"><span class="' + pctCls + '" id="m-' + esc(it.id) + '-pct">' + pct(b.marginPct) + '</span>' +
+      '<td class="num mcell" data-label="마진율"><span class="' + pctCls + '" id="m-' + esc(it.id) + '-pct">' + pct(b.marginPct) + '</span>' +
         '<span class="row-sub" id="m-' + esc(it.id) + '-sub">' + marginSubHtml(it, b) + '</span>' +
         (!has ? '<span class="tag sample">공급가 미확인</span>' : '') + '</td>' +
       '<td class="num" data-label="경쟁 최저가">' + won(it.rivalLow) + '</td>' +

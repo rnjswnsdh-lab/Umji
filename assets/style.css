@@ -219,6 +219,11 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 .cell-input{width:92px;font:inherit;font-size:13px;font-weight:700;text-align:right;color:var(--ink);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;outline:none;font-variant-numeric:tabular-nums}
 .cell-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px #e05a241f}
 .locked{font-weight:700}
+/* 마진율 칸 — 마진액·목표 최소가 보조줄이 옆 칸을 밀지 않도록 폭을 잡아 둡니다. */
+.cand-table .mcell{min-width:148px;max-width:190px}
+.cand-table .mcell .row-sub{white-space:normal;line-height:1.35;margin-left:auto}
+.cand-table .mcell .tag{margin-top:3px}
+
 .tickbox{display:inline-flex;cursor:pointer}
 .tickbox input{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
 .empty{padding:34px 18px;text-align:center;color:var(--muted);font-size:13px}
