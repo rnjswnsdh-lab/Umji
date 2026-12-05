@@ -109,6 +109,15 @@
   @media(max-width:900px){
     .ch-link{white-space:normal}
     .ch-group+.ch-group{margin-top:18px}
+    #channels .uni-table td{flex-wrap:wrap;overflow-wrap:anywhere}
+    #channels .uni-table td.name{word-break:keep-all}
+    #channels .uni-table td.memo-cell{display:block;text-align:left;padding-top:7px}
+    #channels .uni-table td.memo-cell::before{display:block;text-align:left;margin-bottom:2px}
+    #channels .uni-table td.memo-cell .sub{text-align:left}
+  }
+  @media(max-width:480px){
+    /* 헤더 제목이 버튼과 겹치지 않게 — 로고·버튼만 남깁니다 */
+    .brand-txt{display:none}
   }
 
   .ops-tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin:-6px 0 14px}
@@ -222,8 +231,8 @@
       <div>
         <h2><span class="n">5</span>판매처·공급처 계정 현황</h2>
         <p class="sec-sub">엄지푸드(사업자 409-47-64773 · 통신판매업 2026-서울용산-0969) 명의로 가입한 계정입니다. 비밀번호·정산계좌는 이 페이지에 넣지 않았습니다.</p>
+        <p class="sec-sub" style="font-weight:700">판매 채널 2곳 · 도매 공급처 5곳 · 2026-12-06 05:20 KST 확인</p>
       </div>
-      <span class="day-total">판매 2곳 · 공급처 5곳 · 2026-12-06 05:20 확인</span>
     </div>
 
     <div class="ch-group">
