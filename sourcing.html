@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>엄지푸드 공급처 비교 (2026-12-05 조사)</title>
+<meta name="description" content="엄지푸드 12월 품목 공급처 19곳 조사 · 품목별 원/kg 단가·위탁 조건·원가 상한 역산·쿠팡 마진 비교" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=20261205" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍯</text></svg>" />
+<style>
+  .dec-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .dec-nav a{font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:7px 12px;background:#fff}
+  .dec-nav a:hover{border-color:var(--brand);color:var(--brand)}
+  .dec-nav a.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+  .base-badge{display:inline-flex;align-items:center;gap:7px;background:var(--brand-soft);border:1px solid #f6d8c6;color:#8a3d18;border-radius:99px;padding:6px 13px;font-size:12px;font-weight:800}
+  .base-badge i{width:7px;height:7px;border-radius:50%;background:var(--brand);display:inline-block}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .kpi{background:#fafbfc;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .kpi b{display:block;font-size:19px;letter-spacing:-.02em}
+  .kpi span{font-size:11.5px;color:var(--muted);font-weight:700}
+  .kpi b small{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:2px}
+
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:6px;white-space:nowrap}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.warn{background:var(--warn-soft);color:var(--warn)}
+  .tag.wait{background:var(--wait-soft);color:var(--wait)}
+  .tag.no{background:#fdeaea;color:var(--danger)}
+  .tag.gray{background:#f1f2f5;color:var(--muted)}
+
+  .dec-table{min-width:0;width:100%;font-size:12.5px}
+  .dec-table th{white-space:normal;line-height:1.3;vertical-align:bottom}
+  .dec-table td{white-space:normal;line-height:1.45;padding:10px 9px;font-variant-numeric:tabular-nums;word-break:keep-all}
+  .dec-table td.name{min-width:0;width:19%}
+  .dec-table .opt{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:3px}
+  .dec-table .sub{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+  .dec-table .price{font-weight:800;color:var(--ink)}
+  .dec-table tr.best td{background:#fff8f3}
+  .dec-table tr.dim td{color:var(--muted)}
+  .m-hi{color:var(--ok);font-weight:800}
+  .m-mid{color:var(--warn);font-weight:800}
+  .m-low{color:var(--danger);font-weight:800}
+  .src-note{font-size:11.5px;color:var(--muted);font-weight:700;margin:10px 0 0;line-height:1.5}
+  .note{font-size:12px;color:var(--ink2);line-height:1.75;margin:0}
+  .note b{color:var(--ink)}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .sec-head h2{font-size:19px;margin:0;letter-spacing:-.02em}
+  .sec-sub{font-size:12.5px;color:var(--muted);font-weight:700;margin:4px 0 0}
+  .item-block{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+  .item-block:first-of-type{margin-top:8px;padding-top:0;border-top:0}
+  .item-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+  .item-head h3{font-size:15.5px;margin:0;letter-spacing:-.02em}
+  .item-head .meta{font-size:11.5px;color:var(--muted);font-weight:700}
+  .concl{background:#fffaf7;border:1px solid #f6d8c6}
+  .concl h2{font-size:17px;font-weight:800;margin:0 0 4px}
+  .concl ol{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .concl li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:13px;color:var(--ink2);line-height:1.6}
+  .concl .no{width:24px;height:24px;border-radius:8px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+  .concl b{color:var(--ink)}
+  .concl .n{font-variant-numeric:tabular-nums}
+  .foot{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7}
+  .warnbox{background:#fff6f5;border:1px solid #f3d3cf;border-radius:12px;padding:11px 14px;font-size:12px;color:#8a2f26;line-height:1.65;font-weight:600}
+  @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:760px){
+    .dec-table tbody tr{display:block;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 13px;background:#fff}
+    .dec-table td{display:flex;justify-content:space-between;gap:14px;align-items:baseline;border:0;padding:5px 0;text-align:right}
+    .dec-table td::before{content:attr(data-label);color:var(--muted);font-size:11.5px;font-weight:700;flex:0 0 auto;text-align:left}
+    .dec-table td.name{display:block;text-align:left;font-size:14px;font-weight:800;padding:8px 0 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+    .dec-table td.name::before{display:none}
+    .dec-table .opt,.dec-table .sub{display:inline;margin-left:6px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#view">본문으로 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🍯</span>
+      <div class="brand-txt">
+        <strong>엄지푸드 공급처 비교</strong>
+        <span id="brand-sub">19곳 조사 · 품목별 원/kg · 마진</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="dec-nav">
+        <a href="./index.html">← 대시보드</a>
+        <a href="./dec.html">12월 등록 품목</a>
+        <a href="./plan.html">12·1월 계획</a>
+        <a href="./sourcing.html" class="on">공급처 비교</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="view" class="wrap">
+  <section class="card">
+    <span class="base-badge"><i aria-hidden="true"></i>2026-12-05 조사 · 공개 자료만</span>
+    <h1 id="hero-title" style="font-size:23px;margin:12px 0 0;letter-spacing:-.02em;line-height:1.35">12월 7품목 — 공급처 19곳 비교</h1>
+    <p class="lede" id="hero-lede">위탁 5곳 밖(마루채움·월억도전·덤덤몰·농라·황금곳간·우리농산물도매장터·가락시장 등)까지 넣어 품목별 원/kg 단가와 위탁 조건을 같은 표에 놓았습니다. 가격은 로그인 없이 확인된 값만 실었고, 아래 표의 <b>원가 상한</b>은 쿠팡 경쟁가에 붙여 팔 때 목표 마진(20%·15%)이 남는 최대 공급가입니다.</p>
+    <div class="kpis" id="kpis"></div>
+    <p class="src-note" id="meta-line"></p>
+  </section>
+
+  <section class="card concl">
+    <h2>① 등록 후보 — 이 가격에 이 업체에서 사면 됩니다</h2>
+    <p class="sec-sub" style="margin-top:2px">마진은 쿠팡 수수료 11.66% + CS 2% + 무료배송 기준, <b>우리 판매가</b>로 계산했습니다. 조건(배송·CS·최소주문)은 옆 칸에 붙였습니다.</p>
+    <div id="plan-table"></div>
+    <div id="switch-lines" style="margin-top:14px"></div>
+    <p class="src-note" id="excluded-line"></p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <h2>② 검토한 업체 (19곳)</h2>
+      <p class="sec-sub">유형·취급 품목 수·단가 공개 여부·위탁 조건 공개 여부</p>
+    </div>
+    <div id="supplier-table"></div>
+    <p class="src-note">단가가 로그인·사업자 인증 뒤에 있는 곳은 '비공개'로 두고, 공개된 품목 리스트만 적었습니다. 5곳(팡이유통·산지이음·그로브·버니즈농장·월억도전)은 현재 쓰는 채널과 그 대체 라인입니다.</p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <h2>③ 품목별 공급처 비교</h2>
+      <p class="sec-sub">원/kg 오름차순 · 판정은 '중간가에 붙여 팔 때 20%' 기준</p>
+    </div>
+    <div id="item-tables"></div>
+    <p class="src-note">판정 = 그 공급가로 <b>쿠팡 중간가</b>에 맞춰 팔 때 20%가 남는가. '원가 -N원'은 20%까지 모자라는 금액, '경쟁 불가'는 15% 기준도 넘는 경우입니다. 판매가를 우리 권장가로 유지하면 오른쪽 '우리 판매가 마진'을 보세요.</p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <h2>④ 원가 상한 역산 — 얼마 이하로 사야 남는가</h2>
+      <p class="sec-sub">공급가 상한 = 경쟁가 × (1 − 11.66% − 2% − 목표마진)</p>
+    </div>
+    <div id="cap-table"></div>
+    <p class="src-note">경쟁 최저가에 붙여 20%를 남기려면 공급가가 이 선 아래여야 합니다. 배송비는 무료배송(공급가 포함) 기준입니다.</p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <h2>⑤ 쿠팡 단가 대비 마진</h2>
+      <p class="sec-sub">우리 판매가·방어가 / 쿠팡 실결제가(12/5) / 최저가에 붙였을 때 마진</p>
+    </div>
+    <div id="margin-table"></div>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <h2>⑥ 품목별 추천 순위</h2>
+      <p class="sec-sub">선정 후보의 예상 마진 순</p>
+    </div>
+    <div id="rank-table"></div>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><h2>이 표를 읽는 기준</h2></div>
+    <ul class="note" style="padding-left:18px">
+      <li><b>원/kg은 표기 중량 기준</b>입니다. '박스 포함 5kg'로 표기된 상품은 실중량이 5~10% 적어 실제 원/kg은 표보다 5~10% 높습니다.</li>
+      <li><b>가락시장 경락가는 수수료(도매시장법인 4~6%)·하차비·운송비가 빠진 값</b>입니다. 실제 사입은 중도매인과 거래해야 하고 사업자·방문이 필요합니다.</li>
+      <li><b>소포장(1kg·2kg·500g 옵션)은 원/kg이 구조적으로 높아</b> 순위·판정에서 빼고 '규격 다름'으로 표시했습니다.</li>
+      <li><b>비공개 업체</b>(마루채움·딸깨·바롬·재팜·살림팜·봉이네·따고담고·캄므·온데이)는 조건만 공개돼 있고 단가는 상담·승인 뒤에 나옵니다. 품목 리스트는 표에 적었습니다.</li>
+      <li>가격은 <b>2026-12-05 확인값</b>입니다. 시세는 매일 바뀌고, 위탁 단가표도 수시로 갱신됩니다.</li>
+    </ul>
+    <p class="warnbox" style="margin-top:12px">이 저장소는 공개 페이지입니다. 공급단가·마진이 그대로 노출되므로, 외부에 보이지 않아야 하는 값이면 저장소를 비공개로 전환해야 합니다.</p>
+  </section>
+
+  <p class="foot">
+    조사·작성 2026-12-05 · 가격 출처는 표마다 링크<br />
+    <a href="./index.html">대시보드</a> · <a href="./dec.html">12월 등록 품목</a> · <a href="./plan.html">12·1월 계획</a>
+  </p>
+</main>
+
+<script>
+const won = n => (n==null?'–':Number(n).toLocaleString('ko-KR'));
+const pct = m => (m==null?'–':m.toFixed(1)+'%');
+const mcls = m => m==null?'':(m>=20?'m-hi':m>=10?'m-mid':'m-low');
+let DATA=null, SUP={};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function kpis(){
+  const priced = DATA.suppliers.filter(s=>!s.price_public.startsWith('비공개') && !s.price_public.startsWith('부분')).length;
+  const publicAll = DATA.suppliers.filter(s=>s.price_public.startsWith('공개')).length;
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi"><span>검토 업체</span><b>${DATA.suppliers.length}<small>곳</small></b></div>
+    <div class="kpi"><span>단가 공개(전체)</span><b>${publicAll}<small>곳</small></b></div>
+    <div class="kpi"><span>확인 가격</span><b>${DATA.prices.length}<small>건</small></b></div>
+    <div class="kpi"><span>기준일</span><b>12/5<small> 2026</small></b></div>`;
+  document.getElementById('meta-line').textContent = `기준 ${DATA.meta.basis} · 쿠팡 수수료 ${(DATA.meta.fee.coupang*100).toFixed(1)}% + CS ${(DATA.meta.fee.cs*100).toFixed(0)}% = ${(DATA.meta.fee.total*100).toFixed(2)}% 반영 · 배송비 0원 가정`;
+}
+
+function planTable(){
+  const rows = DATA.plan.map(p=>{
+    const s=SUP[p.supplier]||{name:p.supplier};
+    return `<tr class="${p.margin>=20?'':'dim'}">
+      <td class="name" data-label="품목">${esc(p.item_name)}<span class="opt">${esc(p.spec)}</span></td>
+      <td data-label="공급처">${esc(s.name)}<span class="sub">${esc(s.type||'')}</span></td>
+      <td data-label="공급가"><span class="price">${won(p.price)}원</span><span class="sub">${won(p.per_kg)}원/kg</span></td>
+      <td data-label="판매가"><span class="price">${won(p.sale)}원</span></td>
+      <td data-label="마진율"><span class="${mcls(p.margin)}">${pct(p.margin)}</span></td>
+      <td data-label="조건">${esc(p.note)}</td>
+    </tr>`}).join('');
+  document.getElementById('plan-table').innerHTML = `<table class="dec-table"><thead><tr>
+    <th>품목</th><th>공급처</th><th>공급가</th><th>판매가</th><th>마진율</th><th>조건</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+
+  document.getElementById('switch-lines').innerHTML = `<p class="sec-sub" style="margin:0 0 6px"><b>공급처를 바꾸면 살아나는 곳</b></p>
+    <ul class="note" style="padding-left:18px;margin:0">
+      ${DATA.switch.map(s=>`<li><b>${esc(s.item_name)}</b> — ${esc(s.frm)} → <b>${esc(s.to)}</b> 로 바꾸면 마진 <b>${esc(s.gain)}</b></li>`).join('')}
+    </ul>`;
+  document.getElementById('excluded-line').textContent = DATA.excluded.length
+    ? '제외 품목: ' + DATA.excluded.join(', ')
+    : '제외 품목 없음 — 7품목 모두 상한을 맞추는 조합이 있습니다.';
+}
+
+function supplierTable(){
+  const rows = DATA.suppliers.map(s=>`
+    <tr>
+      <td class="name" data-label="업체"><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(s.name)}</a><span class="opt">${esc(s.type)}</span></td>
+      <td data-label="취급 품목">${esc(s.items_count)}</td>
+      <td data-label="단가 공개">${esc(s.price_public)}${s.price_public.startsWith('비공개')?' <span class="tag gray">비공개</span>':''}</td>
+      <td data-label="위탁 조건">${esc(s.cond_public)}</td>
+      <td data-label="배송·마감·CS">${esc(s.ship)}<span class="sub">${esc(s.cutoff)} · ${esc(s.cs)}</span></td>
+      <td data-label="메모">${esc(s.note)}</td>
+    </tr>`).join('');
+  document.getElementById('supplier-table').innerHTML = `<table class="dec-table"><thead><tr>
+    <th>업체</th><th>취급 품목</th><th>단가 공개</th><th>위탁 조건 공개</th><th>배송·마감·CS</th><th>메모</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function itemTables(){
+  document.getElementById('item-tables').innerHTML = DATA.items.map(it=>{
+    const rows = DATA.prices.filter(p=>p.item===it.id)
+      .sort((a,b)=> (b.comparable-a.comparable) || (a.price_per_kg-b.price_per_kg));
+    const best = rows.find(r=>r.comparable && r.grade==='확정');
+    const trs = rows.map(r=>{
+      const s=SUP[r.supplier]||{name:r.supplier};
+      const v = r.verdict==='경쟁 가능' ? '<span class="tag ok">경쟁 가능</span>'
+              : r.verdict==='규격 다름' ? '<span class="tag gray">규격 다름</span>'
+              : r.verdict==='경쟁 불가' ? '<span class="tag no">경쟁 불가</span>'
+              : `<span class="tag warn">${esc(r.verdict)}</span>`;
+      return `<tr class="${r===best?'best':''} ${r.comparable?'':'dim'}">
+        <td class="name" data-label="공급처">${esc(s.name)}<span class="opt">${esc(r.spec)}</span></td>
+        <td data-label="공급가"><span class="price">${won(r.price)}원</span><span class="sub">${won(r.price_per_kg)}원/kg</span></td>
+        <td data-label="조건">${esc(r.conditions)}</td>
+        <td data-label="판정">${v}${r.gap_won>0?`<span class="sub">-${won(r.gap_won)}원</span>`:''}</td>
+        <td data-label="우리 판매가 마진"><span class="${mcls(r.margin_at_sale)}">${pct(r.margin_at_sale)}</span>${r.margin_at_defence!=null?`<span class="sub">방어 ${pct(r.margin_at_defence)}</span>`:''}</td>
+        <td data-label="등급·출처"><span class="tag ${r.grade==='확정'?'ok':'wait'}">${esc(r.grade)}</span><span class="sub">${esc(r.note||'')}</span><span class="sub">${esc(r.checked_at)}</span></td>
+      </tr>`}).join('');
+    return `<div class="item-block">
+      <div class="item-head"><h3>${esc(it.name)}</h3>
+        <span class="meta">${esc(it.spec)} · 판매 ${won(it.sale)}원${it.defence?` / 방어 ${won(it.defence)}원`:''} · 경쟁 최저 ${won(it.comp.min)} / 중간 ${won(it.comp.mid)} / 최고 ${won(it.comp.max)}</span></div>
+      <table class="dec-table"><thead><tr>
+        <th>공급처 · 규격</th><th>공급가</th><th>조건</th><th>중간가 20% 판정</th><th>우리 판매가 마진</th><th>등급·메모</th>
+      </tr></thead><tbody>${trs}</tbody></table>
+    </div>`}).join('');
+}
+
+function capTable(){
+  const rows = DATA.items.map(it=>{
+    const c=it.comp;
+    return `<tr>
+      <td class="name" data-label="품목">${esc(it.name)}<span class="opt">${esc(it.spec)}</span></td>
+      <td data-label="경쟁 최저 / 중간">${won(c.min)} / ${won(c.mid)}원</td>
+      <td data-label="최저가 · 20%"><span class="price">${won(c.cap20_min)}원</span><span class="sub">${won(c.cap20_min_kg)}원/kg</span></td>
+      <td data-label="최저가 · 15%">${won(c.cap15_min)}원<span class="sub">${won(c.cap15_min/(it.unit_kg))}원/kg</span></td>
+      <td data-label="중간가 · 20%"><span class="price">${won(c.cap20_mid)}원</span><span class="sub">${won(c.cap20_mid_kg)}원/kg</span></td>
+      <td data-label="중간가 · 15%">${won(c.cap15_mid)}원<span class="sub">${won(c.cap15_mid/(it.unit_kg))}원/kg</span></td>
+    </tr>`}).join('');
+  document.getElementById('cap-table').innerHTML = `<table class="dec-table"><thead><tr>
+    <th>품목 · 규격</th><th>쿠팡 경쟁가 최저 / 중간</th><th>최저가에 팔 때<br>20% 상한</th><th>최저가·15%</th><th>중간가에 팔 때<br>20% 상한</th><th>중간가·15%</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function marginTable(){
+  const rows = DATA.items.map(it=>{
+    const p = DATA.plan.find(x=>x.item===it.id);
+    const r = DATA.prices.find(x=>x.item===it.id && x.supplier===p.supplier && x.spec===p.spec) || {};
+    const lowM = r.margin_at_min_kg;
+    return `<tr>
+      <td class="name" data-label="품목">${esc(it.name)}<span class="opt">${esc(p.supplier==='waldob'?'월억도전':'팡이유통'} 기준 ${won(p.price)}원</span></td>
+      <td data-label="우리 판매가"><span class="price">${won(it.sale)}원</span>${it.defence?`<span class="sub">방어 ${won(it.defence)}원</span>`:''}</td>
+      <td data-label="마진(권장/방어)"><span class="${mcls(p.margin)}">${pct(p.margin)}</span>${r.margin_at_defence!=null?`<span class="sub">방어 ${pct(r.margin_at_defence)}</span>`:''}</td>
+      <td data-label="쿠팡 실결제가"><span class="price">${won(it.comp.min)} · ${won(it.comp.mid)} · ${won(it.comp.max)}</span><span class="sub">최저 · 중간 · 최고</span></td>
+      <td data-label="최저가에 붙이면"><span class="${mcls(lowM)}">${pct(lowM)}</span></td>
+    </tr>`}).join('');
+  document.getElementById('margin-table').innerHTML = `<table class="dec-table"><thead><tr>
+    <th>품목</th><th>우리 판매가</th><th>마진</th><th>쿠팡 실결제가(12/5)</th><th>최저가에 붙이면</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function rankTable(){
+  const rows = [...DATA.plan].sort((a,b)=>b.margin-a.margin).map((p,i)=>{
+    const it = DATA.items.find(x=>x.id===p.item);
+    const base = it.base_margin;
+    const diff = (p.margin - base);
+    return `<tr>
+      <td data-label="순위"><b>${i+1}</b></td>
+      <td class="name" data-label="품목">${esc(p.item_name)}<span class="opt">${esc(p.spec)}</span></td>
+      <td data-label="공급처">${esc((SUP[p.supplier]||{}).name||p.supplier)}<span class="sub">${won(p.price)}원 · ${won(p.per_kg)}원/kg</span></td>
+      <td data-label="판매가">${won(p.sale)}원</td>
+      <td data-label="마진율"><span class="${mcls(p.margin)}">${pct(p.margin)}</span></td>
+      <td data-label="기존(팡이) 대비">${diff>=0?'+':''}${diff.toFixed(1)}%p<span class="sub">기존 ${pct(base)}</span></td>
+    </tr>`}).join('');
+  document.getElementById('rank-table').innerHTML = `<table class="dec-table"><thead><tr>
+    <th>순위</th><th>품목</th><th>공급처</th><th>판매가</th><th>마진율</th><th>기존(팡이) 대비</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+fetch('./data/sourcing.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  DATA=d; SUP=Object.fromEntries(d.suppliers.map(s=>[s.id,s]));
+  kpis(); planTable(); supplierTable(); itemTables(); capTable(); marginTable(); rankTable();
+  document.getElementById('brand-sub').textContent = `${d.suppliers.length}곳 조사 · ${d.prices.length}건 가격`;
+}).catch(e=>{
+  document.getElementById('view').insertAdjacentHTML('beforeend',
+    '<p class="note" style="color:#b3261e">데이터(data/sourcing.json)를 불러오지 못했습니다: '+esc(e.message)+'</p>');
+});
+</script>
+</body>
+</html>
