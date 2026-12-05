@@ -495,8 +495,7 @@
   #paneSettle .st-in { font-size: 12.5px; padding: 6px 8px; }
   #paneSettle .st-table { font-size: 12px; }
   #paneSettle .st-table thead th { font-size: 11px; }
-  #paneSettle .st-wgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #paneSettle .st-check-grid, #paneSettle .st-nego { grid-template-columns: 1fr; }
+  #paneSettle .st-wgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (prefers-color-scheme: dark) {
     #paneSettle .st-card, #paneSettle .st-bar, #paneSettle .st-table, #paneSettle .st-tablewrap,
     #paneSettle .st-nego-row, #paneSettle .st-check, #paneSettle .st-in { background: var(--surface); color: var(--ink); }
@@ -597,8 +596,8 @@
 .st-pool em { font-style: normal; color: var(--muted, #6b7c91); font-weight: 600; }
 
 .st-wgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 6px; margin-bottom: 8px; }
-.st-wf { display: flex; align-items: center; gap: 4px; font-size: 10.2px; color: var(--muted, #6b7c91); }
-.st-wf span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-wf { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 10.2px; color: var(--muted, #6b7c91); }
+.st-wf span { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .st-wf .st-in { width: 52px; flex: 0 0 auto; padding: 3px 4px; font-size: 10.8px; }
 
 .st-tags { display: flex; flex-wrap: wrap; gap: 3px; }
@@ -611,6 +610,8 @@
 .st-x { border: 0; background: transparent; color: #b0bccb; font-size: 14px; line-height: 1; cursor: pointer; padding: 0 3px; }
 .st-x:hover { color: var(--danger, #d93636); }
 .st-side-only { font-size: 10.6px; color: var(--text-2, #3c4b5f); }
+.st-table td.st-side-cell { width: 92px; }
+.st-table td.st-side-cell .st-in { min-width: 86px; }
 
 .st-tabs { display: flex; gap: 5px; margin: 2px 0 8px; }
 .st-tab { border: 1px solid var(--line, #dfe6ef); background: #fff; color: var(--text-2, #3c4b5f); border-radius: 999px; padding: 4px 11px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; }
@@ -2050,7 +2051,7 @@
     return '<tr data-pid="' + esc(p.id) + '">' +
       '<td><input class="st-in" type="text" data-f="people.' + i + '.name" value="' + esc(p.name) + '" placeholder="이름" autocomplete="off"></td>' +
       '<td><input class="st-in" type="text" data-f="people.' + i + '.org" value="' + esc(p.org) + '" placeholder="소속·직급" autocomplete="off"></td>' +
-      '<td>' + (sides.length > 1
+      '<td class="st-side-cell">' + (sides.length > 1
         ? '<select class="st-in" data-f="people.' + i + '.side">' + sides.map(function (k) {
             return '<option value="' + k + '"' + (p.side === k ? ' selected' : '') + '>' + esc(E.SIDE_LABEL[k]) + '</option>';
           }).join('') + '</select>'
