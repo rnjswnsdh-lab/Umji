@@ -130,9 +130,9 @@
     '<section class="card" style="background:linear-gradient(180deg,#fffaf7,#fff);border-color:#f6d8c6">' +
       '<div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">' +
         '<div>' +
-          '<p class="eyebrow" style="margin-bottom:4px">2026-12-05 수급가 기준</p>' +
-          '<h2 style="font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0">12월 등록 품목 — 5종 확정안</h2>' +
-          '<p style="font-size:12.5px;color:#6b7280;margin-top:5px">판매가(권장·방어) · 마진율 · 쿠팡 경쟁가 · CS 조건 · 등록 상태를 한 표로 정리했습니다. 쿠팡 경쟁가는 2026-12-05 실측으로 채웠습니다.</p>' +
+          '<p class="eyebrow" style="margin-bottom:4px">2026-12-05 쿠팡 최저가 기준</p>' +
+          '<h2 style="font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0">12월 품목 판정 — A 2 · B 4 · C 1</h2>' +
+          '<p style="font-size:12.5px;color:#6b7280;margin-top:5px">마진 = 판매가×0.8634 − 공급가(수수료 11.66% + CS 2%) · 쿠팡 최저가에서 10%가 나오는지로 A/B/C를 가렸습니다. 공급가 상한(10%)과 전일 대비 변동은 매일 07:30 점검이 봅니다.</p>' +
         '</div>' +
         '<a class="btn" href="./dec.html">표 보기 →</a>' +
       '</div>' +
@@ -250,7 +250,7 @@
 
     return '' +
     '<section class="card" style="background:#fffaf7;border-color:#f6d8c6;padding:12px 16px">' +
-      '<p style="font-size:12.5px;color:#8a3d18;margin:0;line-height:1.6">12월 등록 확정안(2026-12-05 수급가 기준)은 <a href="./dec.html" style="color:var(--brand);font-weight:800;text-decoration:underline">12월 등록 품목</a>에 있습니다. 이 탭은 계산기·운영용입니다.</p>' +
+      '<p style="font-size:12.5px;color:#8a3d18;margin:0;line-height:1.6">12월 품목 판정(2026-12-05 쿠팡 최저가 기준 A/B/C)은 <a href="./dec.html" style="color:var(--brand);font-weight:800;text-decoration:underline">12월 등록 품목</a>에 있습니다. 이 탭은 계산기·운영용입니다.</p>' +
     '</section>' +
     '<section class="card">' +
       '<div class="sec-head"><h2>마진 계산기</h2>' +
