@@ -1,9 +1,9 @@
 {
   "meta": {
     "project": "엄지푸드 쿠팡윙 위탁판매",
-    "asOf": "2026-12-05",
+    "asOf": "2026-12-06",
     "basis": "쿠팡 최저가 기준(2026-12-05 비로그인 검색 실측)",
-    "updatedLabel": "2026-12-05 15:50 (KST)",
+    "updatedLabel": "2026-12-06 05:31 (KST)",
     "feePct": 11.66,
     "csPct": 2.0,
     "conv": 0.8634,
@@ -57,12 +57,12 @@
       "ship": 0,
       "feePct": 11.66,
       "csPct": 2.0,
-      "price": 28900,
+      "price": 24900,
       "defence": 26400,
-      "priceStatus": "draft",
-      "priceConfirmedAt": null,
-      "margin": 6152,
-      "marginRate": 21.3,
+      "priceStatus": "confirmed",
+      "priceConfirmedAt": "2026-12-06",
+      "margin": 2699,
+      "marginRate": 10.8,
       "wholesale": 18800,
       "wholesaleSource": "팡이유통 2026-12-05 단가표 해당 SKU 줄(택배 포함)",
       "coupangLow": 24900,
@@ -92,23 +92,24 @@
       "shipNote": "당일 출고 원칙(날씨 영향 시 익일) · 발주 마감 10:00",
       "content": {
         "status": "review",
-        "note": "12/2 레이아웃 목업 시안만 있음 — 실물 PNG 없음",
-        "updatedAt": "2026-12-05",
+        "note": "썸네일·상세페이지 업로드 완료 — 상세에 '등록 전 시안 · 29,900원' 문구 정리 필요",
+        "updatedAt": "2026-12-06",
         "thumbUrl": null,
         "detailUrl": null
       },
       "listing": {
-        "status": "todo",
+        "status": "registered",
         "category": "과일 > 제철과일",
         "shipping": "무료배송",
         "checks": {
-          "category": false,
-          "price": false,
-          "shipping": false,
-          "thumb": false,
-          "detail": false
+          "category": true,
+          "price": true,
+          "shipping": true,
+          "thumb": true,
+          "detail": true
         },
-        "registeredAt": null
+        "registeredAt": "2026-12-06",
+        "productId": "16496571336"
       },
       "order": {
         "status": "awaiting-approval",
@@ -118,21 +119,26 @@
       "pipeline": [
         {
           "state": "done",
-          "label": "확정(A/B)",
+          "label": "확정(A)",
           "note": "2026-12-05 쿠팡 최저가 기준 판정",
           "links": []
         },
         {
           "state": "progress",
-          "label": "목업만",
-          "note": "12/2 레이아웃 목업 시안만 있음 — 실물 PNG 없음",
+          "label": "확인 필요",
+          "note": "업로드 완료 · '등록 전 시안' 문구 정리 남음",
           "links": []
         },
         {
-          "state": "todo",
-          "label": "미등록",
-          "note": "쿠팡윙 등록은 준오님이 직접 · 지금 등록 0건",
-          "links": []
+          "state": "done",
+          "label": "등록 완료 · 판매중지",
+          "note": "16496571336 · (상)750g 19,500원 / 1kg 24,900원 택1",
+          "links": [
+            {
+              "label": "쿠팡윙 상품 수정",
+              "href": "https://wing.coupang.com/tenants/seller-web/vendor-inventory/modify?vendorInventoryId=16496571336"
+            }
+          ]
         },
         {
           "state": "wait",
@@ -142,8 +148,8 @@
         },
         {
           "state": "wait",
-          "label": "판매 전",
-          "note": "등록·발주 뒤에 판매 시작",
+          "label": "판매중지",
+          "note": "판매 개시 전 가격 재확인·소비자상담 번호·팡이 배송 예외",
           "links": []
         }
       ]
@@ -160,8 +166,8 @@
       "csPct": 2.0,
       "price": 19500,
       "defence": null,
-      "priceStatus": "draft",
-      "priceConfirmedAt": null,
+      "priceStatus": "confirmed",
+      "priceConfirmedAt": "2026-12-06",
       "margin": 2736,
       "marginRate": 14.0,
       "wholesale": 14100,
@@ -192,24 +198,25 @@
       "exposureNote": "750g 원/kg 중앙값 39,867원(1kg 25,900원의 1.5배) — 22,900원이면 24.8%, 24,900원이면 29.7%",
       "shipNote": "당일 출고 원칙 · 발주 마감 10:00",
       "content": {
-        "status": "todo",
-        "note": "시안 없음 — 1kg 라인 규격 대안",
-        "updatedAt": "2026-12-05",
+        "status": "review",
+        "note": "썸네일·상세페이지 업로드 완료 — 상세에 '등록 전 시안 · 29,900원' 문구 정리 필요",
+        "updatedAt": "2026-12-06",
         "thumbUrl": null,
         "detailUrl": null
       },
       "listing": {
-        "status": "todo",
+        "status": "registered",
         "category": "과일 > 제철과일",
         "shipping": "무료배송",
         "checks": {
-          "category": false,
-          "price": false,
-          "shipping": false,
-          "thumb": false,
-          "detail": false
+          "category": true,
+          "price": true,
+          "shipping": true,
+          "thumb": true,
+          "detail": true
         },
-        "registeredAt": null
+        "registeredAt": "2026-12-06",
+        "productId": "16496571336"
       },
       "order": {
         "status": "awaiting-approval",
@@ -219,21 +226,26 @@
       "pipeline": [
         {
           "state": "done",
-          "label": "확정(A/B)",
+          "label": "확정(A)",
           "note": "2026-12-05 쿠팡 최저가 기준 판정",
           "links": []
         },
         {
-          "state": "todo",
-          "label": "시안 없음",
-          "note": "시안 없음 — 1kg 라인 규격 대안",
+          "state": "progress",
+          "label": "확인 필요",
+          "note": "업로드 완료 · '등록 전 시안' 문구 정리 남음",
           "links": []
         },
         {
-          "state": "todo",
-          "label": "미등록",
-          "note": "쿠팡윙 등록은 준오님이 직접 · 지금 등록 0건",
-          "links": []
+          "state": "done",
+          "label": "등록 완료 · 판매중지",
+          "note": "16496571336 · (상)750g 19,500원 / 1kg 24,900원 택1",
+          "links": [
+            {
+              "label": "쿠팡윙 상품 수정",
+              "href": "https://wing.coupang.com/tenants/seller-web/vendor-inventory/modify?vendorInventoryId=16496571336"
+            }
+          ]
         },
         {
           "state": "wait",
@@ -243,8 +255,8 @@
         },
         {
           "state": "wait",
-          "label": "판매 전",
-          "note": "등록·발주 뒤에 판매 시작",
+          "label": "판매중지",
+          "note": "판매 개시 전 가격 재확인·소비자상담 번호·팡이 배송 예외",
           "links": []
         }
       ]
@@ -462,22 +474,22 @@
     },
     {
       "id": "P14",
-      "name": "하우스 한라봉 3kg 중과",
-      "spec": "3kg · 중과 12과 내외 · 박스 포함",
+      "name": "하우스 한라봉 3kg 가정용 혼합과",
+      "spec": "3kg · 가정용 혼합과(크기 혼합) · 박스 포함",
       "category": "과일",
-      "supplierId": "SUP-pangyi",
-      "supplier": "팡이유통",
+      "supplierId": "SUP-waldob",
+      "supplier": "월억도전",
       "ship": 0,
       "feePct": 11.66,
       "csPct": 2.0,
-      "price": 27900,
+      "price": 21880,
       "defence": null,
-      "priceStatus": "draft",
-      "priceConfirmedAt": null,
-      "margin": 4989,
-      "marginRate": 17.9,
-      "wholesale": 19100,
-      "wholesaleSource": "팡이유통 2026-12-05 단가표 해당 SKU 줄(택배 포함)",
+      "priceStatus": "confirmed",
+      "priceConfirmedAt": "2026-12-06",
+      "margin": 2191,
+      "marginRate": 10.0,
+      "wholesale": 16700,
+      "wholesaleSource": "월억도전 「제주 한라봉 가정용 혼합과」 3kg 16,700원 · 무료배송 (2026-12-06 확인)",
       "coupangLow": 23700,
       "coupangMid": 25400,
       "coupangHigh": 30200,
@@ -504,59 +516,65 @@
       "exposureNote": "최저 23,700원이 4위(리뷰 0) — 3kg 상품 전부 리뷰 0, 시장 자체가 신규",
       "shipNote": "출고까지 1~3일 · 발주 마감 10:00",
       "content": {
-        "status": "todo",
-        "note": "시안 없음",
-        "updatedAt": "2026-12-05",
+        "status": "done",
+        "note": "썸네일 1000×1000 · 상세 1560×12,928 완료 (가정용 혼합과 문구 반영)",
+        "updatedAt": "2026-12-06",
         "thumbUrl": null,
         "detailUrl": null
       },
       "listing": {
-        "status": "todo",
+        "status": "registered",
         "category": "과일 > 제철과일",
         "shipping": "무료배송",
         "checks": {
-          "category": false,
-          "price": false,
-          "shipping": false,
-          "thumb": false,
-          "detail": false
+          "category": true,
+          "price": true,
+          "shipping": true,
+          "thumb": true,
+          "detail": true
         },
-        "registeredAt": null
+        "registeredAt": "2026-12-06",
+        "productId": "16497029092"
       },
       "order": {
         "status": "awaiting-approval",
         "label": "준오님 승인 대기",
-        "note": "팡이유통 계좌이체(또는 예치금) — 발주·결제는 준오님 승인 뒤에만"
+        "note": "월억도전 계좌이체·예치금 — 발주·결제는 준오님 승인 뒤에만"
       },
       "pipeline": [
         {
           "state": "done",
-          "label": "확정(A/B)",
-          "note": "2026-12-05 쿠팡 최저가 기준 판정",
+          "label": "확정(B)",
+          "note": "2026-12-05 쿠팡 최저가 기준 판정 · 판매가 21,880원 확정",
           "links": []
         },
         {
-          "state": "todo",
-          "label": "시안 없음",
-          "note": "시안 없음",
+          "state": "done",
+          "label": "시안 완료",
+          "note": "썸네일·상세 업로드 완료",
           "links": []
         },
         {
-          "state": "todo",
-          "label": "미등록",
-          "note": "쿠팡윙 등록은 준오님이 직접 · 지금 등록 0건",
-          "links": []
+          "state": "done",
+          "label": "등록 완료 · 판매중지",
+          "note": "16497029092 · 21,880원 · 자동가격조정 OFF",
+          "links": [
+            {
+              "label": "쿠팡윙 상품 수정",
+              "href": "https://wing.coupang.com/tenants/seller-web/vendor-inventory/modify?vendorInventoryId=16497029092"
+            }
+          ]
         },
         {
           "state": "wait",
           "label": "준오님 승인 대기",
-          "note": "팡이유통 계좌이체(또는 예치금) — 발주·결제는 준오님 승인 뒤에만",
+          "note": "월억도전 16,700원 — 발주·결제는 준오님 승인 뒤에만",
           "links": []
         },
         {
           "state": "wait",
-          "label": "판매 전",
-          "note": "등록·발주 뒤에 판매 시작",
+          "label": "판매중지",
+          "note": "판매 개시 전 주말 출고·소비자상담 번호 확인",
           "links": []
         }
       ]
@@ -887,7 +905,7 @@
       "days": "평일 — 공지 '운영시간 주말 제외 9:30~17:30' · 발주 마감 10:00",
       "weekend": "no",
       "daysNote": "품목별 당일~3일 출고 · 절임배추 '주말을 제외한 월~금 출고' 상품 있음",
-      "note": "현재 12월 7품목 기준선. 최저가 비교의 기준.",
+      "note": "현재 12월 7품목 기준선. 최저가 비교의 기준. 단가표 2행 '공급가는 택배비 포함 금액입니다' 확인(2026-12-06) · 제주·도서산간·합배송·수산 예외는 메일 문의, 답변 대기.",
       "url": "https://docs.google.com/spreadsheets (팡이유통 상품 리스트)"
     },
     {
