@@ -191,7 +191,7 @@ function renderKpis(){
     <div class="kpi"><span>단가 공개(전체)</span><b>${publicAll}<small>곳</small></b></div>
     <div class="kpi"><span>확인 가격</span><b>${DATA.prices.length}<small>건</small></b></div>
     <div class="kpi"><span>기준일</span><b>12/5<small> 2026</small></b></div>`;
-  document.getElementById('meta-line').textContent = `기준 ${DATA.meta.basis} · 쿠팡 수수료 ${(DATA.meta.fee.coupang*100).toFixed(1)}% + CS ${(DATA.meta.fee.cs*100).toFixed(0)}% = ${(DATA.meta.fee.total*100).toFixed(2)}% 반영 · 배송비 0원 가정`;
+  document.getElementById('meta-line').textContent = `기준 ${DATA.meta.basis} · 쿠팡 수수료 11.66%(10.6%+VAT) + CS 2% = 13.66% 반영 · 배송비 0원 가정`;
 }
 
 function renderPlan(){
@@ -223,7 +223,7 @@ function renderSuppliers(){
     <tr>
       <td class="name" data-label="업체"><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(s.name)}</a><span class="opt">${esc(s.type)}</span></td>
       <td data-label="취급 품목">${esc(s.items_count)}</td>
-      <td data-label="단가 공개">${esc(s.price_public)}${s.price_public.startsWith('비공개')?' <span class="tag gray">비공개</span>':''}</td>
+      <td data-label="단가 공개">${esc(s.price_public)}</td>
       <td data-label="위탁 조건">${esc(s.cond_public)}</td>
       <td data-label="배송·마감·CS">${esc(s.ship)}<span class="sub">${esc(s.cutoff)} · ${esc(s.cs)}</span></td>
       <td data-label="메모">${esc(s.note)}</td>
@@ -248,7 +248,7 @@ function renderItems(){
         <td class="name" data-label="공급처">${esc(s.name)}<span class="opt">${esc(r.spec)}</span></td>
         <td data-label="공급가"><span class="price">${won(r.price)}원</span><span class="sub">${won(r.price_per_kg)}원/kg</span></td>
         <td data-label="조건">${esc(r.conditions)}</td>
-        <td data-label="판정">${v}${r.gap_won>0?`<span class="sub">-${won(r.gap_won)}원</span>`:''}</td>
+        <td data-label="판정">${v}${(r.gap_won>0 && r.verdict==='경쟁 불가')?`<span class="sub">-${won(r.gap_won)}원</span>`:''}</td>
         <td data-label="우리 판매가 마진"><span class="${mcls(r.margin_at_sale)}">${pct(r.margin_at_sale)}</span>${r.margin_at_defence!=null?`<span class="sub">방어 ${pct(r.margin_at_defence)}</span>`:''}</td>
         <td data-label="등급·출처"><span class="tag ${r.grade==='확정'?'ok':'wait'}">${esc(r.grade)}</span><span class="sub">${esc(r.note||'')}</span><span class="sub">${esc(r.checked_at)}</span></td>
       </tr>`}).join('');
@@ -268,9 +268,9 @@ function renderCaps(){
       <td class="name" data-label="품목">${esc(it.name)}<span class="opt">${esc(it.spec)}</span></td>
       <td data-label="경쟁 최저 / 중간">${won(c.min)} / ${won(c.mid)}원</td>
       <td data-label="최저가 · 20%"><span class="price">${won(c.cap20_min)}원</span><span class="sub">${won(c.cap20_min_kg)}원/kg</span></td>
-      <td data-label="최저가 · 15%">${won(c.cap15_min)}원<span class="sub">${won(c.cap15_min/(it.unit_kg))}원/kg</span></td>
+      <td data-label="최저가 · 15%">${won(c.cap15_min)}원<span class="sub">${won(Math.round(c.cap15_min/it.unit_kg))}원/kg</span></td>
       <td data-label="중간가 · 20%"><span class="price">${won(c.cap20_mid)}원</span><span class="sub">${won(c.cap20_mid_kg)}원/kg</span></td>
-      <td data-label="중간가 · 15%">${won(c.cap15_mid)}원<span class="sub">${won(c.cap15_mid/(it.unit_kg))}원/kg</span></td>
+      <td data-label="중간가 · 15%">${won(c.cap15_mid)}원<span class="sub">${won(Math.round(c.cap15_mid/it.unit_kg))}원/kg</span></td>
     </tr>`}).join('');
   document.getElementById('cap-table').innerHTML = `<table class="dec-table"><thead><tr>
     <th>품목 · 규격</th><th>쿠팡 경쟁가 최저 / 중간</th><th>최저가에 팔 때<br>20% 상한</th><th>최저가·15%</th><th>중간가에 팔 때<br>20% 상한</th><th>중간가·15%</th>
@@ -282,7 +282,7 @@ function renderMargins(){
     const p = DATA.plan.find(x=>x.item===it.id);
     const r = DATA.prices.find(x=>x.item===it.id && x.supplier===p.supplier && x.spec===p.spec) || {};
     const lowM = r.margin_at_min_kg;
-    const supName = p.supplier==='waldob' ? '월억도전' : '팡이유통';
+    const supName = (SUP[p.supplier]||{}).name || p.supplier;
     const defenceLine = it.defence ? '<span class="sub">방어 '+won(it.defence)+'원</span>' : '';
     const defenceMargin = (r.margin_at_defence!=null) ? '<span class="sub">방어 '+pct(r.margin_at_defence)+'</span>' : '';
     return '<tr>'

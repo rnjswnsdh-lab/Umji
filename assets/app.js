@@ -57,16 +57,6 @@
     Store.onChange(function () { render(); });
     Store.init().then(function () {
       App.calc = initCalc();
-      if (window.UmjiLock) {
-        UmjiLock.apply(document);
-        UmjiLock.onChange(function () {
-          if (!Store.get()) return;
-          var wasItemModal = !$('#modal').hidden && !!$('#im-out');
-          var modalId = App._modalItem;
-          render();
-          if (wasItemModal && modalId && Store.item(modalId)) openItemModal(modalId);
-        });
-      }
       render();
       updateSaved({ at: Store.savedAt, dirty: false });
     }).catch(function (err) {
@@ -284,14 +274,10 @@
 
     '<section class="card">' +
       '<div class="sec-head"><h2>유망 품목 마진·경쟁력 비교</h2>' +
-        '<p class="sec-sub">공급가를 바꾸면 그 값으로 원가가 고정되고, 마진율·마진액·목표 최소 판매가·경쟁력 판정이 즉시 다시 계산됩니다. 공급가는 잠금을 열어야 보이고, 비밀번호는 이 브라우저에만 저장됩니다.</p></div>' +
+        '<p class="sec-sub">공급가를 바꾸면 그 값으로 원가가 고정되고, 마진율·마진액·목표 최소 판매가·경쟁력 판정이 즉시 다시 계산됩니다.</p></div>' +
       '<p class="banner">' + (items.length && items.every(function (i) { return i.sample; })
         ? '지금 표시된 품목은 <b>샘플</b>입니다. 1단계 단가표 분석이 끝나면 실제 후보로 바뀝니다.'
         : '판매가 확정 → 콘텐츠 제작 → 쿠팡윙 등록 순서로 진행하세요.') + '</p>' +
-      '<div class="lock-bar">' +
-        '<button class="btn ghost sm" type="button" data-lock-btn>공급가 열기</button>' +
-        '<span class="hint">공급가·마진액은 잠금 뒤에 있습니다. 비밀번호는 처음 여는 사람이 화면에서 정하고 이 브라우저에만 저장됩니다 — 잊으면 다시 정하면 됩니다.</span>' +
-      '</div>' +
       '<div class="toolbar">' +
         '<label class="field grow"><span class="sr">검색</span>' +
           '<input type="search" id="pq" placeholder="품목·카테고리 검색" value="' + esc(App.filter.q) + '" autocomplete="off"></label>' +
@@ -388,21 +374,46 @@
     }).join('');
   }
 
+  /** 마진율 칸에 딸리는 보조줭: 마진액·목표 최소 판매가 */
+  function marginSubHtml(it, b) {
+    if (!b.costKnown) return '공급가 미확인';
+    var min = Calc.minPriceFor(it, Store.cfg());
+    var parts = ['마진 ' + won(b.margin) + '원'];
+    if (b.source === 'rate') parts.push('역산 원가');
+    if (min) parts.push('목표 최소 ' + won(min) + '원');
+    return parts.join(' · ');
+  }
+
+  /** 공급가 칸 — 공급가를 직접 고칠 수 있고, 고치면 그 행의 마진이 바로 다시 계산됩니다. */
+  function wholesaleCell(it) {
+    var has = Calc.hasWholesale(it);
+    return '<input class="cell-input" type="number" min="0" step="100" inputmode="numeric" ' +
+        'data-act="wholesale" data-id="' + esc(it.id) + '" value="' + (has ? Number(it.wholesale) : '') + '" ' +
+        'placeholder="미확인" aria-label="' + esc(it.name) + ' 공급가">' +
+      (has ? '' : '<span class="tag sample" style="margin-top:3px">미확인</span>');
+  }
+
   function rowCells(it) {
     var b = Calc.breakdown(it, Store.cfg());
     var comp = Calc.competitiveness(it);
     var v = Calc.verdict(it, Store.cfg());
     var isC = it.priceStatus === 'confirmed';
+    var has = Calc.hasWholesale(it);
+    var minMarginPct = Store.cfg().minMarginPct || 12;
+    var pctCls = b.costKnown ? (b.marginPct >= minMarginPct ? 'pct hi' : 'pct lo') : 'pct';
     return '<td class="name" data-label="품목"><button class="link" data-act="open-item" data-id="' + esc(it.id) + '">' + esc(it.name) + '</button>' +
         ' <span class="tag sample">' + (it.sample ? '샘플' : '분석') + '</span>' +
         '<span class="row-sub">' + esc(Store.supplierName(it.supplierId)) + '</span></td>' +
+      '<td class="num" data-label="공급가">' + wholesaleCell(it) + '</td>' +
       '<td class="num" data-label="배송비">' + (Number(it.ship) ? won(it.ship) : '무료') + '</td>' +
       '<td class="num" data-label="판매가">' +
         (isC
           ? '<span class="locked">' + won(it.price) + '</span> <span class="tag up">확정</span>'
           : '<input class="cell-input" type="number" min="0" step="100" inputmode="numeric" data-act="price" data-id="' + esc(it.id) + '" value="' + it.price + '" aria-label="' + esc(it.name) + ' 판매가">') +
       '</td>' +
-      '<td class="num" data-label="마진율"><span class="' + (b.marginPct >= (Store.cfg().minMarginPct || 12) ? 'pct hi' : 'pct lo') + '" id="m-' + esc(it.id) + '-pct">' + pct(b.marginPct) + '</span></td>' +
+      '<td class="num" data-label="마진율"><span class="' + pctCls + '" id="m-' + esc(it.id) + '-pct">' + pct(b.marginPct) + '</span>' +
+        '<span class="row-sub" id="m-' + esc(it.id) + '-sub">' + marginSubHtml(it, b) + '</span>' +
+        (!has ? '<span class="tag sample">공급가 미확인</span>' : '') + '</td>' +
       '<td class="num" data-label="경쟁 최저가">' + won(it.rivalLow) + '</td>' +
       '<td data-label="경쟁력"><span class="tag ' + comp.cls + '" id="m-' + esc(it.id) + '-comp">' + esc(comp.label) + '</span></td>' +
       '<td data-label="판정"><span class="tag ' + v.cls + '" id="m-' + esc(it.id) + '-verdict" title="' + esc(v.reason || '') + '">' + esc(v.label) + '</span></td>' +
@@ -414,8 +425,15 @@
   function pricingSummary() {
     var items = Store.get().items || [];
     var st = Store.stats();
-    var below = items.filter(function (i) { return Calc.breakdown(i, Store.cfg()).marginPct < (Store.cfg().minMarginPct || 12); }).length;
-    return '총 ' + items.length + '품목 · 확정 ' + st.confirmed + '건 · 평균 마진율 ' + pct(st.avgMarginPct) + ' · 마진 기준 미달 ' + below + '건';
+    var cfg = Store.cfg();
+    var below = 0, unknown = 0;
+    items.forEach(function (i) {
+      var b = Calc.breakdown(i, cfg);
+      if (!b.costKnown) unknown++;
+      else if (b.marginPct < (cfg.minMarginPct || 12)) below++;
+    });
+    return '총 ' + items.length + '품목 · 확정 ' + st.confirmed + '건 · 평균 마진율 ' + pct(st.avgMarginPct) +
+      ' · 마진 기준 미달 ' + below + '건' + (unknown ? ' · 공급가 미확인 ' + unknown + '건' : '');
   }
 
   /* ───────── 3. 콘텐츠 ───────── */
@@ -615,7 +633,7 @@
 
     var sample = JSON.stringify({
       id: 'L-20261202-01', date: '2026-12-02', itemId: 'P1', itemName: '서귀포 타이벡감귤 5kg 로얄과',
-      supplier: '공급사 P', channel: '쿠팡', qty: 20, price: 13900, marginPct: 29.5,
+      supplier: '팡이유통', channel: '쿠팡', qty: 20, price: 13900, marginPct: 29.5,
       cancelled: false, cancelNote: '', ship: '무료', note: '오전 10시 마감 전 발주'
     }, null, 2);
 
@@ -786,6 +804,18 @@
       return;
     }
 
+    if (act === 'wholesale') {
+      var wid = t.getAttribute('data-id');
+      var wit = Store.item(wid);
+      var raw = String(t.value == null ? '' : t.value).replace(/[^0-9.]/g, '');
+      var wv = raw === '' ? 0 : Number(raw);
+      /* 공급가를 비우면(또는 0) '미확인'으로 두고, 그때만 예전 마진율 역산으로 돌아갑니다. */
+      wit.wholesale = (isFinite(wv) && wv > 0) ? wv : null;
+      refreshRow(wid);
+      Store.scheduleSave();
+      return;
+    }
+
     if (act === 'item-field') {
       var iid = t.getAttribute('data-id');
       var f = t.getAttribute('data-field');
@@ -910,11 +940,14 @@
     var b = Calc.breakdown(it, Store.cfg());
     var comp = Calc.competitiveness(it);
     var v = Calc.verdict(it, Store.cfg());
+    var minMarginPct = Store.cfg().minMarginPct || 12;
     var set = function (suffix, html) {
       var n = document.getElementById('m-' + id + '-' + suffix);
       if (n) n.outerHTML = html;
     };
-    set('pct', '<span class="' + (b.marginPct >= (Store.cfg().minMarginPct || 12) ? 'pct hi' : 'pct lo') + '" id="m-' + id + '-pct">' + pct(b.marginPct) + '</span>');
+    var pctCls = b.costKnown ? (b.marginPct >= minMarginPct ? 'pct hi' : 'pct lo') : 'pct';
+    set('pct', '<span class="' + pctCls + '" id="m-' + id + '-pct">' + pct(b.marginPct) + '</span>');
+    set('sub', '<span class="row-sub" id="m-' + id + '-sub">' + marginSubHtml(it, b) + '</span>');
     set('comp', '<span class="tag ' + comp.cls + '" id="m-' + id + '-comp">' + esc(comp.label) + '</span>');
     set('verdict', '<span class="tag ' + v.cls + '" id="m-' + id + '-verdict" title="' + esc(v.reason || '') + '">' + esc(v.label) + '</span>');
     var sum = $('#p-summary');
@@ -1003,11 +1036,17 @@
   });
 
   function itemMarginHtml(it) {
-    var b = Calc.breakdown(it, Store.cfg());
-    var v = Calc.verdict(it, Store.cfg());
-    return '<div class="im-row"><span>마진율</span><b class="' + (b.marginPct >= (Store.cfg().minMarginPct || 12) ? 'ok-t' : 'warn-t') + '">' + pct(b.marginPct) + '</b></div>' +
+    var cfg = Store.cfg();
+    var b = Calc.breakdown(it, cfg);
+    var v = Calc.verdict(it, cfg);
+    var min = Calc.minPriceFor(it, cfg);
+    return '<div class="im-row"><span>공급가</span><b>' + (Calc.hasWholesale(it) ? won(it.wholesale) + '원' : '미확인') + '</b></div>' +
+      '<div class="im-row"><span>마진액</span><b>' + (b.costKnown ? won(b.margin) + '원' : '—') + '</b></div>' +
+      '<div class="im-row"><span>목표 ' + (cfg.targetMarginPct || 15) + '% 최소 판매가</span><b>' + (min ? won(min) + '원' : '—') + '</b></div>' +
+      '<div class="im-row"><span>마진율</span><b class="' + (b.costKnown && b.marginPct >= (cfg.minMarginPct || 12) ? 'ok-t' : 'warn-t') + '">' + pct(b.marginPct) + '</b></div>' +
       '<div class="im-row"><span>판정</span><span class="tag ' + v.cls + '">' + esc(v.label) + '</span></div>' +
-      (v.reason ? '<p class="im-reason">' + esc(v.reason) + '</p>' : '');
+      (v.reason ? '<p class="im-reason">' + esc(v.reason) + '</p>' : '') +
+      (!Calc.hasWholesale(it) && Calc.hasRate(it) ? '<p class="im-reason">공급가가 없어 기준 판매가의 마진율(' + esc(it.marginRate) + '%)로 원가를 역산했습니다. 공급가를 넣으면 그 값으로 계산합니다.</p>' : '');
   }
 
   function openItemModal(id) {
@@ -1019,6 +1058,7 @@
         '<button class="x" data-close="1" aria-label="닫기">✕</button></div>' +
       '<div class="modal-body">' +
         '<div class="im-grid">' +
+          numField('공급가', 'wholesale', it.wholesale, '원') +
           numField('택배비', 'ship', it.ship, '원') +
           numField('쿠팡 수수료', 'feePct', it.feePct, '%') +
           numField('반품/CS 충당', 'csPct', it.csPct, '%') +

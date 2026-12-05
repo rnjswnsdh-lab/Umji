@@ -150,7 +150,7 @@
       var pendingOrders = (s.orders || []).filter(function (o) { return o.status === 'pending'; }).length;
       var margins = items.filter(function (i) { return i.price > 0; }).map(function (i) {
         return window.Calc.breakdown(i, s.config).marginPct;
-      });
+      }).filter(function (v) { return typeof v === 'number' && isFinite(v); });
       var avg = margins.length ? margins.reduce(function (a, b) { return a + b; }, 0) / margins.length : 0;
       return {
         total: items.length, confirmed: confirmed, approved: approved,
