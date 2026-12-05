@@ -98,6 +98,19 @@
   .page-nav a{font-size:12px;font-weight:700;color:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:#fff}
   .page-nav a:hover{border-color:var(--brand);color:var(--brand)}
 
+  /* ⑤ 계정 현황 */
+  #channels{scroll-margin-top:72px}
+  .ch-group+.ch-group{margin-top:22px}
+  .ch-group h3{font-size:14.5px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;display:flex;align-items:center;gap:7px}
+  .ch-group h3 .cnt{font-size:10.5px;font-weight:800;color:var(--brand-dark);background:var(--brand-soft);border-radius:99px;padding:2px 8px}
+  .ch-link{display:inline-block;font-size:11.5px;font-weight:800;color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+  .ch-link:hover{color:var(--brand)}
+  .ch-table td{font-size:12.5px}
+  @media(max-width:900px){
+    .ch-link{white-space:normal}
+    .ch-group+.ch-group{margin-top:18px}
+  }
+
   .ops-tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin:-6px 0 14px}
   .ops-tabs .tab{position:static;border:0;border-bottom:2px solid transparent;background:none;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
   .ops-tabs .tab.is-on{color:var(--brand);border-bottom-color:var(--brand)}
@@ -149,7 +162,8 @@
     <a href="#suppliers">② 공급처 비교</a>
     <a href="#pipeline">③ 진행 파이프라인</a>
     <a href="#ops">④ 운영(단계·발주·승인)</a>
-    <a href="./supply-research.html">⑤ 공급처 확대 조사</a>
+    <a href="#channels">⑤ 판매처·공급처 계정</a>
+    <a href="./supply-research.html">⑥ 공급처 확대 조사</a>
     <span class="day-total" id="updated" style="margin-left:auto;align-self:center"></span>
   </nav>
 
@@ -201,6 +215,98 @@
       <button role="tab" class="tab" data-tab="ledger" aria-selected="false">발주 기록</button>
     </div>
     <div id="ops-view" aria-live="polite" class="ops-body" style="display:grid;gap:14px"></div>
+  </section>
+
+  <section class="card" id="channels">
+    <div class="sec-head">
+      <div>
+        <h2><span class="n">5</span>판매처·공급처 계정 현황</h2>
+        <p class="sec-sub">엄지푸드(사업자 409-47-64773 · 통신판매업 2026-서울용산-0969) 명의로 가입한 계정입니다. 비밀번호·정산계좌는 이 페이지에 넣지 않았습니다.</p>
+      </div>
+      <span class="day-total">판매 2곳 · 공급처 5곳 · 2026-12-06 05:20 확인</span>
+    </div>
+
+    <div class="ch-group">
+      <h3>판매 채널 <span class="cnt">2</span></h3>
+      <table class="uni-table ch-table">
+        <thead>
+          <tr><th>채널</th><th>계정</th><th>상태</th><th>지금 상태·확인된 것</th><th>바로가기</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name" data-label="채널">쿠팡윙<span class="sub">wing.coupang.com · 판매자 권준오, 엄지푸드</span></td>
+            <td data-label="계정"><code>wnsdh98</code></td>
+            <td data-label="상태"><span class="node done">가입 완료</span></td>
+            <td class="memo-cell" data-label="확인된 것">설향딸기 <span class="t5">16496571336</span> 판매중지 · 한라봉 3kg <span class="t5">16497029092</span> 21,880원 승인 대기<span class="sub">판매중: 사과배 선물세트 · 햇감자 / 임시저장: 태추단감</span></td>
+            <td data-label="바로가기"><a class="ch-link" href="https://wing.coupang.com" target="_blank" rel="noopener noreferrer">판매자센터 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="name" data-label="채널">네이버 스마트스토어<span class="sub">sell.smartstore.naver.com</span></td>
+            <td data-label="계정">이메일 커머스 ID</td>
+            <td data-label="상태"><span class="node progress">가입 진행 중</span></td>
+            <td class="memo-cell" data-label="확인된 것">커머스 ID 가입 단계 — 비밀번호 설정 남음<span class="sub">통신판매업 2026-서울용산-0969 확인됨</span></td>
+            <td data-label="바로가기"><a class="ch-link" href="https://sell.smartstore.naver.com" target="_blank" rel="noopener noreferrer">판매자센터 ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ch-group">
+      <h3>도매 공급처 <span class="cnt">5</span></h3>
+      <table class="uni-table ch-table">
+        <thead>
+          <tr><th>공급처</th><th>계정</th><th>상태</th><th>지금 상태·확인된 것</th><th>바로가기</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name" data-label="공급처">월억도전<span class="sub">walldob2b.com</span></td>
+            <td data-label="계정"><code>djawlfood</code></td>
+            <td data-label="상태"><span class="node done">가입 완료</span></td>
+            <td class="memo-cell" data-label="확인된 것">한라봉 3kg 가정용 혼합과 <b>16,700원</b> 확인<span class="sub">무료배송 · 자체물류 출고</span></td>
+            <td data-label="바로가기"><a class="ch-link" href="https://walldob2b.com" target="_blank" rel="noopener noreferrer">열기 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="name" data-label="공급처">마루채움<span class="sub">maruchaeum.adminplus.co.kr</span></td>
+            <td data-label="계정"><code>djawlfood</code></td>
+            <td data-label="상태"><span class="node done">가입 완료</span></td>
+            <td class="memo-cell" data-label="확인된 것">계정 보유 — 단가는 로그인 후 열람</td>
+            <td data-label="바로가기"><a class="ch-link" href="https://maruchaeum.adminplus.co.kr" target="_blank" rel="noopener noreferrer">열기 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="name" data-label="공급처">행운프레시<span class="sub">luckyfresh.co.kr</span></td>
+            <td data-label="계정"><code>umji2026</code></td>
+            <td data-label="상태"><span class="node done">가입 완료</span></td>
+            <td class="memo-cell" data-label="확인된 것">사업자 인증 후 자동승인 — 공급가 열람 가능<span class="sub">예치금 0원 상태</span></td>
+            <td data-label="바로가기"><a class="ch-link" href="https://luckyfresh.co.kr" target="_blank" rel="noopener noreferrer">열기 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="name" data-label="공급처">휘프레시<span class="sub">shop.baljuora.com/hwifresh50</span></td>
+            <td data-label="계정"><code>umji2026</code></td>
+            <td data-label="상태"><span class="node done">가입 완료</span></td>
+            <td class="memo-cell" data-label="확인된 것">승인 대기 없이 즉시 이용 — 상품·주문·정산 메뉴 열림</td>
+            <td data-label="바로가기"><a class="ch-link" href="https://shop.baljuora.com/hwifresh50" target="_blank" rel="noopener noreferrer">열기 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="name" data-label="공급처">황금곳간<span class="sub">goldgotgan.com</span></td>
+            <td data-label="계정"><code>umji2026</code></td>
+            <td data-label="상태"><span class="node progress">가입 신청 진행 중</span></td>
+            <td class="memo-cell" data-label="확인된 것">관리자 승인 뒤 이용 · 예치금 무통장 선입금 방식</td>
+            <td data-label="바로가기"><a class="ch-link" href="https://goldgotgan.com" target="_blank" rel="noopener noreferrer">열기 ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="switch-box">
+      <p class="switch-h">계정 쪽 남은 일</p>
+      <ul>
+        <li><b>쿠팡윙</b> — 한라봉 16497029092 승인이 나면 판매중지로 전환.</li>
+        <li><b>네이버</b> — 커머스 ID 비밀번호 설정을 마치고 스마트스토어 개설(사업자 정보 입력).</li>
+        <li><b>황금곳간</b> — 가입 신청 제출·관리자 승인 후 예치금 입금.</li>
+      </ul>
+    </div>
+
+    <p class="src-note" style="margin:12px 0 0">상태는 2026-12-06 05:20 KST에 각 사이트 화면에서 확인한 값입니다. 계정 아이디까지만 적고 비밀번호·계좌번호·연락처는 넣지 않았습니다.</p>
   </section>
 
   <p class="foot">
