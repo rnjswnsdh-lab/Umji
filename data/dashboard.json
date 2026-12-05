@@ -240,7 +240,7 @@
       {
         "name": "발주가이드",
         "type": "pdf",
-        "supplier": "공급사 M (마루채움)",
+        "supplier": "마루채움",
         "received": "2025-02-25",
         "analysis": "발주 절차·예치금 결제·사진자료 위치 확인 · 로그인 실패로 단가 미확보",
         "state": "check"
@@ -248,7 +248,7 @@
       {
         "name": "CS규정 (교환·반품·응대)",
         "type": "doc",
-        "supplier": "공급사 M (마루채움)",
+        "supplier": "마루채움",
         "received": "—",
         "analysis": "별도 규정 없이 건별 문의 → 판매자 CS 기준은 가장 짧은 24시간으로 통일",
         "state": "parsed"
