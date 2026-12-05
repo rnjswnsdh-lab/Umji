@@ -248,6 +248,9 @@
     var list = filteredItems();
 
     return '' +
+    '<section class="card" style="background:#fffaf7;border-color:#f6d8c6;padding:12px 16px">' +
+      '<p style="font-size:12.5px;color:#8a3d18;margin:0;line-height:1.6">12월 등록 확정안(2026-12-05 수급가 기준)은 <a href="./dec.html" style="color:var(--brand);font-weight:800;text-decoration:underline">12월 등록 품목</a>에 있습니다. 이 탭은 계산기·운영용입니다.</p>' +
+    '</section>' +
     '<section class="card">' +
       '<div class="sec-head"><h2>마진 계산기</h2>' +
         '<p class="sec-sub">원가 + 택배비 + 쿠팡 수수료 + 반품/CS 충당금을 빼고 마진을 봅니다. 이 화면은 공개 주소라 위탁공급가를 싣지 않습니다 — 원가는 직접 넣어 계산하세요(값은 이 브라우저에만 남습니다).</p></div>' +
