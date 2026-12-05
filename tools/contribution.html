@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>기여도 배분 시뮬레이터</title>
+<style>
+  :root {
+    --bg: #f2f3f5;
+    --surface: #ffffff;
+    --surface-2: #edeff2;
+    --line: #e2e5ea;
+    --ink: #111827;
+    --muted: #6b7280;
+    --nai: #c81e2b;
+    --nai-soft: rgba(200, 30, 43, 0.08);
+    --navy: #1e3a5f;
+    --good: #0d7a47;
+    --good-soft: rgba(13, 122, 71, 0.10);
+    --warn: #b45309;
+    --warn-soft: rgba(180, 83, 9, 0.10);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.09);
+    --p1: #24425f;
+    --p2: #c81e2b;
+    --p3: #35688f;
+    --p4: #6b93b0;
+    --p5: #7b8fa3;
+    --seg-ink: #ffffff;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(17, 24, 39, 0.05), 0 6px 18px rgba(17, 24, 39, 0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0f14;
+      --surface: #151a21;
+      --surface-2: #1d232c;
+      --line: #2a323d;
+      --ink: #f1f3f5;
+      --muted: #98a1ad;
+      --nai: #f26b6b;
+      --nai-soft: rgba(242, 107, 107, 0.12);
+      --navy: #7fb0de;
+      --good: #34d399;
+      --good-soft: rgba(52, 211, 153, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --p1: #7fb0de;
+      --p2: #f26b6b;
+      --p3: #5d9ecb;
+      --p4: #8ab4d2;
+      --p5: #7d8ea0;
+      --seg-ink: #0b1118;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 22px rgba(0, 0, 0, 0.22);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    padding: 0 0 calc(30px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  .app { max-width: 780px; margin: 0 auto; padding: 0 14px; }
+
+  /* ---------- header ---------- */
+  header.top {
+    padding: 18px 2px 14px;
+  }
+  .kicker {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--nai);
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin-top: 3px;
+  }
+  .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .score {
+    display: flex;
+    gap: 5px;
+    margin-top: 12px;
+  }
+  .sc {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 7px 9px;
+    min-width: 0;
+  }
+  .sc span {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+  .sc b {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sc.bad b { color: var(--danger); }
+  .sc.good b { color: var(--good); }
+
+  /* ---------- cards ---------- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 15px 14px;
+    margin-top: 12px;
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+  .card-head h2 {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .card-head .no {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--nai);
+    margin-right: 5px;
+  }
+  .card-head .hint { font-size: 11px; color: var(--muted); }
+
+  /* ---------- revenue ---------- */
+  .rev-row { display: flex; align-items: center; gap: 10px; }
+  .rev-val {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+  .rev-track { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
+  .rev-track input[type="range"] { width: 100%; }
+  .rev-mark {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--good);
+    opacity: 0.5;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .rev-base {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .rev-base b { font-family: "JetBrains Mono", monospace; color: var(--ink); font-size: 11.5px; }
+  .rev-base .ok3 { color: var(--good); font-weight: 700; }
+  .rev-base .low3 { color: var(--danger); font-weight: 700; }
+  input[type="range"] {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--nai);
+    height: 22px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  /* ---------- mode ---------- */
+  .mode { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 11px; margin-top: 14px; }
+  .mode button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 9px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .mode button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.10); }
+  .mode-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+
+  .pool-row { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .pool-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 700; }
+  .pool-head b { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--nai); }
+  .pool-row.off { opacity: 0.42; pointer-events: none; }
+
+  /* ---------- bar ---------- */
+  .bar { display: flex; gap: 2px; height: 28px; border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+  .bar .seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--seg-ink);
+    overflow: hidden;
+    transition: width 0.18s ease;
+  }
+
+  /* ---------- rows ---------- */
+  .assume, .presets { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 12px; }
+  .assume > span, .presets > span { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+  .assume .chip, .presets .chip { font-size: 10.5px; padding: 4px 8px; border-radius: 7px; }
+
+  .step { display: grid; grid-template-columns: 22px minmax(0, 1fr) 22px; gap: 3px; align-items: center; }
+  .sbtn {
+    height: 26px;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .sbtn:active { background: var(--line); color: var(--ink); }
+
+  .rows { margin-top: 12px; }
+  .row { padding: 11px 0; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: none; padding-top: 2px; }
+  .r1, .r2, .r3 { display: grid; gap: 6px; align-items: center; }
+  .r1 { grid-template-columns: 8px minmax(0, 1fr) 104px; }
+  .r2 { grid-template-columns: minmax(0, 1fr) 78px 86px; margin-top: 6px; }
+  .r3 { grid-template-columns: minmax(0, 1fr) auto; margin-top: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .name {
+    min-width: 0;
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    padding: 2px 4px;
+    border-radius: 6px;
+  }
+  .name:hover { border-color: var(--line); }
+  .name:focus { outline: none; border-color: var(--nai); background: var(--surface-2); }
+  .box {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 3px 6px;
+  }
+  .box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: right;
+    padding: 1px 0;
+  }
+  .box input:focus { outline: none; }
+  .box input::-webkit-outer-spin-button, .box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .box .u { font-size: 10px; color: var(--muted); flex-shrink: 0; }
+  select.band {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 3px;
+    border-radius: 8px;
+  }
+  select.band.empty { color: var(--muted); }
+  .attrib { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .attrib b { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--ink); }
+  .attrib.ok3 b { color: var(--good); }
+  .attrib.low3 b { color: var(--danger); }
+  .attrib .t3 { font-size: 9.5px; font-weight: 800; color: var(--danger); margin-left: 3px; }
+  .out { text-align: right; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .out b { font-family: "JetBrains Mono", monospace; font-size: 13.5px; color: var(--ink); letter-spacing: -0.02em; }
+  .ratio { font-family: "JetBrains Mono", monospace; font-weight: 800; font-size: 12px; }
+  .ratio.ok { color: var(--good); }
+  .ratio.low { color: var(--warn); }
+  .ratio.zero { color: var(--danger); }
+  .tag { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+  .tag.danger { background: var(--danger-soft); color: var(--danger); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.mute { background: var(--surface-2); color: var(--muted); }
+  .r3-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+
+  .total {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr) 104px;
+    gap: 6px;
+    align-items: center;
+    margin-top: 4px;
+    padding-top: 11px;
+    border-top: 1.5px solid var(--line);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .total .t-sum { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--ink); text-align: right; }
+  .total.bad .t-sum { color: var(--danger); }
+  .total-sub {
+    grid-column: 2 / 4;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: -2px;
+    text-align: right;
+  }
+
+  .alert {
+    display: none;
+    margin-top: 10px;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .alert.show { display: block; }
+  .alert.danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(185,28,28,0.22); }
+  .alert.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(180,83,9,0.25); }
+
+  .req3 { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+
+  /* ---------- sensitivity ---------- */
+  .sens-block + .sens-block { margin-top: 14px; }
+  .sens-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+  .sens-title span { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  .grid-t {
+    display: grid;
+    grid-template-columns: 34px repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    font-size: 10.5px;
+  }
+  .grid-t .h { color: var(--muted); text-align: right; font-weight: 700; padding: 3px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .grid-t .h:first-child { text-align: left; }
+  .grid-t .p { color: var(--muted); font-family: "JetBrains Mono", monospace; font-weight: 700; padding: 5px 0; font-size: 10px; text-align: left; line-height: 14px; }
+  .grid-t .v {
+    font-family: "JetBrains Mono", monospace;
+    text-align: right;
+    font-weight: 600;
+    font-size: 10.5px;
+    line-height: 14px;
+    padding: 5px 0;
+    border-top: 1px solid var(--line);
+    letter-spacing: -0.03em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .grid-t .v.low { color: var(--danger); font-weight: 800; }
+  .grid-t .v.na { color: var(--muted); opacity: 0.5; }
+
+  /* ---------- checklist ---------- */
+  .chk { display: flex; gap: 9px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .chk:first-child { border-top: none; padding-top: 0; }
+  .chk input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--nai); flex-shrink: 0; }
+  .chk div { min-width: 0; }
+  .chk p { font-size: 12.5px; font-weight: 600; }
+  .chk small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .chk input:checked + div p { text-decoration: line-through; color: var(--muted); }
+
+  /* ---------- formula ---------- */
+  details.calc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-top: 12px;
+    padding: 0 14px;
+  }
+  details.calc summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 14px 0;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.calc summary::-webkit-details-marker { display: none; }
+  details.calc summary::after { content: "＋"; color: var(--muted); font-weight: 700; }
+  details.calc[open] summary::after { content: "－"; }
+  .calc-body { padding-bottom: 14px; font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .calc-body dl { margin-top: 2px; }
+  .calc-body dt { font-weight: 800; color: var(--ink); margin-top: 9px; font-size: 11.5px; }
+  .calc-body dd { margin: 2px 0 0; }
+  .calc-body code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--ink);
+  }
+
+  .foot { margin-top: 14px; }
+  .foot-link {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .note { font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.6; text-align: center; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <span class="kicker">NAI KOREA · 팀 배분</span>
+    <h1>기여도 배분 시뮬레이터</h1>
+    <p class="sub">지분 → 기여 매출 → 개인 지급액까지 실시간 계산 · 1인 3억 기준선 · 서진 전무 협의용</p>
+    <div class="score">
+      <div class="sc"><span>매출</span><b id="hRev">—</b></div>
+      <div class="sc" id="hSumWrap"><span>지분 합계</span><b id="hSum">—</b></div>
+      <div class="sc" id="hAvgWrap"><span>1인 평균</span><b id="hAvg">—</b></div>
+      <div class="sc"><span>팀 풀</span><b id="hPool">—</b></div>
+    </div>
+  </header>
+
+  <!-- 1. 매출 · 배분 방식 -->
+  <section class="card">
+    <div class="card-head">
+      <h2><span class="no">1</span>매출과 배분 방식</h2>
+      <span class="hint">단위 만원</span>
+    </div>
+
+    <div class="rev-row">
+      <div class="rev-val" id="revLabel">15억</div>
+      <div class="rev-track">
+        <input type="range" id="revRange" min="50000" max="300000" step="5000" aria-label="연간 매출">
+        <span class="rev-mark" id="revMark"></span>
+      </div>
+    </div>
+    <div class="rev-base">
+      <span>1인당 3억 기준선 <b>15억</b> <span style="opacity:.7">(5명 × 3억)</span></span>
+      <span id="revBaseState">—</span>
+    </div>
+    <div class="alert danger" id="revAlert" style="margin-top:8px;"></div>
+    <div class="chips" id="revChips"></div>
+
+    <div class="mode" id="modeSeg">
+      <button type="button" data-mode="personal">개인 귀속만</button>
+      <button type="button" data-mode="mixed">팀 풀 병행</button>
+      <button type="button" data-mode="pool">팀 풀만</button>
+    </div>
+    <p class="mode-note" id="modeNote"></p>
+
+    <div class="pool-row" id="poolRow">
+      <div class="pool-head">
+        <span>팀 성과 풀 (매출의 <b id="poolPct">3%</b>)</span>
+        <span id="poolAmt" style="font-size:11.5px;color:var(--muted);font-weight:600;"></span>
+      </div>
+      <input type="range" id="poolRange" min="0" max="20" step="0.5" aria-label="팀 성과 풀 비율" style="width:100%;margin-top:4px;">
+    </div>
+  </section>
+
+  <!-- 2. 분배 보드 -->
+  <section class="card">
+    <div class="card-head">
+      <h2><span class="no">2</span>분배 보드</h2>
+      <span class="hint">이름·지분 직접 수정</span>
+    </div>
+
+    <div class="presets" style="margin-top:0;margin-bottom:10px;">
+      <span>프리셋</span>
+      <button type="button" class="chip" data-preset="juno">준오님 안 30·30·20·15·5</button>
+      <button type="button" class="chip" data-preset="alt">35·35·15·10·5</button>
+      <button type="button" class="chip" data-preset="reset">초기화</button>
+    </div>
+
+    <div class="bar" id="bar"></div>
+    <div class="alert danger" id="sumAlert"></div>
+    <div class="assume">
+      <span>상무·전무 요율</span>
+      <button type="button" class="chip" id="assumeN">이사 40·50% 하한</button>
+      <button type="button" class="chip" id="assumeCw">C&amp;W 20·30·40%</button>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="total" id="total">
+      <span></span><span>합계</span><span class="t-sum" id="totalShare">100%</span>
+      <span class="total-sub" id="totalSub"></span>
+    </div>
+    <div class="req3">
+      <div class="sens-title">1인당 3억을 채우려면 <span>3억 ÷ 지분 (개인 귀속 기준)</span></div>
+      <div class="grid-t" id="revReq"></div>
+    </div>
+    <p class="note" style="text-align:left;margin-top:12px;">
+      1배 = 기본급과 같은 매출. 1배 미만은 인센티브 0, 1.5배 이하는 NAI 초안의 하방 패널티 대상 구간입니다.
+      귀속 매출이 3억을 넘으면 초록, 못 넘으면 빨강으로 표시합니다.
+      기본급이 비어 있으면 초안 기본급(3,500~6,000만) 범위로 본 배수를 보여 주고, 직접 입력하면 그 사람 기준으로 바로 계산합니다.
+    </p>
+  </section>
+
+  <!-- 3. 민감도 -->
+  <section class="card">
+    <div class="card-head">
+      <h2><span class="no">3</span>민감도 — 매출 × 팀 풀</h2>
+      <span class="hint">총수령(만원)</span>
+    </div>
+    <div id="sens"></div>
+    <p class="note" style="text-align:left;margin-top:12px;">
+      빨간 숫자는 그 조합에서 기본급 1.5배에 못 미치는 사람입니다. 기본급이 비어 있으면 —로 표시됩니다.
+    </p>
+  </section>
+
+  <!-- 4. 체크리스트 -->
+  <section class="card">
+    <div class="card-head">
+      <h2><span class="no">4</span>협의 때 확인할 것</h2>
+      <span class="hint">탭해서 체크</span>
+    </div>
+    <div id="chkList"></div>
+  </section>
+
+  <details class="calc">
+    <summary>계산식 보기</summary>
+    <div class="calc-body">
+      <dl>
+        <dt>기여(귀속) 매출</dt>
+        <dd>
+          개인 귀속만 = <code>매출 × 지분</code><br>
+          팀 풀 병행 = <code>(매출 − 풀) × 지분 + 풀 ÷ 5</code><br>
+          팀 풀만 = <code>매출 ÷ 5</code> (전액 균등 귀속)<br>
+          풀 = <code>매출 × 풀 비율</code>
+        </dd>
+        <dt>개인 인센티브 (초과누진)</dt>
+        <dd>
+          기여 매출이 기본급 1배를 넘는 부분부터 구간별 요율을 곱하고 더합니다.<br>
+          20·40·50% / 20·30·40% 밴드는 <code>1배 · 3배 · 5배</code>, C&amp;W 밴드는 <code>1배 · 4배 · 6배</code> 구간.<br>
+          예: 기본급 8,500만 · 기여 3억 → (2억5,500만−8,500만)×20% + (3억−2억5,500만)×40% = 5,200만
+        </dd>
+        <dt>총수령</dt>
+        <dd><code>기본급 + 인센티브</code>. 기본급은 지급이 확정된 고정급이라 지분과 무관하게 그대로 더합니다.</dd>
+        <dt>문턱 표시</dt>
+        <dd>기여 매출 ÷ 기본급. 1배 미만이면 인센티브가 0이고, 1.5배 이하는 초안 1번 조항의 하방 페널티(차년도 연봉·인센티브 조정) 대상입니다.</dd>
+        <dt>전제</dt>
+        <dd>상무·전무 요율 밴드는 초안에 없어 이사 요율(20·40·50%)을 하한으로 둔 가정이며, 화면의 가정 버튼으로 C&amp;W 안(1·4·6배 20·30·40%)과 바로 바꿔 볼 수 있습니다. 프로젝트 비용 3,000만 원 적립은 개인별 계산에 넣지 않았습니다.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <div class="foot">
+    <a class="foot-link" href="prompt:2026 인센티브 계산기 다시 띄워줘. 기여도 배분 시뮬레이터랑 같이 보려고.">🧮 2026 인센티브 계산기 열기</a>
+    <p class="note">입력한 값은 이 기기에 저장돼 다시 열어도 그대로 남습니다.</p>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var N = 5;
+
+  var BANDS = {
+    "":          { label: "미정",                tiers: null,     rates: null },
+    "n204050":   { label: "20·40·50%",           tiers: [1, 3, 5], rates: [0.20, 0.40, 0.50] },
+    "n203040":   { label: "20·30·40%",           tiers: [1, 3, 5], rates: [0.20, 0.30, 0.40] },
+    "cw":        { label: "C&W 20·30·40%",       tiers: [1, 4, 6], rates: [0.20, 0.30, 0.40] }
+  };
+
+  var DEFAULTS = [
+    { id: "seojin",  name: "서진 전무",   share: 30, base: 13500, band: "n204050" },
+    { id: "juno",    name: "준오 (상무)", share: 30, base: 8500,  band: "n204050" },
+    { id: "hyunah",  name: "정현아 차장", share: 20, base: null,  band: "n203040" },
+    { id: "jun",     name: "준 대리",     share: 15, base: null,  band: "n203040" },
+    { id: "jiyoung", name: "홍지영",      share: 5,  base: null,  band: "" }
+  ];
+
+  var COLORS = ["var(--p1)", "var(--p2)", "var(--p3)", "var(--p4)", "var(--p5)"];
+
+  var CHECKS = [
+    { id: "gb_chk_1", text: "지분이 딜 단위인가, 연간 누적인가", why: "딜 단위면 매 딜마다 협의해야 하고, 연간 누적이면 그 해가 끝날 때까지 고정된 약속이 됩니다." },
+    { id: "gb_chk_2", text: "소싱과 실행을 구분하는가", why: "소싱만 한 딜과 실행까지 맡은 딜은 들어간 시간이 다른데, 한 지분으로 뭉치면 실행자 몫이 사라집니다." },
+    { id: "gb_chk_3", text: "외부 쉐어·공동 중개를 뺀 순매출 기준인가", why: "총매출로 나누면 외부 쉐어가 나간 딜에서 팀 몫이 실제보다 커 보이고, 정산 때 구멍이 납니다." },
+    { id: "gb_chk_4", text: "규정으로 문서화할지, 구두 합의로 둘지", why: "구두 합의는 연봉·인사 협상 자리에서 근거로 쓰이지 못하고, 기억이 갈리면 힘든 쪽이 집니다." },
+    { id: "gb_chk_5", text: "매년 갱신하는지, 소급하지 않는지", why: "매출이 커지면 지분 조정 요구가 반드시 나옵니다. 기준과 시점을 미리 정해 두어야 분쟁이 안 됩니다." },
+    { id: "gb_chk_6", text: "팀 풀을 쓰면 그 재원을 어디서 떼는지", why: "개인 지분에서 빼는지, 회사가 따로 얹는지에 따라 준오님·전무님 몫이 달라집니다." }
+  ];
+
+  /* ---------------- storage ---------------- */
+  function loadStr(k, d) {
+    try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; }
+  }
+  function loadNum(k, d) {
+    var v = loadStr(k, null);
+    if (v === null) return d;
+    var n = Number(v);
+    return isFinite(n) ? n : d;
+  }
+  function save(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+
+  /* ---------------- format ---------------- */
+  function fmt(v) { return Math.round(v).toLocaleString("ko-KR"); }
+  function fmtMan(v) {
+    var a = Math.round(v);
+    var sign = a < 0 ? "-" : "";
+    a = Math.abs(a);
+    if (a >= 10000) {
+      var e = Math.floor(a / 10000), r = a % 10000;
+      return sign + e + "억" + (r > 0 ? " " + fmt(r) + "만" : "");
+    }
+    return sign + fmt(a) + "만";
+  }
+  function shortName(n) {
+    var t = String(n || "").trim().split(/\s+/)[0];
+    return t || "—";
+  }
+
+  /* ---------------- state ---------------- */
+  var state = {
+    rev: Math.min(300000, Math.max(50000, loadNum("gb_rev", 150000))),
+    mode: loadStr("gb_mode", "personal"),
+    pool: Math.min(20, Math.max(0, loadNum("gb_pool", 3)))
+  };
+  if (["personal", "mixed", "pool"].indexOf(state.mode) < 0) state.mode = "personal";
+
+  var people = DEFAULTS.map(function (p) {
+    var raw = loadStr("gb_p_" + p.id + "_base", p.base === null ? "" : String(p.base));
+    var n = raw === "" ? NaN : Number(raw);
+    var band = loadStr("gb_p_" + p.id + "_band", p.band);
+    return {
+      id: p.id,
+      name: loadStr("gb_p_" + p.id + "_name", p.name),
+      share: Math.min(100, Math.max(0, loadNum("gb_p_" + p.id + "_share", p.share))),
+      base: (isFinite(n) && n > 0) ? n : null,
+      band: BANDS.hasOwnProperty(band) ? band : ""
+    };
+  });
+
+  /* ---------------- math ---------------- */
+  function poolAmt(rev, pct) { return rev * pct / 100; }
+
+  function attrib(p, rev, mode, poolPct) {
+    if (mode === "pool") return rev / N;
+    var P = poolAmt(rev, poolPct);
+    if (mode === "mixed") return (rev - P) * p.share / 100 + P / N;
+    return rev * p.share / 100;
+  }
+
+  function commission(a, base, band) {
+    if (!base || !band || !band.rates) return null;
+    var t1 = base * band.tiers[0], t2 = base * band.tiers[1], t3 = base * band.tiers[2];
+    var b1 = Math.max(0, Math.min(a, t2) - t1) * band.rates[0];
+    var b2 = Math.max(0, Math.min(a, t3) - t2) * band.rates[1];
+    var b3 = Math.max(0, a - t3) * band.rates[2];
+    return b1 + b2 + b3;
+  }
+
+  function payout(p, rev, mode, poolPct) {
+    var a = attrib(p, rev, mode, poolPct);
+    var inc = commission(a, p.base, BANDS[p.band]);
+    return { attrib: a, inc: inc, total: inc === null ? null : p.base + inc };
+  }
+
+  /* ---------------- build rows ---------------- */
+  var rowsEl = document.getElementById("rows");
+  var ui = [];
+
+  people.forEach(function (p, i) {
+    var row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML =
+      '<div class="r1">' +
+        '<span class="dot" style="background:' + COLORS[i] + '"></span>' +
+        '<input class="name" type="text" autocomplete="off" spellcheck="false" aria-label="이름">' +
+        '<div class="step">' +
+          '<button type="button" class="sbtn" data-d="-5" aria-label="지분 5%p 줄이기">−</button>' +
+          '<div class="box"><input type="number" min="0" max="100" step="5" aria-label="지분"><span class="u">%</span></div>' +
+          '<button type="button" class="sbtn" data-d="5" aria-label="지분 5%p 늘리기">+</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="r2">' +
+        '<div class="attrib">귀속 <b data-k="attrib">—</b></div>' +
+        '<div class="box"><input type="number" min="0" step="100" placeholder="기본급" aria-label="기본급"><span class="u">만</span></div>' +
+        '<select class="band" aria-label="요율 밴드"></select>' +
+      '</div>' +
+      '<div class="r3">' +
+        '<div class="r3-left"><span class="ratio" data-k="ratio">—</span><span class="tag mute" data-k="tag" style="display:none"></span></div>' +
+        '<div class="out" data-k="out"></div>' +
+      '</div>';
+
+    var nameEl = row.querySelector(".name");
+    var shareEl = row.querySelector(".r1 input[type=number]");
+    var baseEl = row.querySelector(".r2 input[type=number]");
+    var sel = row.querySelector("select.band");
+    var attribEl = row.querySelector('[data-k="attrib"]');
+    var ratioEl = row.querySelector('[data-k="ratio"]');
+    var tagEl = row.querySelector('[data-k="tag"]');
+    var outEl = row.querySelector('[data-k="out"]');
+
+    Object.keys(BANDS).forEach(function (k) {
+      var o = document.createElement("option");
+      o.value = k;
+      o.textContent = BANDS[k].label;
+      sel.appendChild(o);
+    });
+
+    nameEl.addEventListener("input", function () {
+      p.name = nameEl.value;
+      save("gb_p_" + p.id + "_name", p.name);
+      render();
+    });
+    shareEl.addEventListener("input", function () {
+      var v = Number(shareEl.value);
+      p.share = isFinite(v) ? Math.min(100, Math.max(0, v)) : 0;
+      save("gb_p_" + p.id + "_share", p.share);
+      render();
+    });
+    Array.prototype.forEach.call(row.querySelectorAll(".sbtn"), function (btn) {
+      btn.addEventListener("click", function () {
+        var d = Number(btn.dataset.d) || 0;
+        p.share = Math.min(100, Math.max(0, (p.share || 0) + d));
+        save("gb_p_" + p.id + "_share", p.share);
+        render();
+      });
+    });
+    baseEl.addEventListener("input", function () {
+      var v = Number(baseEl.value);
+      p.base = (baseEl.value !== "" && isFinite(v) && v > 0) ? v : null;
+      save("gb_p_" + p.id + "_base", p.base === null ? "" : p.base);
+      render();
+    });
+    sel.addEventListener("change", function () {
+      p.band = sel.value;
+      save("gb_p_" + p.id + "_band", p.band);
+      render();
+    });
+
+    rowsEl.appendChild(row);
+    ui.push({
+      name: nameEl, share: shareEl, base: baseEl, sel: sel,
+      attrib: attribEl, ratio: ratioEl, tag: tagEl, out: outEl
+    });
+  });
+
+  /* ---------------- revenue chips ---------------- */
+  var CHIP_VALS = [50000, 100000, 150000, 200000, 250000, 300000];
+  var chipsEl = document.getElementById("revChips");
+  CHIP_VALS.forEach(function (v) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = fmtMan(v);
+    b.dataset.v = v;
+    b.addEventListener("click", function () {
+      state.rev = v;
+      save("gb_rev", v);
+      render();
+    });
+    chipsEl.appendChild(b);
+  });
+
+  /* ---------------- controls ---------------- */
+  var revRange = document.getElementById("revRange");
+  revRange.addEventListener("input", function () {
+    state.rev = Number(revRange.value);
+    save("gb_rev", state.rev);
+    render();
+  });
+
+  var poolRange = document.getElementById("poolRange");
+  poolRange.addEventListener("input", function () {
+    state.pool = Number(poolRange.value);
+    save("gb_pool", state.pool);
+    render();
+  });
+
+  var modeSeg = document.getElementById("modeSeg");
+  Array.prototype.forEach.call(modeSeg.querySelectorAll("button"), function (b) {
+    b.addEventListener("click", function () {
+      state.mode = b.dataset.mode;
+      save("gb_mode", state.mode);
+      render();
+    });
+  });
+
+  /* presets */
+  var PRESETS = {
+    juno: [30, 30, 20, 15, 5],
+    alt: [35, 35, 15, 10, 5],
+    reset: [30, 30, 20, 15, 5]
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (b) {
+    b.addEventListener("click", function () {
+      var arr = PRESETS[b.dataset.preset];
+      if (!arr) return;
+      people.forEach(function (p, i) {
+        p.share = arr[i];
+        save("gb_p_" + p.id + "_share", p.share);
+      });
+      render();
+    });
+  });
+
+  /* 상무·전무 요율 가정 바로 바꾸기 */
+  function setSeniorBand(band) {
+    [0, 1].forEach(function (i) {
+      people[i].band = band;
+      save("gb_p_" + people[i].id + "_band", band);
+    });
+    render();
+  }
+  document.getElementById("assumeN").addEventListener("click", function () { setSeniorBand("n204050"); });
+  document.getElementById("assumeCw").addEventListener("click", function () { setSeniorBand("cw"); });
+
+  /* 3억 기준선 marker on the revenue slider */
+  (function () {
+    var frac = (150000 - 50000) / (300000 - 50000);
+    document.getElementById("revMark").style.left = "calc(8px + (100% - 16px) * " + frac.toFixed(4) + ")";
+  })();
+
+  /* ---------------- checklist ---------------- */
+  var chkEl = document.getElementById("chkList");
+  CHECKS.forEach(function (c) {
+    var wrap = document.createElement("label");
+    wrap.className = "chk";
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = loadStr(c.id, "0") === "1";
+    cb.addEventListener("change", function () { save(c.id, cb.checked ? "1" : "0"); });
+    var box = document.createElement("div");
+    var p1 = document.createElement("p");
+    p1.textContent = c.text;
+    var s1 = document.createElement("small");
+    s1.textContent = c.why;
+    box.appendChild(p1);
+    box.appendChild(s1);
+    wrap.appendChild(cb);
+    wrap.appendChild(box);
+    chkEl.appendChild(wrap);
+  });
+
+  /* ---------------- render ---------------- */
+  var hRev = document.getElementById("hRev");
+  var hSum = document.getElementById("hSum");
+  var hSumWrap = document.getElementById("hSumWrap");
+  var hAvg = document.getElementById("hAvg");
+  var hAvgWrap = document.getElementById("hAvgWrap");
+  var hPool = document.getElementById("hPool");
+  var revLabel = document.getElementById("revLabel");
+  var revAlert = document.getElementById("revAlert");
+  var revBaseState = document.getElementById("revBaseState");
+  var revReq = document.getElementById("revReq");
+  var poolRow = document.getElementById("poolRow");
+  var poolPctEl = document.getElementById("poolPct");
+  var poolAmtEl = document.getElementById("poolAmt");
+  var modeNote = document.getElementById("modeNote");
+  var barEl = document.getElementById("bar");
+  var sumAlert = document.getElementById("sumAlert");
+  var totalEl = document.getElementById("total");
+  var totalShareEl = document.getElementById("totalShare");
+  var totalSubEl = document.getElementById("totalSub");
+  var sensEl = document.getElementById("sens");
+
+  function render() {
+    var rev = state.rev;
+    var mode = state.mode;
+    var poolPct = state.pool;
+    var P = poolAmt(rev, poolPct);
+
+    /* header */
+    hRev.textContent = fmtMan(rev);
+    revLabel.textContent = fmtMan(rev);
+    revRange.value = rev;
+    Array.prototype.forEach.call(chipsEl.children, function (b) {
+      b.classList.toggle("on", Number(b.dataset.v) === rev);
+    });
+
+    /* 3억 기준선 */
+    var avg = rev / N;
+    hAvg.textContent = fmtMan(avg);
+    hAvgWrap.classList.toggle("bad", avg < 30000);
+    revBaseState.textContent = rev >= 150000 ? "기준선 넘김" : "1인 평균 " + fmtMan(avg);
+    revBaseState.className = rev >= 150000 ? "ok3" : "low3";
+    if (rev < 150000) {
+      revAlert.className = "alert warn show";
+      revAlert.textContent = "⚠️ 1인당 3억 미달 — 5명 기준 15억에 " + fmtMan(150000 - rev) + " 부족합니다(현재 1인 평균 " + fmtMan(avg) + ").";
+    } else {
+      revAlert.className = "alert";
+      revAlert.textContent = "";
+    }
+
+    /* presets */
+    var curShares = people.map(function (p) { return p.share; });
+    function sameAs(a) {
+      for (var k = 0; k < a.length; k++) { if (Math.abs(a[k] - curShares[k]) > 0.01) return false; }
+      return true;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (b) {
+      var key = b.dataset.preset;
+      if (key === "reset") { b.classList.remove("on"); return; }
+      b.classList.toggle("on", sameAs(PRESETS[key]));
+    });
+
+    var sN = people[0].band === "n204050" && people[1].band === "n204050";
+    var sCw = people[0].band === "cw" && people[1].band === "cw";
+    document.getElementById("assumeN").classList.toggle("on", sN);
+    document.getElementById("assumeCw").classList.toggle("on", sCw);
+
+    /* mode */
+    Array.prototype.forEach.call(modeSeg.querySelectorAll("button"), function (b) {
+      b.classList.toggle("on", b.dataset.mode === mode);
+    });
+    poolRow.classList.toggle("off", mode === "pool");
+    poolRange.value = poolPct;
+    poolPctEl.textContent = poolPct + "%";
+    poolAmtEl.textContent = mode === "pool" ? "전액 균등" : fmtMan(P);
+
+    if (mode === "personal") {
+      modeNote.textContent = "각자 지분만큼 매출을 가져가고, 자기 기본급·요율로 인센티브를 계산합니다.";
+    } else if (mode === "mixed") {
+      modeNote.textContent = "매출의 " + poolPct + "%(" + fmtMan(P) + ")를 지분 배분에서 떼어 5명에게 똑같이 귀속하고, 나머지는 지분대로 나눕니다.";
+    } else {
+      modeNote.textContent = "매출 전액을 5명에게 똑같이 귀속합니다(" + fmtMan(rev / N) + "씩). 지분은 사라집니다.";
+    }
+    hPool.textContent = mode === "pool" ? "100%" : (mode === "personal" ? "0%" : poolPct + "%");
+
+    /* rows */
+    var sumShare = 0;
+    var sumTotal = 0;
+    var knownCount = 0;
+    var lowCount = 0;
+
+    people.forEach(function (p, i) {
+      var u = ui[i];
+      var r = payout(p, rev, mode, poolPct);
+      sumShare += p.share;
+
+      if (document.activeElement !== u.name) u.name.value = p.name;
+      if (document.activeElement !== u.share) u.share.value = p.share;
+      if (document.activeElement !== u.base) u.base.value = p.base === null ? "" : p.base;
+      if (u.sel.value !== p.band) u.sel.value = p.band;
+      u.sel.classList.toggle("empty", p.band === "");
+
+      u.attrib.className = "attrib " + (r.attrib >= 30000 ? "ok3" : "low3");
+      u.attrib.innerHTML = fmt(r.attrib) + "만" + (r.attrib >= 30000 ? "" : '<span class="t3">3억↓</span>');
+
+      /* ratio */
+      if (p.base === null) {
+        var lo = r.attrib / 6000, hi = r.attrib / 3500;
+        u.ratio.innerHTML = '<span style="font-size:9.5px;font-weight:700;color:var(--muted)">초안 </span>' +
+          lo.toFixed(1) + "~" + hi.toFixed(1) + "배";
+        u.ratio.className = "ratio " + (hi < 1.5 ? "zero" : (lo < 1.5 ? "low" : "ok"));
+        u.tag.style.display = "none";
+      } else {
+        var ratio = r.attrib / p.base;
+        u.ratio.textContent = ratio.toFixed(2) + "배";
+        if (ratio < 1) { u.ratio.className = "ratio zero"; }
+        else if (ratio < 1.5) { u.ratio.className = "ratio low"; }
+        else { u.ratio.className = "ratio ok"; }
+        if (ratio < 1) {
+          u.tag.textContent = "인센티브 0";
+          u.tag.className = "tag danger";
+          u.tag.style.display = "";
+          lowCount++;
+        } else if (ratio < 1.5) {
+          u.tag.textContent = "1.5배 이하";
+          u.tag.className = "tag warn";
+          u.tag.style.display = "";
+          lowCount++;
+        } else {
+          u.tag.style.display = "none";
+        }
+      }
+
+      /* payout */
+      if (p.base === null) {
+        u.out.innerHTML = '<span style="color:var(--muted);font-size:11.5px;">기본급 입력 필요</span>';
+      } else if (r.total === null) {
+        u.out.innerHTML = '<span style="color:var(--muted);font-size:11.5px;">요율 미정 · </span><b>' + fmt(r.attrib) + '만</b>';
+      } else {
+        u.out.innerHTML = '<span style="font-size:10.5px;">인센 ' + fmt(r.inc) + ' · </span><b>' + fmt(r.total) + '만</b>';
+        sumTotal += r.total;
+        knownCount++;
+      }
+    });
+
+    /* bar */
+    var denom = sumShare > 0 ? sumShare : 1;
+    var html = "";
+    people.forEach(function (p, i) {
+      var w = Math.max(0, p.share) / denom * 100;
+      if (w <= 0) return;
+      html += '<div class="seg" style="width:' + w + '%;background:' + COLORS[i] + '">' +
+        (p.share >= 9 ? Math.round(p.share) + "%" : "") + '</div>';
+    });
+    barEl.innerHTML = html;
+
+    /* total */
+    var rounded = Math.round(sumShare);
+    var okSum = rounded === 100;
+    totalShareEl.textContent = rounded + "%";
+    totalEl.classList.toggle("bad", !okSum);
+    hSum.textContent = rounded + "%";
+    hSumWrap.classList.toggle("bad", !okSum);
+    hSumWrap.classList.toggle("good", okSum);
+    totalSubEl.textContent = knownCount > 0
+      ? "총수령 " + (knownCount === N ? fmt(sumTotal) + "만" : fmt(sumTotal) + "만 (" + knownCount + "/5명 기준)")
+      : "기본급을 입력하면 총수령이 나옵니다";
+
+    if (!okSum) {
+      var gap = 100 - rounded;
+      sumAlert.className = "alert danger show";
+      sumAlert.textContent = "⚠️ 지분 합계가 " + rounded + "%입니다. 100%보다 " + Math.abs(gap) + "%p " + (gap > 0 ? "적습니다" : "많습니다") + ".";
+    } else {
+      sumAlert.className = "alert";
+      sumAlert.textContent = "";
+    }
+
+    renderSens();
+    renderReq();
+  }
+
+  /* 3억을 채우려면 필요한 전체 매출 */
+  function renderReq() {
+    var html = '<div class="h"></div>';
+    people.forEach(function (p) { html += '<div class="h">' + shortName(p.name) + '</div>'; });
+    html += '<div class="p">지분</div>';
+    people.forEach(function (p) { html += '<div class="v">' + Math.round(p.share) + '%</div>'; });
+    html += '<div class="p">필요</div>';
+    people.forEach(function (p) {
+      if (!p.share) { html += '<div class="v na">—</div>'; return; }
+      var need = 30000 / (p.share / 100);
+      html += '<div class="v' + (state.rev >= need ? "" : " low") + '">' + fmtMan(need) + '</div>';
+    });
+    revReq.innerHTML = html;
+  }
+
+  /* sensitivity: 매출 5·10·15억 × 팀 풀 0·3·5% */
+  var SENS_REVS = [50000, 100000, 150000];
+  var SENS_POOLS = [0, 3, 5];
+
+  function renderSens() {
+    if (document.activeElement && sensEl.contains(document.activeElement)) {
+      /* keep focus inside tables (no inputs there) */
+    }
+    var out = "";
+    SENS_REVS.forEach(function (r) {
+      out += '<div class="sens-block">';
+      out += '<div class="sens-title">매출 ' + fmtMan(r) + '<span>팀 풀 병행 기준</span></div>';
+      out += '<div class="grid-t">';
+      out += '<div class="h">풀</div>';
+      people.forEach(function (p) { out += '<div class="h">' + shortName(p.name) + '</div>'; });
+      SENS_POOLS.forEach(function (pp) {
+        out += '<div class="p">' + pp + '%</div>';
+        people.forEach(function (p) {
+          var d = payout(p, r, "mixed", pp);
+          if (d.total === null) {
+            out += '<div class="v na">—</div>';
+          } else {
+            var low = d.attrib < p.base * 1.5;
+            out += '<div class="v' + (low ? " low" : "") + '">' + fmt(d.total) + '</div>';
+          }
+        });
+      });
+      out += '</div></div>';
+    });
+    sensEl.innerHTML = out;
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
