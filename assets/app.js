@@ -126,6 +126,17 @@
     var C = 2 * Math.PI * 52;
 
     return '' +
+    '<section class="card" style="background:linear-gradient(180deg,#fffaf7,#fff);border-color:#f6d8c6">' +
+      '<div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">' +
+        '<div>' +
+          '<p class="eyebrow" style="margin-bottom:4px">2026-12-05 수급가 기준</p>' +
+          '<h2 style="font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0">12월 등록 품목 — 5종 확정안</h2>' +
+          '<p style="font-size:12.5px;color:#6b7280;margin-top:5px">판매가(권장·방어) · 마진율 · CS 조건 · 등록 상태를 한 표로 정리했습니다. 쿠팡 경쟁가는 조사 중입니다.</p>' +
+        '</div>' +
+        '<a class="btn" href="./dec.html">표 보기 →</a>' +
+      '</div>' +
+    '</section>' +
+
     '<section class="card hero">' +
       '<div class="hero-left">' +
         '<div class="ring" role="img" aria-label="전체 진행률 ' + percent + '퍼센트">' +
