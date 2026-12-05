@@ -63,7 +63,7 @@
       console.error(err);
       $('#view').innerHTML =
         '<div class="card" style="text-align:center"><h2 style="font-size:17px;margin-bottom:8px">데이터를 불러오지 못했습니다</h2>' +
-        '<p style="color:#6b7280;font-size:13px">data/dashboard.json 응답을 확인해 주세요. (' + esc(err.message) + ')</p>' +
+        '<p style="color:#6b7280;font-size:13px">data/items.json·data/dashboard.json 응답을 확인해 주세요. (' + esc(err.message) + ')</p>' +
         '<button class="btn" style="margin-top:14px" onclick="location.reload()">새로 고침</button></div>';
     });
   });
@@ -100,7 +100,8 @@
 
   /* ───────── 렌더 ───────── */
   function render() {
-    var view = $('#view');
+    var view = $('#ops-view');
+    if (!view) return;
     var s = Store.get();
     var pending = (s.orders || []).filter(function (o) { return o.status === 'pending'; }).length;
     var badge = $('#tab-badge');
@@ -108,7 +109,6 @@
     badge.hidden = pending === 0;
 
     if (App.tab === 'overview') view.innerHTML = viewOverview();
-    else if (App.tab === 'pricing') view.innerHTML = viewPricing();
     else if (App.tab === 'content') view.innerHTML = viewContent();
     else if (App.tab === 'listing') view.innerHTML = viewListing();
     else if (App.tab === 'orders') view.innerHTML = viewOrders();
@@ -125,19 +125,10 @@
     var percent = Math.max(0, Math.min(100, Math.round(sum / (stages.length || 1))));
     var cur = stages.filter(function (x) { return x.id === (seed.meta.currentStage || 1); })[0] || stages[0];
     var C = 2 * Math.PI * 52;
+    var vc = { A: 0, B: 0, C: 0 };
+    (Store.get().items || []).forEach(function (i) { if (vc[i.verdict] != null) vc[i.verdict]++; });
 
     return '' +
-    '<section class="card" style="background:linear-gradient(180deg,#fffaf7,#fff);border-color:#f6d8c6">' +
-      '<div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">' +
-        '<div>' +
-          '<p class="eyebrow" style="margin-bottom:4px">2026-12-05 쿠팡 최저가 기준</p>' +
-          '<h2 style="font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0">12월 품목 판정 — A 3 · B 4 · C 1</h2>' +
-          '<p style="font-size:12.5px;color:#6b7280;margin-top:5px">마진 = 판매가×0.8634 − 공급가(수수료 11.66% + CS 2%) · 쿠팡 최저가에서 10%가 나오는지로 A/B/C를 가렸습니다. 공급가 상한(10%)과 전일 대비 변동은 매일 07:30 점검이 봅니다.</p>' +
-        '</div>' +
-        '<a class="btn" href="./dec.html">표 보기 →</a>' +
-      '</div>' +
-    '</section>' +
-
     '<section class="card hero">' +
       '<div class="hero-left">' +
         '<div class="ring" role="img" aria-label="전체 진행률 ' + percent + '퍼센트">' +
@@ -154,7 +145,7 @@
         '<p class="lede">' + esc(seed.meta.subtitle || '') + '</p>' +
         '<ul class="stat-row">' +
           '<li><span class="s-label">현재 단계</span><span class="s-value">' + (cur ? cur.id : 1) + ' / ' + stages.length + '</span><span class="s-hint">' + esc(cur ? STAGE_LABEL[cur.status] : '') + '</span></li>' +
-          '<li><a href="#" data-goto="pricing"><span class="s-label">판매가 확정</span><span class="s-value">' + st.confirmed + ' / ' + st.total + '</span><span class="s-hint">클릭해 확정하기</span></a></li>' +
+          '<li><a href="#items"><span class="s-label">품목 판정</span><span class="s-value">A ' + vc.A + ' · B ' + vc.B + ' · C ' + vc.C + '</span><span class="s-hint">① 품목표에서 보기</span></a></li>' +
           '<li><a href="#" data-goto="content"><span class="s-label">콘텐츠 승인</span><span class="s-value">' + st.approved + ' / ' + st.total + '</span><span class="s-hint">썸네일·상세 시안</span></a></li>' +
           '<li><a href="#" data-goto="listing"><span class="s-label">쿠팡윙 등록</span><span class="s-value">' + st.registered + ' / ' + st.total + '</span><span class="s-hint">체크리스트</span></a></li>' +
           '<li><a href="#" data-goto="orders"><span class="s-label">발주 승인 대기</span><span class="s-value">' + st.pendingOrders + '</span><span class="s-hint">건별 승인</span></a></li>' +

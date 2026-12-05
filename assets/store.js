@@ -44,13 +44,26 @@
     init: function () {
       var self = this;
       this.api = window.DashApi.create();
-      return fetch('data/dashboard.json', { cache: 'no-store' })
-        .then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
+      var get = function (path) {
+        return fetch(path, { cache: 'no-store' }).then(function (r) {
+          if (!r.ok) throw new Error(path + ' HTTP ' + r.status);
           return r.json();
-        })
-        .then(function (seed) {
+        });
+      };
+      // 품목·공급처의 원본은 data/items.json 하나. 나머지(단계·승인·발주·기록)는 data/dashboard.json.
+      return Promise.all([get('data/dashboard.json'), get('data/items.json')])
+        .then(function (both) {
+          var dash = both[0], items = both[1];
+          var seed = dash;
+          seed.items = items.items || [];
+          seed.suppliers = items.suppliers || [];
+          seed.config = dash.config || {};
+          seed.meta = Object.assign({}, dash.meta || {}, {
+            basis: (items.meta || {}).basis || (dash.meta || {}).basis,
+            updatedLabel: (items.meta || {}).updatedLabel || (dash.meta || {}).updatedLabel
+          });
           self.seed = seed;
+          self.itemsMeta = items.meta || {};
           return Promise.resolve(self.api.load()).catch(function () { return null; });
         })
         .then(function (stored) {
