@@ -131,7 +131,7 @@
         '<div>' +
           '<p class="eyebrow" style="margin-bottom:4px">2026-12-05 수급가 기준</p>' +
           '<h2 style="font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0">12월 등록 품목 — 5종 확정안</h2>' +
-          '<p style="font-size:12.5px;color:#6b7280;margin-top:5px">판매가(권장·방어) · 마진율 · CS 조건 · 등록 상태를 한 표로 정리했습니다. 쿠팡 경쟁가는 조사 중입니다.</p>' +
+          '<p style="font-size:12.5px;color:#6b7280;margin-top:5px">판매가(권장·방어) · 마진율 · 쿠팡 경쟁가 · CS 조건 · 등록 상태를 한 표로 정리했습니다. 쿠팡 경쟁가는 2026-12-05 실측으로 채웠습니다.</p>' +
         '</div>' +
         '<a class="btn" href="./dec.html">표 보기 →</a>' +
       '</div>' +
