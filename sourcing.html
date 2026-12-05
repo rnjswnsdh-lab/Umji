@@ -350,30 +350,33 @@ function renderChannel(d){
   const priced = rows.filter(r=>r.per_kg!=null);
   const yes = rows.filter(r=>r.weekend==='yes');
   const no  = rows.filter(r=>r.weekend==='no');
+  const yesPlaces = new Set(yes.map(r=>r.sup.replace('가락시장 수입과일 경매','가락시장 청과 경매(서울시농수산식품공사)'))).size;
+  const noPlaces = new Set(no.map(r=>r.sup)).size;
   document.getElementById('channel-kpis').innerHTML = `
     <div class="kpi"><b>${rows.length}</b><span>후보(건)</span></div>
     <div class="kpi"><b>${priced.length}</b><span>가격 확인</span></div>
     <div class="kpi"><b>${rows.filter(r=>r.cheap10).length}</b><span>10% 이상 저렴</span></div>
-    <div class="kpi"><b>${yes.length}</b><span>★ 주말 대응</span></div>
-    <div class="kpi"><b>${no.length}</b><span>평일만</span></div>`;
+    <div class="kpi"><b>${yesPlaces}</b><span>★ 주말 대응(곳)</span></div>
+    <div class="kpi"><b>${noPlaces}</b><span>평일만(곳)</span></div>`;
   const chs = [...new Set(rows.map(r=>r.ch))];
   document.getElementById('channel-table').innerHTML = chs.map(ch=>{
     const body = rows.filter(r=>r.ch===ch).map(r=>{
-      const pctTxt = r.diff_pct==null ? '미확인' : (r.diff_pct>0?'+':'')+(r.diff_pct*100).toFixed(1)+'%';
-      const cls = r.diff_pct==null ? '' : (r.diff_pct<=-0.10 ? 'cgood' : (r.diff_pct>0?'cbad':''));
+      const pctTxt = r.diff_pct==null ? '미확인' : (r.diff_pct>0?'+':'')+r.diff_pct.toFixed(1)+'%';
+      const cls = r.diff_pct==null ? '' : (r.diff_pct<=-10 ? 'cgood' : (r.diff_pct>0?'cbad':''));
       const wk = r.weekend==='yes' ? '<b>★</b>' : (r.weekend==='no' ? '평일만' : '미확인');
       return `<tr>
         <td class="name" data-label="업체">${esc(r.sup)}<span class="opt">${esc(r.spec)}</span></td>
         <td data-label="품목">${esc(r.item)}</td>
         <td data-label="공급가">${r.price==null?'미확인':won(r.price)+'원'}<span class="sub">${r.per_kg==null?'':won(r.per_kg)+'원/kg'} · ${esc(r.ship||'')}</span></td>
         <td data-label="현재 대비"><span class="${cls}">${pctTxt}</span><span class="sub">현재 ${r.base_per_kg==null?'–':won(r.base_per_kg)+'원/kg'}</span></td>
+        <td data-label="등급">${r.cmp==='same'?'동급':(r.cmp==='diff'?'다름':'미확인')}<span class="sub">${esc(r.cmp_note||'')}</span></td>
         <td data-label="출고·마감">${esc(r.days)}<span class="sub">${esc(r.cutoff)}</span></td>
         <td data-label="주말">${wk}</td>
         <td data-label="연락">${esc(r.tel)}</td>
       </tr>`;}).join('');
     return `<p class="sec-sub" style="margin:14px 0 6px"><b>${esc(ch)}</b></p>
       <table class="dec-table"><thead><tr>
-        <th>업체 · 규격</th><th>품목</th><th>공급가</th><th>현재 대비</th><th>출고·마감</th><th>주말</th><th>연락</th>
+        <th>업체 · 규격</th><th>품목</th><th>공급가</th><th>현재 대비</th><th>등급</th><th>출고·마감</th><th>주말</th><th>연락</th>
       </tr></thead><tbody>${body}</tbody></table>`;
   }).join('');
 }
