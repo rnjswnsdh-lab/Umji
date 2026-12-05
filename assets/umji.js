@@ -72,7 +72,7 @@
           '<span class="opt">' + esc(it.spec) + '</span>' +
           '<span class="memo">' + esc(it.memo) + '</span></td>' +
         '<td data-label="공급가"><span class="price">' + won(it.wholesale) + '원</span>' +
-          '<span class="sub">' + esc(it.supplier) + ' · 출고 ' + esc((it.shipNote || '').split(' · ')[0]) + '</span></td>' +
+          '<span class="sub">' + esc(it.supplier) + (it.shipNote ? ' · ' + esc(it.shipNote.split(' · ')[0]) : '') + '</span></td>' +
         '<td data-label="쿠팡 최저가"><span class="price">' + won(it.coupangLow) + '원</span>' +
           '<span class="sub">중간 ' + won(it.coupangMid) + ' / 최고 ' + won(it.coupangHigh) + '</span></td>' +
         '<td data-label="최저가 마진율"><span class="' + mcls(it.marginRateAtLow) + '">' + pct(it.marginRateAtLow) + '</span>' +
