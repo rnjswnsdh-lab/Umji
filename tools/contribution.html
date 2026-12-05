@@ -2292,10 +2292,11 @@
 
   function sideOf(el) { return el.getAttribute('data-side'); }
 
-  function onEdit(e) {
+  function onEdit(e, fromChange) {
     var el = e.target;
     if (!el || !el.getAttribute) return;
-    if (el.tagName === 'SELECT') return;             /* select 는 onChange 한 곳에서만 처리 */
+    /* select 는 input·change 가 함께 오므로 change 쪽(fromChange)에서만 처리 */
+    if (el.tagName === 'SELECT' && !fromChange) return;
     var isRange = el.getAttribute('data-range') === '1';
 
     /* A안 필드 */
@@ -2440,7 +2441,7 @@
       if (!d) return;
       S.cur = fixDeal(clone(d)); syncB(); S.curId = id; renderAll(); return;
     }
-    if (el.tagName === 'SELECT' && el.getAttribute('data-f')) { onEdit(e); return; }
+    if (el.tagName === 'SELECT' && el.getAttribute('data-f')) { onEdit(e, true); return; }
   }
 
   /* ─────────────────────────── 내보내기 ─────────────────────────── */
