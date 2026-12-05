@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261205j" />
+<link rel="stylesheet" href="assets/style.css?v=20261205k" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍯</text></svg>" />
 <style>
   .dec-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -121,10 +121,10 @@
   <section class="card">
     <span class="base-badge"><i aria-hidden="true"></i>2026-12-05 쿠팡 최저가 · 수급가 기준</span>
     <p class="src-note">마진식: 마진 = 판매가 × 0.8634 − 공급가 (0.8634 = 1 − 쿠팡 수수료 11.66% − CS 충당 2%) · 배송비 0원(무료배송) · 공급가는 택배비 포함. 10% 확보 최소가 = 공급가 ÷ 0.7634.</p>
-    <h1 style="font-size:23px;margin:12px 0 0;letter-spacing:-.02em;line-height:1.35">12월 품목 — 쿠팡 최저가 기준으로<br />A 2종 · B 4종 · C 1종(노지감귤 제외)</h1>
+    <h1 style="font-size:23px;margin:12px 0 0;letter-spacing:-.02em;line-height:1.35">12월 품목 — 쿠팡 최저가 기준으로<br />A 3종 · B 4종 · C 1종(노지감귤 제외)</h1>
     <p class="lede">기준을 <b>쿠팡 최저가</b>로 잡았습니다. <b>경쟁 최저가와 같거나 조금 낮은 가격에서 마진율 10% 이상</b>이면 <b>A</b>, 최저가 대응은 손해지만 <b>10% 확보가로 올렸을 때 상위 5위권</b>에 들면 <b>B</b>, 둘 다 안 되면 <b>C(제외)</b>입니다. 공급가는 팡이유통 2026-12-05 단가표의 해당 SKU 줄(택배비 포함)이고, 아래 표의 숫자는 전부 같은 식으로 다시 계산했습니다.</p>
     <div class="kpis">
-      <div class="kpi"><span>A · 최저가 대응</span><b>2<small>종</small></b></div>
+      <div class="kpi"><span>A · 최저가 대응</span><b>3<small>종</small></b></div>
       <div class="kpi"><span>B · 10%가로 상위 5위</span><b>4<small>종</small></b></div>
       <div class="kpi"><span>C · 제외</span><b>1<small>종</small></b></div>
       <div class="kpi"><span>기준</span><b>최저가<small> 12/5</small></b></div>
@@ -164,6 +164,17 @@
           <td class="c" data-label="10% 확보 최소가">24,630원</td>
           <td class="t5" data-label="상위 5위 가격">24,900 · 25,500 · 25,600 · 25,900 · 29,800</td>
           <td class="c" data-label="공급가 상한(10%)">22,060원<span class="opt">판매가 28,900</span></td>
+          <td data-label="판정"><span class="v-tag a">A</span><span class="opt">최저가 그대로 대응</span></td>
+        </tr>
+        <tr>
+          <td class="name" data-label="품목">설향딸기 (상) 750g 1팩<span class="opt">1kg 라인의 규격 대안 · 750g 20건</span></td>
+          <td class="c" data-label="공급가"><span class="price">14,100원</span></td>
+          <td data-label="공급처">팡이유통</td>
+          <td class="c" data-label="쿠팡 최저가"><span class="price">19,500원</span></td>
+          <td class="c" data-label="최저가 기준 마진율"><span class="m-hi">+14.0%</span><span class="opt">마진 2,736원</span></td>
+          <td class="c" data-label="10% 확보 최소가">18,470원</td>
+          <td class="t5" data-label="상위 5위 가격">19,500 · 28,500 · 29,900 · 29,900 · 39,900</td>
+          <td class="c" data-label="공급가 상한(10%)">14,880원<span class="opt">판매가 19,500</span></td>
           <td data-label="판정"><span class="v-tag a">A</span><span class="opt">최저가 그대로 대응</span></td>
         </tr>
         <tr>
@@ -235,6 +246,7 @@
       </tbody>
     </table>
     <p class="note" style="margin-top:12px"><b>B그룹 전제:</b> 최저가에 맞추면 10%가 안 되므로 <b>최저가가 아니라 10% 확보 최소가로 올려</b> 상위 5위권에 진입합니다(예: 햇밤 9,900원 대신 10,090원). <b>공급가 상한(10%)</b>은 우리가 채택한 판매가를 고정해 두고, 그 가격에서 마진 10%가 유지되는 최대 공급가입니다 — 공급가가 이 선을 넘으면 그 품목은 판매 중단입니다.</p>
+    <p class="note" style="margin-top:8px"><b>설향딸기 규격 두 개:</b> 1kg(18,800원)과 750g(14,100원)은 <b>둘 중 하나를 고르는 관계</b>입니다. 750g은 원/kg 18,800원으로 1kg과 같은 원가율인데도 750g 시장 원/kg 중앙값이 39,867원(1kg 25,900원의 1.5배)이라 여유가 더 큽니다 — 19,500원에서 14.0%, 22,900원이면 24.8%, 24,900원이면 29.7%. 750g 상위 20건이 사실상 전부 3P에 최다 리뷰가 36건이라 리뷰 0으로도 진입할 자리입니다.</p>
     <p class="note" style="margin-top:8px"><b>C 판정 근거(노지감귤):</b> 최저 8,820원에서 마진 −185원(역마진)이고, 10% 확보가 10,220원은 경쟁 4~5위(10,000 · 10,700) 사이에 끼어 가격으로 상위 진입이 안 됩니다. 준오님 "패스" 확정 — <b>황금곳간 특가 6,000원 라인의 등급이 확인되면</b> 다시 검토합니다.</p>
   </section>
 
@@ -255,11 +267,11 @@
     <h2>결론 — 이렇게 가는 걸 권합니다</h2>
     <p class="sec-sub" style="margin-top:2px">근거는 바로 위 판정표의 숫자입니다. 판매가는 모두 쿠팡 수수료 11.66% + CS 2% + 무료배송 기준으로 계산했습니다(제주·도서산간 별도).</p>
     <ol>
-      <li><span class="no">1</span><div><b>A그룹(딸기·황금향)은 쿠팡 최저가에 그대로 맞춰도 10%가 넘습니다.</b> 딸기 24,900원에서 <span class="n">2,699원(10.8%)</span>, 황금향 14,900원에서 <span class="n">1,665원(11.2%)</span>입니다. 둘 다 최저가 대응으로 가도 되는 유일한 품목입니다.</div></li>
+      <li><span class="no">1</span><div><b>A그룹(딸기 1kg·딸기 750g·황금향)은 쿠팡 최저가에 그대로 맞춰도 10%가 넘습니다.</b> 딸기 1kg 24,900원에서 <span class="n">2,699원(10.8%)</span>, 딸기 750g 19,500원에서 <span class="n">2,736원(14.0%)</span>, 황금향 14,900원에서 <span class="n">1,665원(11.2%)</span>입니다. 딸기는 1kg과 750g 중 <b>한 규격만</b> 고르면 됩니다(750g 쪽이 여유가 큼).</div></li>
       <li><span class="no">2</span><div><b>B그룹 4종은 최저가가 아니라 '10% 확보가'로 올려 넣습니다.</b> 햇밤 <span class="n">10,090원</span>(2위 자리) · 타이벡 <span class="n">11,000원</span>(4위) · 부사사과 <span class="n">11,530원</span>(2위) · 한라봉 <span class="n">25,020원</span>(4~5위 사이). 최저가(9,900 / 7,900 / 10,900 / 23,700)에 맞추면 마진이 8.6 / −20.0 / 5.6 / 5.7%로 10%를 못 넘습니다.</div></li>
       <li><span class="no">3</span><div><b>노지감귤 5kg은 이번 달 제외(C)입니다.</b> 최저 8,820원에서 마진 <span class="n">−185원(역마진)</span>이고, 10% 확보가 10,220원은 4~5위 사이에 끼어 가격으로 상위 진입이 안 됩니다. <b>황금곳간 특가 6,000원 라인의 등급이 확인되면</b> 다시 계산합니다.</div></li>
       <li><span class="no">4</span><div><b>부사사과는 "청송·영주"를 쓰지 않고 "경북 안동(북안동농협)·경북 일대"로 표기합니다.</b> 팡이 라인에 청송은 시나노골드뿐이라 부사에 청송·영주를 붙일 수 없습니다. 시안 문구를 교체해야 합니다.</div></li>
-      <li><span class="no">5</span><div><b>공급가 상한(10%)을 매일 감시합니다.</b> 판매가를 고정해 둔 상태에서 딸기 22,060 · 황금향 12,900 · 햇밤 12,900 · 한라봉 21,290 · 사과 10,610 · 타이벡 11,370원을 넘으면 그 품목은 <b>판매 중단</b>입니다. 매일 07:30 수급처 점검이 이 선과 전일 대비 변동을 같이 보고합니다.</div></li>
+      <li><span class="no">5</span><div><b>공급가 상한(10%)을 매일 감시합니다.</b> 판매가를 고정해 둔 상태에서 딸기 1kg 22,060 · 딸기 750g 14,880 · 황금향 12,900 · 햇밤 12,900 · 한라봉 21,290 · 사과 10,610 · 타이벡 11,370원을 넘으면 그 품목은 <b>판매 중단</b>입니다. 매일 07:30 수급처 점검이 이 선과 전일 대비 변동을 같이 보고합니다.</div></li>
     </ol>
   </section>
 
