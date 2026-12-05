@@ -389,8 +389,7 @@
     var has = Calc.hasWholesale(it);
     return '<input class="cell-input" type="number" min="0" step="100" inputmode="numeric" ' +
         'data-act="wholesale" data-id="' + esc(it.id) + '" value="' + (has ? Number(it.wholesale) : '') + '" ' +
-        'placeholder="미확인" aria-label="' + esc(it.name) + ' 공급가">' +
-      (has ? '' : '<span class="tag sample" style="margin-top:3px">미확인</span>');
+        'placeholder="미확인" aria-label="' + esc(it.name) + ' 공급가">';
   }
 
   function rowCells(it) {
