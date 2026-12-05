@@ -460,19 +460,17 @@
     var items = Store.get().items || [];
     var st = Store.stats();
     var cfg = Store.cfg();
-    var below = 0, unknown = 0, overCap = 0, stop = 0;
+    var below = 0, unknown = 0, stop = 0;
     items.forEach(function (i) {
       var b = Calc.breakdown(i, cfg);
       var cs = Calc.capStatus(i, cfg);
       if (!b.costKnown) unknown++;
       else if (b.marginPct < (cfg.minMarginPct || 12)) below++;
-      if (cs.status === 'warn') overCap++;
       if (cs.status === 'stop') stop++;
     });
     return '총 ' + items.length + '품목 · 확정 ' + st.confirmed + '건 · 평균 마진율 ' + pct(st.avgMarginPct) +
       ' · 마진 기준 미달 ' + below + '건' + (unknown ? ' · 공급가 미확인 ' + unknown + '건' : '') +
-      ' · ' + (cfg.capMarginPct || 10) + '% 상한 초과 ' + (overCap + stop) + '건' +
-      (stop ? ' (판매 중단 ' + stop + '건)' : '');
+      ' · ' + (cfg.capMarginPct || 10) + '% 상한 초과 ' + stop + '건' + (stop ? ' (판매 중단 검토)' : '');
   }
 
   /* ───────── 3. 콘텐츠 ───────── */

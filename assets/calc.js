@@ -134,8 +134,8 @@
       return { margin: m, rate: (m / p) * 100 };
     },
 
-    /** 공급가 상한 판정 — 정상(마진 10% 이상) / 조건부(10% 미만~5% 이상) / 판매 중단(5% 미만)
-     *  마진식과 같은 계수를 쓰므로 상한 초과 = 그 마진율 미달입니다. */
+    /** 공급가 상한 판정 — 정상(공급가 ≤ 10% 상한) / 판매 중단(10% 상한 초과)
+     *  상한을 넘으면 그 판매가로는 마진 10%가 안 나오므로 판매 중단입니다. 마진 5% 상한도 넘으면 severe. */
     capStatus: function (item, cfg) {
       var capPct = num(cfg && cfg.capMarginPct, 10);
       var stopPct = num(cfg && cfg.stopMarginPct, 5);
@@ -145,22 +145,22 @@
       var cap5 = Calc.capFor(item, cfg, stopPct);
       var res = {
         status: 'unknown', cap10: cap10, cap5: cap5, capPct: capPct, stopPct: stopPct,
-        wholesale: w, price: b.price, marginPct: b.marginPct, gap: null, minPrice10: Calc.minPrice10(item, cfg)
+        wholesale: w, price: b.price, marginPct: b.marginPct, gap: null, severe: false,
+        minPrice10: Calc.minPrice10(item, cfg)
       };
       if (w == null || !(b.price > 0) || cap10 == null) return res;
       res.gap = w - cap10;
-      if (w <= cap10) res.status = 'ok';
-      else if (cap5 != null && w <= cap5) res.status = 'warn';
-      else res.status = 'stop';
+      res.severe = cap5 != null && w > cap5;
+      res.status = w <= cap10 ? 'ok' : 'stop';
       return res;
     },
 
     /** 상한 판정 표기 */
     capLabel: function (st) {
-      return st === 'ok' ? '정상' : st === 'warn' ? '조건부' : st === 'stop' ? '판매 중단' : '공급가 미확인';
+      return st === 'ok' ? '정상' : st === 'stop' ? '판매 중단' : '공급가 미확인';
     },
     capCls: function (st) {
-      return st === 'ok' ? 'up' : st === 'warn' ? '' : st === 'stop' ? 'down' : 'sample';
+      return st === 'ok' ? 'up' : st === 'stop' ? 'down' : 'sample';
     },
 
     /** 시장 판정(A/B/C) — data/dashboard.json의 verdict. A 최저가 대응 · B 10% 확보가로 상위 5위 · C 제외 */
