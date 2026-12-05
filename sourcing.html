@@ -282,16 +282,20 @@ function renderMargins(){
     const p = DATA.plan.find(x=>x.item===it.id);
     const r = DATA.prices.find(x=>x.item===it.id && x.supplier===p.supplier && x.spec===p.spec) || {};
     const lowM = r.margin_at_min_kg;
-    return `<tr>
-      <td class="name" data-label="품목">${esc(it.name)}<span class="opt">${esc(p.supplier==='waldob'?'월억도전':'팡이유통'} 기준 ${won(p.price)}원</span></td>
-      <td data-label="우리 판매가"><span class="price">${won(it.sale)}원</span>${it.defence?`<span class="sub">방어 ${won(it.defence)}원</span>`:''}</td>
-      <td data-label="마진(권장/방어)"><span class="${mcls(p.margin)}">${pct(p.margin)}</span>${r.margin_at_defence!=null?`<span class="sub">방어 ${pct(r.margin_at_defence)}</span>`:''}</td>
-      <td data-label="쿠팡 실결제가"><span class="price">${won(it.comp.min)} · ${won(it.comp.mid)} · ${won(it.comp.max)}</span><span class="sub">최저 · 중간 · 최고</span></td>
-      <td data-label="최저가에 붙이면"><span class="${mcls(lowM)}">${pct(lowM)}</span></td>
-    </tr>`}).join('');
-  document.getElementById('margin-table').innerHTML = `<table class="dec-table"><thead><tr>
-    <th>품목</th><th>우리 판매가</th><th>마진</th><th>쿠팡 실결제가(12/5)</th><th>최저가에 붙이면</th>
-    </tr></thead><tbody>${rows}</tbody></table>`;
+    const supName = p.supplier==='waldob' ? '월억도전' : '팡이유통';
+    const defenceLine = it.defence ? '<span class="sub">방어 '+won(it.defence)+'원</span>' : '';
+    const defenceMargin = (r.margin_at_defence!=null) ? '<span class="sub">방어 '+pct(r.margin_at_defence)+'</span>' : '';
+    return '<tr>'
+      + '<td class="name" data-label="품목">'+esc(it.name)+'<span class="opt">'+esc(supName)+' 기준 '+won(p.price)+'원</span></td>'
+      + '<td data-label="우리 판매가"><span class="price">'+won(it.sale)+'원</span>'+defenceLine+'</td>'
+      + '<td data-label="마진"><span class="'+mcls(p.margin)+'">'+pct(p.margin)+'</span>'+defenceMargin+'</td>'
+      + '<td data-label="쿠팡 실결제가"><span class="price">'+won(it.comp.min)+' · '+won(it.comp.mid)+' · '+won(it.comp.max)+'</span><span class="sub">최저 · 중간 · 최고</span></td>'
+      + '<td data-label="최저가에 붙이면"><span class="'+mcls(lowM)+'">'+pct(lowM)+'</span></td>'
+      + '</tr>';
+  }).join('');
+  document.getElementById('margin-table').innerHTML = '<table class="dec-table"><thead><tr>'
+    + '<th>품목</th><th>우리 판매가</th><th>마진</th><th>쿠팡 실결제가(12/5)</th><th>최저가에 붙이면</th>'
+    + '</tr></thead><tbody>'+rows+'</tbody></table>';
 }
 
 function renderRank(){

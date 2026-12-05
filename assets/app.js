@@ -57,6 +57,16 @@
     Store.onChange(function () { render(); });
     Store.init().then(function () {
       App.calc = initCalc();
+      if (window.UmjiLock) {
+        UmjiLock.apply(document);
+        UmjiLock.onChange(function () {
+          if (!Store.get()) return;
+          var wasItemModal = !$('#modal').hidden && !!$('#im-out');
+          var modalId = App._modalItem;
+          render();
+          if (wasItemModal && modalId && Store.item(modalId)) openItemModal(modalId);
+        });
+      }
       render();
       updateSaved({ at: Store.savedAt, dirty: false });
     }).catch(function (err) {
@@ -73,6 +83,7 @@
     var first = (Store.get().items || [])[0] || {};
     var pick = function (v, d) { return (v == null || v === '' || isNaN(Number(v))) ? d : Number(v); };
     return {
+      /* 0은 '아직 안 넣음'으로 봅니다(공급가 0원으로 계산하지 않음). */
       wholesale: 0,
       ship: pick(cfg.ship, 0),
       feePct: pick(cfg.feePct, 11),
@@ -253,10 +264,10 @@
     '</section>' +
     '<section class="card">' +
       '<div class="sec-head"><h2>마진 계산기</h2>' +
-        '<p class="sec-sub">원가 + 택배비 + 쿠팡 수수료 + 반품/CS 충당금을 빼고 마진을 봅니다. 이 화면은 공개 주소라 위탁공급가를 싣지 않습니다 — 원가는 직접 넣어 계산하세요(값은 이 브라우저에만 남습니다).</p></div>' +
+        '<p class="sec-sub">공급가를 넣으면 그 값이 원가가 되고, 공급가·판매가를 고칠 때마다 마진율·마진액·최소 판매가가 바로 다시 계산됩니다. 입력한 값은 이 브라우저에만 남습니다.</p></div>' +
       '<div class="calc">' +
         '<div class="calc-inputs">' +
-          calcField('원가(직접 입력)', 'wholesale', App.calc.wholesale, '원') +
+          calcField('공급가', 'wholesale', App.calc.wholesale, '원') +
           calcField('택배비', 'ship', App.calc.ship, '원') +
           calcField('쿠팡 수수료', 'feePct', App.calc.feePct, '%') +
           calcField('반품/CS 충당', 'csPct', App.calc.csPct, '%') +
@@ -273,10 +284,14 @@
 
     '<section class="card">' +
       '<div class="sec-head"><h2>유망 품목 마진·경쟁력 비교</h2>' +
-        '<p class="sec-sub">판매가를 직접 고치면 마진율·판정이 즉시 바뀝니다. 확정하면 그 가격으로 잠깁니다. 마진 금액은 공개 페이지에 싣지 않아 이 표에도 마진율만 표시합니다.</p></div>' +
+        '<p class="sec-sub">공급가를 바꾸면 그 값으로 원가가 고정되고, 마진율·마진액·목표 최소 판매가·경쟁력 판정이 즉시 다시 계산됩니다. 공급가는 잠금을 열어야 보이고, 비밀번호는 이 브라우저에만 저장됩니다.</p></div>' +
       '<p class="banner">' + (items.length && items.every(function (i) { return i.sample; })
         ? '지금 표시된 품목은 <b>샘플</b>입니다. 1단계 단가표 분석이 끝나면 실제 후보로 바뀝니다.'
         : '판매가 확정 → 콘텐츠 제작 → 쿠팡윙 등록 순서로 진행하세요.') + '</p>' +
+      '<div class="lock-bar">' +
+        '<button class="btn ghost sm" type="button" data-lock-btn>공급가 열기</button>' +
+        '<span class="hint">공급가·마진액은 잠금 뒤에 있습니다. 비밀번호는 처음 여는 사람이 화면에서 정하고 이 브라우저에만 저장됩니다 — 잊으면 다시 정하면 됩니다.</span>' +
+      '</div>' +
       '<div class="toolbar">' +
         '<label class="field grow"><span class="sr">검색</span>' +
           '<input type="search" id="pq" placeholder="품목·카테고리 검색" value="' + esc(App.filter.q) + '" autocomplete="off"></label>' +
@@ -291,7 +306,7 @@
         '<label class="switch"><input type="checkbox" id="ponly"' + (App.filter.confirmedOnly ? ' checked' : '') + '><span>확정만</span></label>' +
       '</div>' +
       '<div class="table-wrap" id="p-table-wrap"' + (list.length ? '' : ' hidden') + '><table class="cand-table"><thead><tr>' +
-        '<th scope="col">품목</th><th class="num" scope="col">배송비</th>' +
+        '<th scope="col">품목</th><th class="num" scope="col">공급가</th><th class="num" scope="col">배송비</th>' +
         '<th class="num" scope="col">판매가</th><th class="num" scope="col">마진율</th>' +
         '<th class="num" scope="col">경쟁 최저가</th><th scope="col">경쟁력</th><th scope="col">판정</th><th scope="col">확정</th>' +
       '</tr></thead><tbody id="p-body">' + pricingRows(list) + '</tbody></table></div>' +
@@ -312,17 +327,27 @@
     var b = Calc.breakdown(fake, { feePct: c.feePct, csPct: c.csPct });
     var min = Calc.minPriceFor(fake, { feePct: c.feePct, csPct: c.csPct, targetMarginPct: c.target });
     var minMarginPct = Store.cfg().minMarginPct || 12;
-    var ok = b.marginPct >= minMarginPct;
-    return '' +
-      '<div class="co-main ' + (ok ? 'ok' : 'bad') + '">' +
-        '<span class="co-label">마진율</span>' +
-        '<b>' + pct(b.marginPct) + '</b>' +
-        '<span class="co-pct">' + (ok ? '기준 ' + minMarginPct + '% 이상' : '기준 ' + minMarginPct + '% 미달') + ' · 입력한 원가 기준, 이 브라우저에만</span>' +
-      '</div>' +
+    var needCost = !Calc.costSource(fake);
+    var needPrice = !(Number(c.price) > 0);
+    var ok = b.costKnown && b.marginPct >= minMarginPct;
+    var head = !b.costKnown
+      ? '<div class="co-main bad"><span class="co-label">마진율</span><b>—</b><span class="co-pct">' +
+          (needCost ? '공급가를 넣으면 바로 계산됩니다' : '판매가를 넣으면 바로 계산됩니다') + '</span></div>'
+      : '<div class="co-main ' + (ok ? 'ok' : 'bad') + '">' +
+          '<span class="co-label">마진율</span>' +
+          '<b>' + pct(b.marginPct) + '</b>' +
+          '<span class="co-pct">' + (ok ? '기준 ' + minMarginPct + '% 이상' : '기준 ' + minMarginPct + '% 미달') + ' · 마진 ' + won(b.margin) + '원' +
+            (b.source === 'rate' ? ' · 역산 원가' : '') + '</span>' +
+        '</div>';
+    return head +
       '<dl class="co-list">' +
         '<div><dt>판매가</dt><dd>' + won(b.price) + '원</dd></div>' +
+        (Calc.hasWholesale(fake)
+          ? '<div><dt>· 공급가</dt><dd>' + won(b.wholesale) + '원</dd></div>'
+          : '<div><dt>· 공급가</dt><dd>—</dd></div>') +
         '<div><dt>· 수수료 ' + b.feePct + '%</dt><dd>' + won(b.fee) + '원</dd></div>' +
         '<div><dt>· 반품/CS ' + b.csPct + '%</dt><dd>' + won(b.cs) + '원</dd></div>' +
+        '<div' + (b.costKnown ? '' : ' class="co-target"') + '><dt>마진액</dt><dd>' + (b.costKnown ? won(b.margin) + '원' : '—') + '</dd></div>' +
         '<div class="co-target"><dt>목표 ' + c.target + '% 최소 판매가</dt><dd>' + (min ? won(min) + '원' : '계산 불가') + '</dd></div>' +
       '</dl>';
   }
