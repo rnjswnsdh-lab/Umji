@@ -273,7 +273,7 @@
 
     '<section class="card">' +
       '<div class="sec-head"><h2>유망 품목 마진·경쟁력 비교</h2>' +
-        '<p class="sec-sub">판매가를 직접 고치면 마진·판정이 즉시 바뀝니다. 확정하면 그 가격으로 잠깁니다.</p></div>' +
+        '<p class="sec-sub">판매가를 직접 고치면 마진율·판정이 즉시 바뀝니다. 확정하면 그 가격으로 잠깁니다. 마진 금액은 공개 페이지에 싣지 않아 이 표에도 마진율만 표시합니다.</p></div>' +
       '<p class="banner">' + (items.length && items.every(function (i) { return i.sample; })
         ? '지금 표시된 품목은 <b>샘플</b>입니다. 1단계 단가표 분석이 끝나면 실제 후보로 바뀝니다.'
         : '판매가 확정 → 콘텐츠 제작 → 쿠팡윙 등록 순서로 진행하세요.') + '</p>' +
@@ -285,14 +285,14 @@
           catList.map(function (c) { return '<option value="' + esc(c) + '"' + (App.filter.cat === c ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') +
         '</select></label>' +
         '<label class="field"><span class="sr">정렬</span><select id="psort">' +
-          [['marginPct-desc', '마진율 높은 순'], ['margin-desc', '건당 마진 높은 순'], ['price-asc', '판매가 낮은 순'], ['name-asc', '품목 이름순']]
+          [['marginPct-desc', '마진율 높은 순'], ['price-asc', '판매가 낮은 순'], ['name-asc', '품목 이름순']]
             .map(function (o) { return '<option value="' + o[0] + '"' + (App.filter.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') +
         '</select></label>' +
         '<label class="switch"><input type="checkbox" id="ponly"' + (App.filter.confirmedOnly ? ' checked' : '') + '><span>확정만</span></label>' +
       '</div>' +
       '<div class="table-wrap" id="p-table-wrap"' + (list.length ? '' : ' hidden') + '><table class="cand-table"><thead><tr>' +
         '<th scope="col">품목</th><th class="num" scope="col">배송비</th>' +
-        '<th class="num" scope="col">판매가</th><th class="num" scope="col">마진</th><th class="num" scope="col">마진율</th>' +
+        '<th class="num" scope="col">판매가</th><th class="num" scope="col">마진율</th>' +
         '<th class="num" scope="col">경쟁 최저가</th><th scope="col">경쟁력</th><th scope="col">판정</th><th scope="col">확정</th>' +
       '</tr></thead><tbody id="p-body">' + pricingRows(list) + '</tbody></table></div>' +
       '<div class="empty" id="p-empty"' + (list.length ? ' hidden' : '') + '><b>조건에 맞는 품목이 없습니다</b>검색어나 필터를 지워 보세요.</div>' +
@@ -315,9 +315,9 @@
     var ok = b.marginPct >= minMarginPct;
     return '' +
       '<div class="co-main ' + (ok ? 'ok' : 'bad') + '">' +
-        '<span class="co-label">건당 마진</span>' +
-        '<b>' + won(b.margin) + '<small>원</small></b>' +
-        '<span class="co-pct">마진율 ' + pct(b.marginPct) + (ok ? '' : ' · 기준 ' + minMarginPct + '% 미달') + '</span>' +
+        '<span class="co-label">마진율</span>' +
+        '<b>' + pct(b.marginPct) + '</b>' +
+        '<span class="co-pct">' + (ok ? '기준 ' + minMarginPct + '% 이상' : '기준 ' + minMarginPct + '% 미달') + ' · 입력한 원가 기준, 이 브라우저에만</span>' +
       '</div>' +
       '<dl class="co-list">' +
         '<div><dt>판매가</dt><dd>' + won(b.price) + '원</dd></div>' +
@@ -377,7 +377,6 @@
           ? '<span class="locked">' + won(it.price) + '</span> <span class="tag up">확정</span>'
           : '<input class="cell-input" type="number" min="0" step="100" inputmode="numeric" data-act="price" data-id="' + esc(it.id) + '" value="' + it.price + '" aria-label="' + esc(it.name) + ' 판매가">') +
       '</td>' +
-      '<td class="num" data-label="마진"><b id="m-' + esc(it.id) + '-margin">' + won(b.margin) + '</b></td>' +
       '<td class="num" data-label="마진율"><span class="' + (b.marginPct >= (Store.cfg().minMarginPct || 12) ? 'pct hi' : 'pct lo') + '" id="m-' + esc(it.id) + '-pct">' + pct(b.marginPct) + '</span></td>' +
       '<td class="num" data-label="경쟁 최저가">' + won(it.rivalLow) + '</td>' +
       '<td data-label="경쟁력"><span class="tag ' + comp.cls + '" id="m-' + esc(it.id) + '-comp">' + esc(comp.label) + '</span></td>' +
@@ -472,7 +471,7 @@
         '<h5>교환·반품 안내</h5>' +
         '<p class="md-p">신선식품 특성상 수령 후 단순 변심 반품은 어렵습니다. 상품 이상 시 수령 후 24시간 내 사진과 함께 문의해 주세요. 확인 후 교환 또는 환불 처리합니다.</p>' +
       '</div>' +
-      '<div class="md-foot">마진 참고 ' + won(b.margin) + '원 (' + pct(b.marginPct) + ') · 이 값은 공개되지 않습니다.</div>' +
+      '<div class="md-foot">마진율 ' + pct(b.marginPct) + ' · 금액은 공개하지 않습니다.</div>' +
     '</div>';
   }
 
@@ -890,7 +889,6 @@
       var n = document.getElementById('m-' + id + '-' + suffix);
       if (n) n.outerHTML = html;
     };
-    set('margin', '<b id="m-' + id + '-margin">' + won(b.margin) + '</b>');
     set('pct', '<span class="' + (b.marginPct >= (Store.cfg().minMarginPct || 12) ? 'pct hi' : 'pct lo') + '" id="m-' + id + '-pct">' + pct(b.marginPct) + '</span>');
     set('comp', '<span class="tag ' + comp.cls + '" id="m-' + id + '-comp">' + esc(comp.label) + '</span>');
     set('verdict', '<span class="tag ' + v.cls + '" id="m-' + id + '-verdict" title="' + esc(v.reason || '') + '">' + esc(v.label) + '</span>');
@@ -983,8 +981,7 @@
     var b = Calc.breakdown(it, Store.cfg());
     var v = Calc.verdict(it, Store.cfg());
     var min = Calc.minPriceFor(it, Store.cfg());
-    return '<div class="im-row"><span>건당 마진</span><b>' + won(b.margin) + '원</b></div>' +
-      '<div class="im-row"><span>마진율</span><b class="' + (b.marginPct >= (Store.cfg().minMarginPct || 12) ? 'ok-t' : 'warn-t') + '">' + pct(b.marginPct) + '</b></div>' +
+    return '<div class="im-row"><span>마진율</span><b class="' + (b.marginPct >= (Store.cfg().minMarginPct || 12) ? 'ok-t' : 'warn-t') + '">' + pct(b.marginPct) + '</b></div>' +
       '<div class="im-row"><span>목표 ' + (Store.cfg().targetMarginPct || 15) + '% 최소가</span><span>' + (min ? won(min) + '원' : '—') + '</span></div>' +
       '<div class="im-row"><span>판정</span><span class="tag ' + v.cls + '">' + esc(v.label) + '</span></div>' +
       (v.reason ? '<p class="im-reason">' + esc(v.reason) + '</p>' : '');
