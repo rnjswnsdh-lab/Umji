@@ -63,6 +63,8 @@
   .concl .n{font-variant-numeric:tabular-nums}
   .foot{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7}
   .warnbox{background:#fff6f5;border:1px solid #f3d3cf;border-radius:12px;padding:11px 14px;font-size:12px;color:#8a2f26;line-height:1.65;font-weight:600}
+  .cgood{color:#0a7d3f;font-weight:800}
+  .cbad{color:#b3261e;font-weight:700}
   @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:760px){
     .dec-table tbody tr{display:block;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 13px;background:#fff}
@@ -155,6 +157,23 @@
       <p class="sec-sub">선정 후보의 예상 마진 순</p>
     </div>
     <div id="rank-table"></div>
+  </section>
+
+  <section class="card" id="channel-card">
+    <div class="sec-head">
+      <h2>⑦ 채널별 확대 조사 — 산지·가락동·B2B·수입</h2>
+      <p class="sec-sub">2026-12-05 추가 조사 · 후보 26건 중 가격 확인 19건 · 현재 공급가(팡이·택배 포함) 대비 원/kg</p>
+    </div>
+    <div class="kpis" id="channel-kpis" style="margin-bottom:10px"></div>
+    <div id="channel-table"></div>
+    <p class="src-note" style="margin-top:10px">
+      <b>★</b> = 토·일·연휴에 주문 또는 출고가 되는 곳. <b>평일만</b>은 공급사 안내에 주말 휴무가 적힌 곳, <b>미확인</b>은 공개 자료에 요일 표기가 없는 곳입니다.
+      <b>등급</b> 칸이 '다름'인 행은 등급·규격이 달라 단가를 그대로 비교하면 안 됩니다(예: 로얄과 ↔ 대과).
+      <b>쿠팡 물류센터 입고</b>는 신선식품이 로켓그로스 등록 불가라 전 품목 해당 없음입니다.
+    </p>
+    <div class="warnbox" style="margin-top:10px">
+      <b>주말 대응</b> — 후보 19건 중 ★ 2곳(가락시장 토요일 경매 · 산지이음 주말 주문 수집), 평일만 확인 4곳(황금곳간·청송농협·제주감귤농협·부여 굿뜨래몰), 나머지 13건은 미확인입니다. 쿠팡은 주말 주문을 다음 첫 영업일 접수로 계산하므로, 월요일 공급처 마감(09:20~10:00)을 놓치면 화요일 출고로 밀립니다.
+    </div>
   </section>
 
   <section class="card">
@@ -323,6 +342,46 @@ fetch('./data/sourcing.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 }).catch(e=>{
   document.getElementById('view').insertAdjacentHTML('beforeend',
     '<p class="note" style="color:#b3261e">데이터를 불러오지 못했습니다: '+esc(e && e.message || e)+'</p>');
+});
+
+// ⑦ 채널별 확대 조사
+function renderChannel(d){
+  const rows = d.rows;
+  const priced = rows.filter(r=>r.per_kg!=null);
+  const yes = rows.filter(r=>r.weekend==='yes');
+  const no  = rows.filter(r=>r.weekend==='no');
+  document.getElementById('channel-kpis').innerHTML = `
+    <div class="kpi"><b>${rows.length}</b><span>후보(건)</span></div>
+    <div class="kpi"><b>${priced.length}</b><span>가격 확인</span></div>
+    <div class="kpi"><b>${rows.filter(r=>r.cheap10).length}</b><span>10% 이상 저렴</span></div>
+    <div class="kpi"><b>${yes.length}</b><span>★ 주말 대응</span></div>
+    <div class="kpi"><b>${no.length}</b><span>평일만</span></div>`;
+  const chs = [...new Set(rows.map(r=>r.ch))];
+  document.getElementById('channel-table').innerHTML = chs.map(ch=>{
+    const body = rows.filter(r=>r.ch===ch).map(r=>{
+      const pctTxt = r.diff_pct==null ? '미확인' : (r.diff_pct>0?'+':'')+(r.diff_pct*100).toFixed(1)+'%';
+      const cls = r.diff_pct==null ? '' : (r.diff_pct<=-0.10 ? 'cgood' : (r.diff_pct>0?'cbad':''));
+      const wk = r.weekend==='yes' ? '<b>★</b>' : (r.weekend==='no' ? '평일만' : '미확인');
+      return `<tr>
+        <td class="name" data-label="업체">${esc(r.sup)}<span class="opt">${esc(r.spec)}</span></td>
+        <td data-label="품목">${esc(r.item)}</td>
+        <td data-label="공급가">${r.price==null?'미확인':won(r.price)+'원'}<span class="sub">${r.per_kg==null?'':won(r.per_kg)+'원/kg'} · ${esc(r.ship||'')}</span></td>
+        <td data-label="현재 대비"><span class="${cls}">${pctTxt}</span><span class="sub">현재 ${r.base_per_kg==null?'–':won(r.base_per_kg)+'원/kg'}</span></td>
+        <td data-label="출고·마감">${esc(r.days)}<span class="sub">${esc(r.cutoff)}</span></td>
+        <td data-label="주말">${wk}</td>
+        <td data-label="연락">${esc(r.tel)}</td>
+      </tr>`;}).join('');
+    return `<p class="sec-sub" style="margin:14px 0 6px"><b>${esc(ch)}</b></p>
+      <table class="dec-table"><thead><tr>
+        <th>업체 · 규격</th><th>품목</th><th>공급가</th><th>현재 대비</th><th>출고·마감</th><th>주말</th><th>연락</th>
+      </tr></thead><tbody>${body}</tbody></table>`;
+  }).join('');
+}
+fetch('./data/channel-20261205.json?v=20261205',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  renderChannel(d);
+}).catch(e=>{
+  document.getElementById('channel-card').insertAdjacentHTML('beforeend',
+    '<p class="note" style="color:#b3261e">채널 조사 데이터를 불러오지 못했습니다: '+esc(e && e.message || e)+'</p>');
 });
 </script>
 </body>
