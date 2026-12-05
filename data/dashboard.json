@@ -2,10 +2,10 @@
   "meta": {
     "project": "엄지푸드 쿠팡윙 위탁판매",
     "subtitle": "수급처 6곳 단가 비교 → 판매가 확정 → 콘텐츠 → 쿠팡윙 등록 → 주문·발주까지 한 줄 파이프라인",
-    "updatedAt": "2026-12-01T06:55:00Z",
-    "updatedLabel": "2026-12-01 06:55 (KST)",
+    "updatedAt": "2026-12-05T05:20:00Z",
+    "updatedLabel": "2026-12-05 14:20 (KST)",
     "currentStage": 2,
-    "privacyNote": "이 페이지는 공개 주소로 열립니다. 수급처 원본 단가표 파일·계좌·연락처·판매자 계정은 저장소에 넣지 않았고, 수급처는 비식별로 표기했습니다. 위탁 공급단가는 화면·데이터에 싣지 않고 판매가와 마진율만 표시합니다(원가가 필요한 계산은 화면에서 직접 입력). 화면에서 입력한 값은 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.",
+    "privacyNote": "이 페이지는 공개 주소(github.io)로 열립니다. 준오님이 공급가를 직접 확인할 수 있도록 공급가와 공급처 이름을 그대로 표시합니다 — 위탁처 공급단가가 공개될 수 있으니 주소 공유에 주의하세요. 계좌번호·연락처·판매자 계정은 저장소에 넣지 않았습니다. 화면에서 입력한 값은 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.",
     "dataFile": "data/dashboard.json",
     "stateVersion": 2
   },
@@ -182,7 +182,7 @@
       {
         "name": "新 위탁단가_셀러용",
         "type": "sheet",
-        "supplier": "공급사 S (산지형)",
+        "supplier": "(주)산지이음 (新 위탁단가_셀러용)",
         "received": "2026-11-30",
         "analysis": "1,565개 상품행 파싱 · 발주·CS 규정·예약발송 캘린더 확보",
         "state": "parsed"
@@ -190,7 +190,7 @@
       {
         "name": "팡이유통 상품 리스트",
         "type": "sheet",
-        "supplier": "공급사 P (과일특화)",
+        "supplier": "팡이유통",
         "received": "2026-11-30",
         "analysis": "과일 1,081행 파싱 · 최저 원가 라인 다수 · 배송비 표기 없음(미확인)",
         "state": "parsed"
@@ -198,7 +198,7 @@
       {
         "name": "상품목록 (도매몰 전체 다운로드)",
         "type": "sheet",
-        "supplier": "공급사 W (도매몰형)",
+        "supplier": "월억도전",
         "received": "2026-12-01",
         "analysis": "42상품·303옵션 파싱 · 전 상품 무료배송 확인 · 감귤 대과·한라봉 최저 원가",
         "state": "parsed"
@@ -206,7 +206,7 @@
       {
         "name": "B2B 상품 단가 공급표/이미지",
         "type": "sheet",
-        "supplier": "공급사 G (과일그로브)",
+        "supplier": "그로브(과일그로브) B2B",
         "received": "2026-11-30",
         "analysis": "과일·농산물 단가 확인 · 배송비 조건(수산·축산 제외 무료) 확보",
         "state": "parsed"
@@ -214,7 +214,7 @@
       {
         "name": "직거래 카페 게시판(공개분)",
         "type": "board",
-        "supplier": "공급사 N (직거래 카페)",
+        "supplier": "농라",
         "received": "2026-12-01",
         "analysis": "공개 게시글 시세 5건만 확인 · 단가표 없음 · 로그인 미확보",
         "state": "check"
@@ -222,7 +222,7 @@
       {
         "name": "사업자 도매몰 공개 옵션가",
         "type": "web",
-        "supplier": "공급사 H (사업자 승인 도매몰)",
+        "supplier": "사업자 승인 도매몰 (업체명 미확인)",
         "received": "2026-12-01",
         "analysis": "절임배추 20kg·햇밤·감자 등 공개 옵션 2개 가격 확인 · 승인 시 전 옵션 열림",
         "state": "check"
@@ -230,7 +230,7 @@
       {
         "name": "공개 도매장터 가격표",
         "type": "web",
-        "supplier": "공급사 U (공개 도매장터)",
+        "supplier": "우리농산물도매장터",
         "received": "2026-12-01",
         "analysis": "가격 전면 공개 · 교차검증 기준 단가로 사용",
         "state": "parsed"
@@ -433,14 +433,14 @@
     },
     {
       "id": "P11",
-      "name": "가정용 부사사과 랜덤과 5kg",
+      "name": "부사사과 5kg 가정용 중소과 (22~35과)",
       "category": "과일",
       "supplierId": "SUP-P",
       "ship": 0,
       "feePct": 11.66,
       "csPct": 2,
-      "price": 12900,
-      "marginRate": 22.0,
+      "price": 13900,
+      "marginRate": 23.0,
       "rivalLow": 11800,
       "memo": "사과 가정용 최저 원가 라인. 쿠팡 가정용 5kg은 11,800원대까지 내려간다.",
       "priceStatus": "draft",
@@ -464,7 +464,9 @@
           "detail": false
         },
         "registeredAt": null
-      }
+      },
+      "wholesale": 8800,
+      "wholesaleSource": "팡이유통 과일 r341 '(특가) 부사사과 중소과 5kg 22-35과 내외' 8,800원 (2026-12-05 07:54 스냅샷)"
     },
     {
       "id": "P12",
@@ -544,7 +546,7 @@
       "ship": 0,
       "feePct": 11.66,
       "csPct": 2,
-      "price": 16900,
+      "price": 14900,
       "rivalLow": 13590,
       "priceStatus": "draft",
       "priceConfirmedAt": null,
@@ -569,7 +571,9 @@
         },
         "registeredAt": null
       },
-      "marginRate": 39.6
+      "marginRate": 30.0,
+      "wholesale": 8400,
+      "wholesaleSource": "팡이유통 과일 r146 '서귀포 타이벡감귤 5kg 로얄과(2S-M)' 8,400원 (2026-12-05 07:54 스냅샷)"
     },
     {
       "id": "P2",
@@ -579,7 +583,7 @@
       "ship": 0,
       "feePct": 11.66,
       "csPct": 2,
-      "price": 14900,
+      "price": 13900,
       "rivalLow": 12800,
       "priceStatus": "draft",
       "priceConfirmedAt": null,
@@ -604,7 +608,9 @@
         },
         "registeredAt": null
       },
-      "marginRate": 37.3
+      "marginRate": 30.2,
+      "wholesale": 7800,
+      "wholesaleSource": "팡이유통 과일 r159 '서귀포 노지감귤 5kg 로얄과(2S-M)' 7,800원 (2026-12-05 07:54 스냅샷)"
     },
     {
       "id": "P3",
@@ -649,7 +655,7 @@
       "ship": 0,
       "feePct": 11.66,
       "csPct": 2,
-      "price": 29900,
+      "price": 28900,
       "rivalLow": 26500,
       "priceStatus": "draft",
       "priceConfirmedAt": null,
@@ -674,17 +680,19 @@
         },
         "registeredAt": null
       },
-      "marginRate": 25.1
+      "marginRate": 21.3,
+      "wholesale": 18800,
+      "wholesaleSource": "팡이유통 과일 r411 '설향 딸기 1kg' 18,800원 (2026-12-05 07:54 스냅샷)"
     },
     {
       "id": "P5",
-      "name": "가정용/가성비 황금향 5kg",
+      "name": "가정용 황금향 5kg (노지·가정용)",
       "category": "만감류",
       "supplierId": "SUP-P",
       "ship": 0,
       "feePct": 11.66,
       "csPct": 2,
-      "price": 17900,
+      "price": 16900,
       "rivalLow": 16900,
       "priceStatus": "draft",
       "priceConfirmedAt": null,
@@ -709,7 +717,9 @@
         },
         "registeredAt": null
       },
-      "marginRate": 23.8
+      "marginRate": 20.1,
+      "wholesale": 11200,
+      "wholesaleSource": "팡이유통 과일 r136 '가정용 황금향 5kg' 11,200원 (2026-12-05 07:54 스냅샷)"
     },
     {
       "id": "P6",
@@ -885,12 +895,86 @@
         "registeredAt": null
       },
       "marginRate": 15.2
+    },
+    {
+      "id": "P13",
+      "name": "햇밤 2kg",
+      "category": "임산물",
+      "supplierId": "SUP-P",
+      "ship": 0,
+      "feePct": 11.66,
+      "csPct": 2,
+      "price": 16900,
+      "marginRate": 40.8,
+      "rivalLow": 9900,
+      "wholesale": 7700,
+      "wholesaleSource": "팡이유통 농산물 r319 '햇밤 2kg'(옵션 미표기·랜덤과) 7,700원 (2026-12-05 07:54 스냅샷)",
+      "priceStatus": "draft",
+      "priceConfirmedAt": null,
+      "memo": "12/3 재선정 후보. 12/5 현실가 16,900원(경쟁 최저 9,900원은 랜덤과·중과 혼재 라인). 공급가는 옵션 미표기(랜덤과) 7,700원 — 중과는 7,800원.",
+      "content": {
+        "status": "todo",
+        "note": "",
+        "updatedAt": null,
+        "thumbUrl": null,
+        "detailUrl": null
+      },
+      "listing": {
+        "status": "todo",
+        "category": "",
+        "shipping": "무료배송",
+        "checks": {
+          "category": false,
+          "price": false,
+          "shipping": false,
+          "thumb": false,
+          "detail": false
+        },
+        "registeredAt": null
+      }
+    },
+    {
+      "id": "P14",
+      "name": "하우스 한라봉 3kg 중과",
+      "category": "만감류",
+      "supplierId": "SUP-P",
+      "ship": 0,
+      "feePct": 11.66,
+      "csPct": 2,
+      "price": 27900,
+      "marginRate": 17.9,
+      "rivalLow": 23700,
+      "wholesale": 19100,
+      "wholesaleSource": "팡이유통 과일 r103 '하우스 한라봉 3kg 중과' 19,100원 (2026-12-05 07:54 스냅샷)",
+      "priceStatus": "draft",
+      "priceConfirmedAt": null,
+      "memo": "12/7 첫 출하 후순위. dec.html은 3kg 중과 기준(27,900원·17.9%) — 가정용 한라봉 2.5kg 중과는 20,600원 라인으로 별도.",
+      "content": {
+        "status": "todo",
+        "note": "",
+        "updatedAt": null,
+        "thumbUrl": null,
+        "detailUrl": null
+      },
+      "listing": {
+        "status": "todo",
+        "category": "",
+        "shipping": "무료배송",
+        "checks": {
+          "category": false,
+          "price": false,
+          "shipping": false,
+          "thumb": false,
+          "detail": false
+        },
+        "registeredAt": null
+      }
     }
   ],
   "suppliers": [
     {
       "id": "SUP-P",
-      "name": "공급사 P · 과일특화 위탁",
+      "name": "팡이유통 · 과일특화 위탁",
       "payMethod": "계좌이체",
       "bank": "",
       "accountNo": "",
@@ -900,7 +984,7 @@
     },
     {
       "id": "SUP-S",
-      "name": "공급사 S · 산지형 위탁",
+      "name": "(주)산지이음 · 산지형 위탁(新 위탁단가_셀러용)",
       "payMethod": "계좌이체",
       "bank": "",
       "accountNo": "",
@@ -910,7 +994,7 @@
     },
     {
       "id": "SUP-W",
-      "name": "공급사 W · 도매몰형(무료배송)",
+      "name": "월억도전 · 도매몰형(무료배송)",
       "payMethod": "예치금",
       "bank": "",
       "accountNo": "",
@@ -920,7 +1004,7 @@
     },
     {
       "id": "SUP-H",
-      "name": "공급사 H · 사업자 승인 도매몰",
+      "name": "사업자 승인 도매몰 · 업체명 미확인(절임배추·타이벡 라인)",
       "payMethod": "예치금",
       "bank": "",
       "accountNo": "",
@@ -930,7 +1014,7 @@
     },
     {
       "id": "SUP-N",
-      "name": "공급사 N · 직거래 카페(미확보)",
+      "name": "농라 · 직거래 카페(미확보)",
       "payMethod": "외부결제",
       "bank": "",
       "accountNo": "",
