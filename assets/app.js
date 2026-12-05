@@ -980,9 +980,7 @@
   function itemMarginHtml(it) {
     var b = Calc.breakdown(it, Store.cfg());
     var v = Calc.verdict(it, Store.cfg());
-    var min = Calc.minPriceFor(it, Store.cfg());
     return '<div class="im-row"><span>마진율</span><b class="' + (b.marginPct >= (Store.cfg().minMarginPct || 12) ? 'ok-t' : 'warn-t') + '">' + pct(b.marginPct) + '</b></div>' +
-      '<div class="im-row"><span>목표 ' + (Store.cfg().targetMarginPct || 15) + '% 최소가</span><span>' + (min ? won(min) + '원' : '—') + '</span></div>' +
       '<div class="im-row"><span>판정</span><span class="tag ' + v.cls + '">' + esc(v.label) + '</span></div>' +
       (v.reason ? '<p class="im-reason">' + esc(v.reason) + '</p>' : '');
   }
