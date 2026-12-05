@@ -294,7 +294,8 @@
       '<div class="table-wrap" id="p-table-wrap"' + (list.length ? '' : ' hidden') + '><table class="cand-table"><thead><tr>' +
         '<th scope="col">품목</th><th class="num" scope="col">공급가</th><th class="num" scope="col">배송비</th>' +
         '<th class="num" scope="col">판매가</th><th class="num" scope="col">마진율</th>' +
-        '<th class="num" scope="col">경쟁 최저가</th><th scope="col">경쟁력</th><th scope="col">판정</th><th scope="col">확정</th>' +
+        '<th class="num" scope="col">공급가 상한(10%)</th><th scope="col">상한 판정</th>' +
+        '<th class="num" scope="col">쿠팡 최저가</th><th scope="col">경쟁력</th><th scope="col">판정</th><th scope="col">확정</th>' +
       '</tr></thead><tbody id="p-body">' + pricingRows(list) + '</tbody></table></div>' +
       '<div class="empty" id="p-empty"' + (list.length ? ' hidden' : '') + '><b>조건에 맞는 품목이 없습니다</b>검색어나 필터를 지워 보세요.</div>' +
       '<p class="table-foot" id="p-summary">' + pricingSummary() + '</p>' +
@@ -370,7 +371,8 @@
   function pricingRows(list) {
     if (!list || !list.length) return '';
     return list.map(function (it) {
-      return '<tr data-row="' + esc(it.id) + '">' + rowCells(it) + '</tr>';
+      var mv = Calc.marketVerdict(it);
+      return '<tr data-row="' + esc(it.id) + '"' + (mv === 'C' ? ' class="row-off"' : '') + '>' + rowCells(it) + '</tr>';
     }).join('');
   }
 
@@ -392,10 +394,41 @@
         'placeholder="미확인" aria-label="' + esc(it.name) + ' 공급가">';
   }
 
+  /** 공급가 상한 칸 — 마진 10%를 지키는 최대 공급가와 초과액 */
+  function capCellHtml(it, cs) {
+    var gap = (cs.gap != null && cs.gap > 0)
+      ? '<span class="row-sub">상한 초과 +' + won(Math.round(cs.gap)) + '원</span>' : '';
+    return '<span id="m-' + esc(it.id) + '-capwrap">' +
+      '<span id="m-' + esc(it.id) + '-cap">' + (cs.cap10 != null ? won(cs.cap10) + '원' : '—') + '</span>' + gap + '</span>';
+  }
+
+  function capTagHtml(it, cs) {
+    var title = cs.status === 'unknown'
+      ? '공급가를 넣으면 상한 판정이 됩니다'
+      : '공급가 ' + won(cs.wholesale) + '원 / 상한 ' + won(cs.cap10) + '원 · 마진 ' + pct(cs.marginPct);
+    return '<span class="tag ' + Calc.capCls(cs.status) + '" id="m-' + esc(it.id) + '-capst" title="' + esc(title) + '">' +
+      esc(Calc.capLabel(cs.status)) + '</span>';
+  }
+
+  /** 쿠팡 실측 최저가 — coupangLow(2026-12-05 조사)가 있으면 그 값, 없으면 경쟁 최저가 */
+  function marketLow(it) {
+    return Number(it.coupangLow) > 0 ? Number(it.coupangLow) : Number(it.rivalLow) || 0;
+  }
+
+  function lowCellHtml(it) {
+    var mv = Calc.marketVerdict(it);
+    var m = Calc.marginAt(it, marketLow(it), Store.cfg());
+    var sub = (it.coupangLow && m.rate != null)
+      ? '<span class="row-sub">최저가 마진 ' + m.rate.toFixed(1) + '%</span>' : '';
+    return won(marketLow(it)) +
+      (mv ? ' <span class="tag ' + Calc.marketVerdictCls(mv) + '" title="' + esc(Calc.marketVerdictLabel(mv)) + '">' + esc(mv) + '</span>' : '') + sub;
+  }
+
   function rowCells(it) {
     var b = Calc.breakdown(it, Store.cfg());
     var comp = Calc.competitiveness(it);
     var v = Calc.verdict(it, Store.cfg());
+    var cs = Calc.capStatus(it, Store.cfg());
     var isC = it.priceStatus === 'confirmed';
     var has = Calc.hasWholesale(it);
     var minMarginPct = Store.cfg().minMarginPct || 12;
@@ -413,7 +446,9 @@
       '<td class="num mcell" data-label="마진율"><span class="' + pctCls + '" id="m-' + esc(it.id) + '-pct">' + pct(b.marginPct) + '</span>' +
         '<span class="row-sub" id="m-' + esc(it.id) + '-sub">' + marginSubHtml(it, b) + '</span>' +
         (!has ? '<span class="tag sample">공급가 미확인</span>' : '') + '</td>' +
-      '<td class="num" data-label="경쟁 최저가">' + won(it.rivalLow) + '</td>' +
+      '<td class="num" data-label="공급가 상한(10%)">' + capCellHtml(it, cs) + '</td>' +
+      '<td data-label="상한 판정">' + capTagHtml(it, cs) + '</td>' +
+      '<td class="num" data-label="쿠팡 최저가">' + lowCellHtml(it) + '</td>' +
       '<td data-label="경쟁력"><span class="tag ' + comp.cls + '" id="m-' + esc(it.id) + '-comp">' + esc(comp.label) + '</span></td>' +
       '<td data-label="판정"><span class="tag ' + v.cls + '" id="m-' + esc(it.id) + '-verdict" title="' + esc(v.reason || '') + '">' + esc(v.label) + '</span></td>' +
       '<td data-label="확정">' +
@@ -425,14 +460,19 @@
     var items = Store.get().items || [];
     var st = Store.stats();
     var cfg = Store.cfg();
-    var below = 0, unknown = 0;
+    var below = 0, unknown = 0, overCap = 0, stop = 0;
     items.forEach(function (i) {
       var b = Calc.breakdown(i, cfg);
+      var cs = Calc.capStatus(i, cfg);
       if (!b.costKnown) unknown++;
       else if (b.marginPct < (cfg.minMarginPct || 12)) below++;
+      if (cs.status === 'warn') overCap++;
+      if (cs.status === 'stop') stop++;
     });
     return '총 ' + items.length + '품목 · 확정 ' + st.confirmed + '건 · 평균 마진율 ' + pct(st.avgMarginPct) +
-      ' · 마진 기준 미달 ' + below + '건' + (unknown ? ' · 공급가 미확인 ' + unknown + '건' : '');
+      ' · 마진 기준 미달 ' + below + '건' + (unknown ? ' · 공급가 미확인 ' + unknown + '건' : '') +
+      ' · ' + (cfg.capMarginPct || 10) + '% 상한 초과 ' + (overCap + stop) + '건' +
+      (stop ? ' (판매 중단 ' + stop + '건)' : '');
   }
 
   /* ───────── 3. 콘텐츠 ───────── */
@@ -939,6 +979,7 @@
     var b = Calc.breakdown(it, Store.cfg());
     var comp = Calc.competitiveness(it);
     var v = Calc.verdict(it, Store.cfg());
+    var cs = Calc.capStatus(it, Store.cfg());
     var minMarginPct = Store.cfg().minMarginPct || 12;
     var set = function (suffix, html) {
       var n = document.getElementById('m-' + id + '-' + suffix);
@@ -949,6 +990,10 @@
     set('sub', '<span class="row-sub" id="m-' + id + '-sub">' + marginSubHtml(it, b) + '</span>');
     set('comp', '<span class="tag ' + comp.cls + '" id="m-' + id + '-comp">' + esc(comp.label) + '</span>');
     set('verdict', '<span class="tag ' + v.cls + '" id="m-' + id + '-verdict" title="' + esc(v.reason || '') + '">' + esc(v.label) + '</span>');
+    var capNode = document.getElementById('m-' + id + '-capwrap');
+    if (capNode) capNode.outerHTML = capCellHtml(it, cs);
+    var capTag = document.getElementById('m-' + id + '-capst');
+    if (capTag) capTag.outerHTML = capTagHtml(it, cs);
     var sum = $('#p-summary');
     if (sum) sum.textContent = pricingSummary();
   }
@@ -1038,12 +1083,16 @@
     var cfg = Store.cfg();
     var b = Calc.breakdown(it, cfg);
     var v = Calc.verdict(it, cfg);
+    var cs = Calc.capStatus(it, cfg);
     var min = Calc.minPriceFor(it, cfg);
     return '<div class="im-row"><span>공급가</span><b>' + (Calc.hasWholesale(it) ? won(it.wholesale) + '원' : '미확인') + '</b></div>' +
       '<div class="im-row"><span>마진액</span><b>' + (b.costKnown ? won(b.margin) + '원' : '—') + '</b></div>' +
       '<div class="im-row"><span>목표 ' + (cfg.targetMarginPct || 15) + '% 최소 판매가</span><b>' + (min ? won(min) + '원' : '—') + '</b></div>' +
+      '<div class="im-row"><span>공급가 상한(' + (cs.capPct || (cfg.capMarginPct || 10)) + '%)</span><b>' + (cs.cap10 != null ? won(cs.cap10) + '원' : '—') + '</b></div>' +
+      '<div class="im-row"><span>상한 판정</span><span class="tag ' + Calc.capCls(cs.status) + '">' + esc(Calc.capLabel(cs.status)) + '</span></div>' +
       '<div class="im-row"><span>마진율</span><b class="' + (b.costKnown && b.marginPct >= (cfg.minMarginPct || 12) ? 'ok-t' : 'warn-t') + '">' + pct(b.marginPct) + '</b></div>' +
       '<div class="im-row"><span>판정</span><span class="tag ' + v.cls + '">' + esc(v.label) + '</span></div>' +
+      (cs.gap != null && cs.gap > 0 ? '<p class="im-reason">공급가가 ' + (cs.capPct || 10) + '% 상한을 ' + won(Math.round(cs.gap)) + '원 넘었습니다.</p>' : '') +
       (v.reason ? '<p class="im-reason">' + esc(v.reason) + '</p>' : '') +
       (!Calc.hasWholesale(it) && Calc.hasRate(it) ? '<p class="im-reason">공급가가 없어 기준 판매가의 마진율(' + esc(it.marginRate) + '%)로 원가를 역산했습니다. 공급가를 넣으면 그 값으로 계산합니다.</p>' : '');
   }

@@ -2,8 +2,8 @@
   "meta": {
     "project": "엄지푸드 쿠팡윙 위탁판매",
     "subtitle": "수급처 6곳 단가 비교 → 판매가 확정 → 콘텐츠 → 쿠팡윙 등록 → 주문·발주까지 한 줄 파이프라인",
-    "updatedAt": "2026-12-05T05:20:00Z",
-    "updatedLabel": "2026-12-05 14:20 (KST)",
+    "updatedAt": "2026-12-05T06:25:00Z",
+    "updatedLabel": "2026-12-05 15:25 (KST)",
     "currentStage": 2,
     "privacyNote": "이 페이지는 공개 주소(github.io)로 열립니다. 준오님이 공급가를 직접 확인할 수 있도록 공급가와 공급처 이름을 그대로 표시합니다 — 위탁처 공급단가가 공개될 수 있으니 주소 공유에 주의하세요. 계좌번호·연락처·판매자 계정은 저장소에 넣지 않았습니다. 화면에서 입력한 값은 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.",
     "dataFile": "data/dashboard.json",
@@ -14,7 +14,9 @@
     "ship": 0,
     "csPct": 2,
     "minMarginPct": 12,
-    "targetMarginPct": 15
+    "targetMarginPct": 15,
+    "capMarginPct": 10,
+    "stopMarginPct": 5
   },
   "stages": [
     {
@@ -466,7 +468,22 @@
         "registeredAt": null
       },
       "wholesale": 8800,
-      "wholesaleSource": "팡이유통 과일 r341 '(특가) 부사사과 중소과 5kg 22-35과 내외' 8,800원 (2026-12-05 07:54 스냅샷)"
+      "wholesaleSource": "팡이유통 과일 r341 '(특가) 부사사과 중소과 5kg 22-35과 내외' 8,800원 (2026-12-05 07:54 스냅샷)",
+      "coupangLow": 10900,
+      "marginAtLow": 611,
+      "marginRateAtLow": 5.6,
+      "minPrice10": 11530,
+      "top5": [
+        10900,
+        11900,
+        11900,
+        11900,
+        13400
+      ],
+      "verdict": "B",
+      "exposureNote": "최저 10,900원이 1위(리뷰 20) — 싼 가격이 이미 1위",
+      "costCap10": 10610,
+      "capStatus": "ok"
     },
     {
       "id": "P12",
@@ -573,7 +590,22 @@
       },
       "marginRate": 30.0,
       "wholesale": 8400,
-      "wholesaleSource": "팡이유통 과일 r146 '서귀포 타이벡감귤 5kg 로얄과(2S-M)' 8,400원 (2026-12-05 07:54 스냅샷)"
+      "wholesaleSource": "팡이유통 과일 r146 '서귀포 타이벡감귤 5kg 로얄과(2S-M)' 8,400원 (2026-12-05 07:54 스냅샷)",
+      "coupangLow": 7900,
+      "marginAtLow": -1579,
+      "marginRateAtLow": -20.0,
+      "minPrice10": 11000,
+      "top5": [
+        7900,
+        9200,
+        9300,
+        11900,
+        12800
+      ],
+      "verdict": "B",
+      "exposureNote": "최저 7,900원이 7위(리뷰 없음) — 싼데 노출 낮음, 마케팅 여지",
+      "costCap10": 11370,
+      "capStatus": "ok"
     },
     {
       "id": "P2",
@@ -610,7 +642,22 @@
       },
       "marginRate": 30.2,
       "wholesale": 7800,
-      "wholesaleSource": "팡이유통 과일 r159 '서귀포 노지감귤 5kg 로얄과(2S-M)' 7,800원 (2026-12-05 07:54 스냅샷)"
+      "wholesaleSource": "팡이유통 과일 r159 '서귀포 노지감귤 5kg 로얄과(2S-M)' 7,800원 (2026-12-05 07:54 스냅샷)",
+      "coupangLow": 8820,
+      "marginAtLow": -185,
+      "marginRateAtLow": -2.1,
+      "minPrice10": 10220,
+      "top5": [
+        8820,
+        9500,
+        9900,
+        10000,
+        10700
+      ],
+      "verdict": "C",
+      "exposureNote": "최저 8,820원이 10위(리뷰 38) — 싼데 노출 낮음",
+      "costCap10": 10610,
+      "capStatus": "ok"
     },
     {
       "id": "P3",
@@ -682,7 +729,22 @@
       },
       "marginRate": 21.3,
       "wholesale": 18800,
-      "wholesaleSource": "팡이유통 과일 r411 '설향 딸기 1kg' 18,800원 (2026-12-05 07:54 스냅샷)"
+      "wholesaleSource": "팡이유통 과일 r411 '설향 딸기 1kg' 18,800원 (2026-12-05 07:54 스냅샷)",
+      "coupangLow": 24900,
+      "marginAtLow": 2699,
+      "marginRateAtLow": 10.8,
+      "minPrice10": 24630,
+      "top5": [
+        24900,
+        25500,
+        25600,
+        25900,
+        29800
+      ],
+      "verdict": "A",
+      "exposureNote": "최저 24,900원이 1위(리뷰 680) — 싼 가격이 이미 1위, 노출 여지 적음",
+      "costCap10": 22060,
+      "capStatus": "ok"
     },
     {
       "id": "P5",
@@ -719,7 +781,22 @@
       },
       "marginRate": 20.1,
       "wholesale": 11200,
-      "wholesaleSource": "팡이유통 과일 r136 '가정용 황금향 5kg' 11,200원 (2026-12-05 07:54 스냅샷)"
+      "wholesaleSource": "팡이유통 과일 r136 '가정용 황금향 5kg' 11,200원 (2026-12-05 07:54 스냅샷)",
+      "coupangLow": 14900,
+      "marginAtLow": 1665,
+      "marginRateAtLow": 11.2,
+      "minPrice10": 14670,
+      "top5": [
+        14900,
+        14900,
+        16740,
+        18300,
+        18900
+      ],
+      "verdict": "A",
+      "exposureNote": "최저 14,900원이 4·7위(리뷰 없음) — 싼데 1위는 아님",
+      "costCap10": 12900,
+      "capStatus": "ok"
     },
     {
       "id": "P6",
@@ -909,6 +986,21 @@
       "rivalLow": 9900,
       "wholesale": 7700,
       "wholesaleSource": "팡이유통 농산물 r319 '햇밤 2kg'(옵션 미표기·랜덤과) 7,700원 (2026-12-05 07:54 스냅샷)",
+      "coupangLow": 9900,
+      "marginAtLow": 848,
+      "marginRateAtLow": 8.6,
+      "minPrice10": 10090,
+      "top5": [
+        9900,
+        12510,
+        12700,
+        12800,
+        12900
+      ],
+      "verdict": "B",
+      "exposureNote": "최저 9,900원이 1위(리뷰 27) — 예외(싼데 1위)",
+      "costCap10": 12900,
+      "capStatus": "ok",
       "priceStatus": "draft",
       "priceConfirmedAt": null,
       "memo": "12/3 재선정 후보. 12/5 현실가 16,900원(경쟁 최저 9,900원은 랜덤과·중과 혼재 라인). 공급가는 옵션 미표기(랜덤과) 7,700원 — 중과는 7,800원.",
@@ -946,6 +1038,21 @@
       "rivalLow": 23700,
       "wholesale": 19100,
       "wholesaleSource": "팡이유통 과일 r103 '하우스 한라봉 3kg 중과' 19,100원 (2026-12-05 07:54 스냅샷)",
+      "coupangLow": 23700,
+      "marginAtLow": 1363,
+      "marginRateAtLow": 5.7,
+      "minPrice10": 25020,
+      "top5": [
+        23700,
+        24500,
+        24900,
+        24900,
+        25900
+      ],
+      "verdict": "B",
+      "exposureNote": "최저 23,700원이 4위(리뷰 0), 3kg 상품 전부 리뷰 0 — 시장 자체가 신규",
+      "costCap10": 21290,
+      "capStatus": "ok",
       "priceStatus": "draft",
       "priceConfirmedAt": null,
       "memo": "12/7 첫 출하 후순위. dec.html은 3kg 중과 기준(27,900원·17.9%) — 가정용 한라봉 2.5kg 중과는 20,600원 라인으로 별도.",
@@ -1063,6 +1170,12 @@
     }
   ],
   "logs": [
+    {
+      "at": "2026-12-05 15:25",
+      "title": "12월 품목 판정을 쿠팡 최저가 기준으로 전환 (A/B/C) · 공급가 상한(10%) 추가",
+      "type": "build",
+      "detail": "준오님 지시로 판정 기준을 우리 권장가가 아니라 쿠팡 최저가로 바꿨습니다. 마진 = 판매가×0.8634 − 공급가(수수료 11.66% + CS 2%), 10% 확보 최소가 = 공급가÷0.7634. A 최저가 대응 가능(딸기 10.8%·황금향 11.2%), B 10% 확보가로 상위 5위(햇밤·타이벡·부사사과·한라봉), C 제외(노지감귤). 품목·마진 표에 공급가 상한(10%)·상한 판정·쿠팡 최저가/최저가 마진을 넣고, 제외 품목은 행을 흐리게 했습니다."
+    },
     {
       "at": "2026-12-05 14:20",
       "title": "공급가를 원가로 연결 · 품목·마진 표에 공급가·마진액 표시",

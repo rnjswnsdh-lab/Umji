@@ -102,10 +102,83 @@
       return roundWon(Math.round(cost / denom));
     },
 
-    /** 경쟁 최저가 대비 위치 */
+    /** 판매가 계수 — 판매가에서 수수료·CS를 뺀 비율(1 − 11.66% − 2% = 0.8634) */
+    convOf: function (item, cfg) {
+      return 1 - (feePctOf(item, cfg) + csPctOf(item, cfg)) / 100;
+    },
+
+    /** 공급가 상한 — 고정 판매가에서 목표 마진율(targetPct, 기본 10%)을 지키는 최대 공급가.
+     *  판매가 × 0.7634 (목표 10%) 와 같은 식이고, 10원 단위로 내립니다. */
+    capFor: function (item, cfg, targetPct) {
+      var price = num(item.price);
+      if (price <= 0) return null;
+      var target = targetPct != null ? num(targetPct) : num(cfg && cfg.capMarginPct, 10);
+      var head = price * (Calc.convOf(item, cfg) - target / 100);
+      if (head <= 0) return null;
+      return Math.floor(head / 10) * 10;
+    },
+
+    /** 10% 확보 최소가 — 공급가 ÷ 0.7634 (10원 단위 반올림). 공급가가 오르면 이 값도 올라갑니다. */
+    minPrice10: function (item, cfg) {
+      if (!hasWholesale(item)) return null;
+      var denom = Calc.convOf(item, cfg) - num(cfg && cfg.capMarginPct, 10) / 100;
+      if (denom <= 0.01) return null;
+      return roundWon(num(item.wholesale) / denom);
+    },
+
+    /** 지정한 판매가에서의 마진액·마진율 (판매가×계수 − 공급가) */
+    marginAt: function (item, price, cfg) {
+      var p = num(price);
+      if (!hasWholesale(item) || p <= 0) return { margin: null, rate: null };
+      var m = p * Calc.convOf(item, cfg) - num(item.wholesale);
+      return { margin: m, rate: (m / p) * 100 };
+    },
+
+    /** 공급가 상한 판정 — 정상(마진 10% 이상) / 조건부(10% 미만~5% 이상) / 판매 중단(5% 미만)
+     *  마진식과 같은 계수를 쓰므로 상한 초과 = 그 마진율 미달입니다. */
+    capStatus: function (item, cfg) {
+      var capPct = num(cfg && cfg.capMarginPct, 10);
+      var stopPct = num(cfg && cfg.stopMarginPct, 5);
+      var b = Calc.breakdown(item, cfg);
+      var w = hasWholesale(item) ? num(item.wholesale) : null;
+      var cap10 = Calc.capFor(item, cfg, capPct);
+      var cap5 = Calc.capFor(item, cfg, stopPct);
+      var res = {
+        status: 'unknown', cap10: cap10, cap5: cap5, capPct: capPct, stopPct: stopPct,
+        wholesale: w, price: b.price, marginPct: b.marginPct, gap: null, minPrice10: Calc.minPrice10(item, cfg)
+      };
+      if (w == null || !(b.price > 0) || cap10 == null) return res;
+      res.gap = w - cap10;
+      if (w <= cap10) res.status = 'ok';
+      else if (cap5 != null && w <= cap5) res.status = 'warn';
+      else res.status = 'stop';
+      return res;
+    },
+
+    /** 상한 판정 표기 */
+    capLabel: function (st) {
+      return st === 'ok' ? '정상' : st === 'warn' ? '조건부' : st === 'stop' ? '판매 중단' : '공급가 미확인';
+    },
+    capCls: function (st) {
+      return st === 'ok' ? 'up' : st === 'warn' ? '' : st === 'stop' ? 'down' : 'sample';
+    },
+
+    /** 시장 판정(A/B/C) — data/dashboard.json의 verdict. A 최저가 대응 · B 10% 확보가로 상위 5위 · C 제외 */
+    marketVerdict: function (item) {
+      var v = item && item.verdict;
+      return v === 'A' || v === 'B' || v === 'C' ? v : null;
+    },
+    marketVerdictLabel: function (v) {
+      return v === 'A' ? 'A · 최저가 대응' : v === 'B' ? 'B · 10%가로 상위 5위' : v === 'C' ? 'C · 제외' : '—';
+    },
+    marketVerdictCls: function (v) {
+      return v === 'A' ? 'up' : v === 'B' ? '' : v === 'C' ? 'down' : 'sample';
+    },
+
+    /** 경쟁 최저가 대비 위치 — 쿠팡 실측 최저가(coupangLow)가 있으면 그 값으로 */
     competitiveness: function (item) {
       var price = num(item.price);
-      var rival = num(item.rivalLow);
+      var rival = num(item.coupangLow) > 0 ? num(item.coupangLow) : num(item.rivalLow);
       if (!rival || !price) return { label: '—', cls: '', ratio: null, diff: null };
       var ratio = price / rival;
       var diff = price - rival;
