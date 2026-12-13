@@ -2,31 +2,168 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>12월 품목 판정 — 대시보드 한 장으로 이동</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>엄지푸드 12~2월 품목 — 2상품·경쟁가</title>
+<meta name="description" content="엄지푸드 12월~2월 판매 세트 — 설향딸기·하우스 한라봉 2상품의 판매가·쿠팡 경쟁가·마진율·등록 상태와 제외 품목 사유. 기준 2026-12-13." />
 <meta name="robots" content="noindex, nofollow" />
-<meta http-equiv="refresh" content="0; url=./index.html#items" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍯</text></svg>" />
-<style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f5f7;color:#171a1f;
-       font-family:"Noto Sans KR",-apple-system,"Malgun Gothic",system-ui,sans-serif;line-height:1.7;padding:24px}
-  .box{max-width:520px;background:#fff;border:1px solid #e7e9ee;border-radius:16px;padding:24px 26px;
-       box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12)}
-  .marker{font-size:26px}
-  h1{font-size:17px;margin:8px 0 6px;letter-spacing:-.02em}
-  p{font-size:13px;color:#454b55;margin:0}
-  a.btn{display:inline-block;margin-top:14px;background:#e05a24;color:#fff;font-size:13px;font-weight:700;
-        padding:9px 15px;border-radius:10px;text-decoration:none}
-</style>
+<link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
-  <div class="box">
-    <div class="marker" aria-hidden="true">🍯</div>
-    <h1>12월 품목 판정은 대시보드 한 장으로 합쳤습니다</h1>
-    <p>품목표가 세 벌(21·8·7개)로 갈라져 있던 것을 <b>8품목·기준 한 가지(쿠팡 최저가)</b>로 통일했습니다.
-       이 주소는 <b>대시보드 ① 12월 품목 판정</b>으로 바로 넘어갑니다.</p>
-    <a class="btn" href="./index.html#items">대시보드 ① 품목 판정으로 가기 →</a>
+<a class="skip" href="#set">본문으로 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" aria-hidden="true">🍯</span>
+      <span class="brand-txt"><strong>엄지푸드</strong><span>신선과일 위탁판매 · 운영 엄지푸드(박상정)</span></span>
+    </a>
+    <div class="topbar-right"><span class="badge-date">기준 2026-12-13 (일)</span></div>
   </div>
-  <script>location.replace('./index.html#items');</script>
+  <nav class="nav" aria-label="페이지">
+    <a href="./index.html">홈</a>
+    <a href="./dec.html" aria-current="page">품목</a>
+    <a href="./sourcing.html">공급처</a>
+    <a href="./supply-research.html">채널 조사</a>
+    <a href="./plan.html">실행 계획</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="card hero">
+    <p class="eyebrow">12월 ~ 2월 · 판매 세트</p>
+    <h1>세트는 <b>2상품</b> — 설향딸기 · 하우스 한라봉 3kg</h1>
+    <p class="lede">
+      둘 다 쿠팡윙에 등록은 끝났고 <b>판매중지</b> 상태입니다. 나머지 후보는 등급·출하 시기·역마진 사유로 세트에서 뺐고,
+      왜 뺐는지를 아래 표에 한 줄씩 남겼습니다.
+    </p>
+  </section>
+
+  <section class="card" id="set">
+    <div class="sec-head">
+      <div>
+        <h2><span class="n">1</span>등록·판매 대상 2상품</h2>
+        <p class="sec-sub">판매가 = 쿠팡윙 현재 등록가 · 경쟁가 = 12-05~12-06 쿠팡 비로그인 실측</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>품목·규격</th>
+            <th>판매가</th>
+            <th>쿠팡 최저가</th>
+            <th>마진율</th>
+            <th>등록 상태</th>
+            <th>CS·배송 조건</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">설향딸기 (上)<span class="sub">750g 1팩 · 1kg · 에어셀 포장</span></td>
+            <td class="num" data-label="판매가">750g 19,500원<span class="sub">1kg 24,900원</span></td>
+            <td class="num" data-label="쿠팡 최저가">750g 19,500원<span class="sub">1kg 24,900원 · 중위 25,900원</span></td>
+            <td class="num" data-label="마진율">750g 14.0%<span class="sub">1kg 10.8%</span></td>
+            <td data-label="등록 상태"><span class="pill off">판매중지</span><span class="sub">상품 <code>16496571336</code><br />750g·1kg 옵션 2개</span></td>
+            <td class="stack" data-label="CS·배송 조건">팡이유통 — 24시간 접수, <b>특가·가정용 라인 CS 불가</b><br />당일 출고 원칙(날씨 영향 시 익일) · 발주 마감 10:00</td>
+          </tr>
+          <tr>
+            <td class="name">하우스 한라봉 3kg<span class="sub">가정용 혼합과 · 중과</span></td>
+            <td class="num" data-label="판매가">21,880원</td>
+            <td class="num" data-label="쿠팡 최저가">21,940원<span class="sub">최저가에 맞춘 가격</span></td>
+            <td class="num" data-label="마진율">10.01%</td>
+            <td data-label="등록 상태"><span class="pill off">판매중지</span><span class="sub">상품 <code>16497029092</code></span></td>
+            <td class="stack" data-label="CS·배송 조건">월억도전 — 무료배송 · 자체물류 출고<br />출고까지 1~3일 · 발주 마감 10:00 · <b>주말 출고 미확인</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="t-foot">
+      마진율은 12-05 수급 단가 기준으로 계산한 값입니다(수수료 11.66% · CS 2% 반영). 공급단가·원가는 이 페이지에 싣지 않습니다.
+      판매 개시 전 최저가를 한 번 더 확인해야 합니다 — 등록 뒤 최저가가 내려간 상품이 이미 있습니다(부사사과 12-05 10,900원 → 8,890원).
+    </p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <div>
+        <h2><span class="n">2</span>제외 품목 — 사유 한 줄</h2>
+        <p class="sec-sub">후보 8품목 중 세트에 남은 2개를 뺀 6개</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>품목·규격</th><th>쿠팡 최저가</th><th>사유</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">부사사과 5kg 가정용 중소과</td>
+            <td class="num" data-label="쿠팡 최저가">8,890원</td>
+            <td data-label="사유"><span class="pill off">보류</span> 쿠팡 최저가가 내려가 최저가 대응 시 역마진 — 원가 이하</td>
+          </tr>
+          <tr>
+            <td class="name">가정용 황금향 5kg</td>
+            <td class="num" data-label="쿠팡 최저가">14,900원</td>
+            <td data-label="사유"><span class="pill wait">제외</span> 1월 초 출하 종료 — 3개월 세트에 넣을 수 없음</td>
+          </tr>
+          <tr>
+            <td class="name">국내산 햇밤 2kg</td>
+            <td class="num" data-label="쿠팡 최저가">9,900원</td>
+            <td data-label="사유"><span class="pill wait">제외</span> 최저가 대응 시 8.6%로 10% 미달 · 12월 수요 급감</td>
+          </tr>
+          <tr>
+            <td class="name">서귀포 노지감귤 5kg 로얄과</td>
+            <td class="num" data-label="쿠팡 최저가">8,820원</td>
+            <td data-label="사유"><span class="pill wait">제외</span> 최저가 8,820원에서 역마진 −2.1% — 가격으로 진입 불가</td>
+          </tr>
+          <tr>
+            <td class="name">서귀포 타이벡감귤 5kg 로얄과</td>
+            <td class="num" data-label="쿠팡 최저가">7,900원</td>
+            <td data-label="사유"><span class="pill wait">제외</span> 최저가 7,900원 대응 시 역마진 −20.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="t-foot">부사사과는 2027년 설날이 2월 7일이라 1월 설 대목도 아닙니다. 황금향·햇밤·감귤은 1월 단가가 다시 확인되면 재검토합니다.</p>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <div>
+        <h2><span class="n">3</span>판정 기준</h2>
+        <p class="sec-sub">가격을 올릴지 내릴지 판단하는 같은 잣대</p>
+      </div>
+    </div>
+    <ul class="checklist">
+      <li>• <b>마진</b> = 판매가 × 0.8634 − 공급가(택배 포함). 0.8634는 쿠팡 수수료 11.66%와 CS 2%를 뺀 값입니다.</li>
+      <li>• <b>마진율</b> = 마진 ÷ 판매가. <b>10% 이상</b>이면 최저가에 그대로 붙여도 되는 라인(A)입니다.</li>
+      <li>• 최저가 대응이 10%에 못 미치면 10%가를 계산해 상위 5위 안에 드는지 봅니다(B). 그것도 아니면 제외(C).</li>
+      <li>• 신선식품은 쿠팡 로켓그로스가 불가해 공급처 택배 출고일로만 채웁니다. 그래서 <b>출고 요일과 마감 시각</b>이 가격만큼 중요합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <div>
+        <h2><span class="n">4</span>산지·표기</h2>
+        <p class="sec-sub">확인된 것만 적습니다</p>
+      </div>
+    </div>
+    <ul class="checklist">
+      <li>• 딸기 — 팡이유통 단가표 SKU 라인 기준. <b>산지 표기는 단가표에 없어 미확인</b>입니다(상세페이지에 넣기 전 확인 필요).</li>
+      <li>• 한라봉 — 월억도전 가정용 혼합과(제주). 무료배송·자체물류 출고.</li>
+      <li>• 부사사과(제외) — 등록 시 산지 표기를 '경북 안동·경북 일대'로 해도 되는지 확인이 남아 있었습니다.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <b>엄지푸드</b> · 운영 엄지푸드(박상정) · 기준 2026-12-13 (일)<br />
+  이 주소는 공개 페이지입니다. 공급단가·원가·마진 원화·계좌·연락처는 싣지 않습니다.
+</footer>
 </body>
 </html>
