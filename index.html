@@ -2,343 +2,200 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>엄지푸드 12월 품목 한 장 — 판정·공급처·파이프라인</title>
-<meta name="description" content="엄지푸드 쿠팡윙 위탁판매 — 12월 품목 8개 판정(A 3/B 4/C 1)·공급처 19곳·진행 파이프라인을 한 장에. 기준은 쿠팡 최저가(2026-12-05)." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>엄지푸드 대시보드 — 지금 상태·할 일</title>
+<meta name="description" content="엄지푸드 신선과일 위탁판매 현황 — 쿠팡윙·스마트스토어 판매 상태, 12-14 정산금, 12~2월 2상품 세트, 공급처 파이프라인. 기준 2026-12-13." />
 <meta name="robots" content="noindex, nofollow" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=20261205n" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍯</text></svg>" />
-<style>
-  /* 이 페이지에서만 쓰는 표·뱃지 — 품목표는 이 한 벌뿐입니다 */
-  .wrap{display:block}
-  .wrap>section+section{margin-top:16px}
-  .hero-card{background:linear-gradient(180deg,#fffaf7,#fff);border-color:#f6d8c6}
-  .hero-top{display:flex;gap:20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
-  .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--brand-dark);margin:0 0 6px}
-  .hero-card h1{font-size:23px;font-weight:800;letter-spacing:-.02em;margin:0}
-  .hero-card h1 b{color:var(--brand)}
-  .lede{font-size:12.5px;color:var(--ink2);line-height:1.7;margin:8px 0 0;max-width:640px}
-  .verdict-kpis{display:flex;gap:8px}
-  .vk{min-width:92px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafbfc}
-  .vk b{display:block;font-size:24px;line-height:1.1;letter-spacing:-.03em}
-  .vk span{font-size:10.5px;font-weight:700;color:var(--muted)}
-  .vk.a b{color:var(--ok)} .vk.b b{color:var(--warn)} .vk.c b{color:var(--danger)}
-  .flow-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 0;padding:0;list-style:none}
-  .flow-kpis li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-  .flow-kpis b{display:block;font-size:15px;letter-spacing:-.02em}
-  .flow-kpis span{font-size:10.5px;font-weight:700;color:var(--muted)}
-  .flow-kpis li.wait b{color:var(--brand)}
-  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
-  .sec-head h2{font-size:18px;font-weight:800;letter-spacing:-.02em}
-  .sec-head h2 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--brand);color:#fff;font-size:12px;margin-right:7px;vertical-align:2px}
-  .sec-sub{font-size:12px;color:var(--muted);font-weight:700;margin:3px 0 0}
-
-  .uni-table{width:100%;border-collapse:collapse;font-size:12.5px}
-  .uni-table th{font-size:11.5px;font-weight:800;color:var(--ink2);text-align:left;background:#f7f8fa;border-bottom:1px solid var(--line);padding:9px 9px;line-height:1.3;vertical-align:bottom}
-  .uni-table th .th-sub{font-weight:700;color:var(--muted);font-size:10.5px}
-  .uni-table td{border-bottom:1px solid var(--line);padding:11px 9px;vertical-align:top;line-height:1.5;font-variant-numeric:tabular-nums;word-break:keep-all}
-  .uni-table td.name{font-weight:800}
-  .uni-table .opt{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
-  .uni-table .sub{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
-  .uni-table .memo{display:block;font-size:11px;font-weight:500;color:var(--ink2);margin-top:5px;line-height:1.55}
-  .uni-table .price{font-weight:800}
-  .uni-table .sub-only{font-weight:800;color:var(--ink2)}
-  .uni-table .t5{font-size:11px;color:var(--ink2)}
-  .uni-table .memo-cell{font-size:11.5px;color:var(--ink2)}
-  .uni-table tr.v-C td{background:#fbfbfc;color:var(--muted)}
-  .uni-table tr.v-C td.name{color:var(--ink2)}
-  .m-hi{color:var(--ok);font-weight:800}
-  .m-mid{color:var(--warn);font-weight:800}
-  .m-low{color:var(--danger);font-weight:800}
-  .v-tag{display:inline-block;font-size:11px;font-weight:800;padding:4px 9px;border-radius:7px;white-space:nowrap}
-  .v-tag.a{background:var(--ok-soft);color:var(--ok)}
-  .v-tag.b{background:var(--warn-soft);color:var(--warn)}
-  .v-tag.c{background:#fdeaea;color:var(--danger)}
-
-  .day-summary{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-  .day-total{font-size:11.5px;font-weight:700;color:var(--muted)}
-  .day-tag{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:6px;white-space:nowrap}
-  .day-tag.wd{background:var(--wait-soft);color:var(--wait)}
-  .day-tag.part{background:var(--warn-soft);color:var(--warn)}
-  .day-tag.we{background:var(--ok-soft);color:var(--ok)}
-  .day-tag.unk{background:#f1f2f5;color:var(--muted)}
-  .src-note{font-size:11.5px;color:var(--muted);font-weight:600;margin:8px 0 12px;line-height:1.6}
-  .switch-box{margin-top:14px;background:#fffaf7;border:1px solid #f6d8c6;border-radius:12px;padding:12px 14px}
-  .switch-h{font-size:12.5px;font-weight:800;margin:0 0 6px}
-  .switch-box ul{margin:0;padding-left:18px;font-size:12px;color:var(--ink2);line-height:1.8}
-
-  .node{display:inline-block;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:6px;white-space:nowrap}
-  .node.done{background:var(--ok-soft);color:var(--ok)}
-  .node.progress{background:var(--warn-soft);color:var(--warn)}
-  .node.wait{background:var(--brand-soft);color:var(--brand-dark)}
-  .node.todo{background:var(--wait-soft);color:var(--wait)}
-  .node.hold{background:#f1f2f5;color:var(--muted)}
-  .node-link{display:inline-block;margin-top:5px;margin-right:6px;font-size:11px;font-weight:800;color:var(--brand-dark);text-decoration:underline}
-  .pipe-table td{font-size:12px}
-
-  .criteria{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
-  .criteria summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--ink2)}
-  .criteria ul{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--ink2);line-height:1.8}
-
-  .cmp-tag{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:5px;margin-left:2px;vertical-align:1px}
-  .cmp-tag.diff{background:#fdecec;color:#b3261e}
-  .cmp-tag.same{background:var(--ok-soft);color:var(--ok)}
-  .ch-head{margin:22px 0 8px;padding-top:16px;border-top:1px dashed var(--line)}
-  .ch-head h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
-  .ch-table .ch-row td{background:#f7f8fa;font-size:12px;color:var(--ink2);padding:7px 9px}
-  .ch-table .ch-row td .day-total{margin-left:6px}
-  @media(max-width:900px){
-    .ch-table .ch-row td{display:block;text-align:left}
-    .ch-table .ch-row td::before{content:none}
-  }
-  .page-nav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 2px}
-  .page-nav a{font-size:12px;font-weight:700;color:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:#fff}
-  .page-nav a:hover{border-color:var(--brand);color:var(--brand)}
-
-  /* ⑤ 계정 현황 */
-  #channels{scroll-margin-top:72px}
-  .ch-group+.ch-group{margin-top:22px}
-  .ch-group h3{font-size:14.5px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;display:flex;align-items:center;gap:7px}
-  .ch-group h3 .cnt{font-size:10.5px;font-weight:800;color:var(--brand-dark);background:var(--brand-soft);border-radius:99px;padding:2px 8px}
-  .ch-link{display:inline-block;font-size:11.5px;font-weight:800;color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
-  .ch-link:hover{color:var(--brand)}
-  .ch-table td{font-size:12.5px}
-  @media(max-width:900px){
-    .ch-link{white-space:normal}
-    .ch-group+.ch-group{margin-top:18px}
-    #channels .uni-table td{flex-wrap:wrap;overflow-wrap:anywhere}
-    #channels .uni-table td.name{word-break:keep-all}
-    #channels .uni-table td.memo-cell{display:block;text-align:left;padding-top:7px}
-    #channels .uni-table td.memo-cell::before{display:block;text-align:left;margin-bottom:2px}
-    #channels .uni-table td.memo-cell .sub{text-align:left}
-  }
-  @media(max-width:480px){
-    /* 헤더 제목이 버튼과 겹치지 않게 — 로고·버튼만 남깁니다 */
-    .brand-txt{display:none}
-  }
-
-  .ops-tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin:-6px 0 14px}
-  .ops-tabs .tab{position:static;border:0;border-bottom:2px solid transparent;background:none;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
-  .ops-tabs .tab.is-on{color:var(--brand);border-bottom-color:var(--brand)}
-
-  @media(max-width:900px){
-    .flow-kpis{grid-template-columns:repeat(2,1fr)}
-    .uni-table thead{display:none}
-    .uni-table tbody tr{display:block;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 13px;background:#fff}
-    .uni-table td{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border:0;padding:5px 0;text-align:right}
-    .uni-table td::before{content:attr(data-label);color:var(--muted);font-size:11px;font-weight:700;flex:0 0 auto;text-align:left}
-    .uni-table td.name{display:block;text-align:left;font-size:14px;padding:8px 0 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
-    .uni-table td.name::before{display:none}
-    .uni-table .opt,.uni-table .sub,.uni-table .memo{display:block;text-align:left}
-    .uni-table .sub,.uni-table .memo{margin-left:0}
-    .pipe-table td{display:block;text-align:left}
-    .pipe-table td::before{display:block;margin-bottom:3px}
-    .node-link{white-space:normal;word-break:break-all}
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
-<a class="skip" href="#items">본문으로 바로가기</a>
+<a class="skip" href="#now">본문으로 바로가기</a>
 
 <header class="topbar">
   <div class="topbar-in">
-    <div class="brand">
+    <a class="brand" href="./index.html">
       <span class="brand-mark" aria-hidden="true">🍯</span>
-      <div class="brand-txt">
-        <strong>엄지푸드 12월 품목 한 장</strong>
-        <span id="brand-sub">판정 · 공급처 · 파이프라인 — 데이터는 data/items.json 하나</span>
-      </div>
-    </div>
-    <div class="topbar-right">
-      <span class="saved" id="saved" title="운영 탭의 입력값만 이 브라우저에 저장됩니다">운영 탭 저장 확인 중…</span>
-      <div class="hd-actions">
-        <a class="btn ghost sm" href="./plan.html">12·1월 계획</a>
-        <button class="btn ghost sm" id="btn-export" type="button">내보내기</button>
-        <button class="btn ghost sm" id="btn-import" type="button">불러오기</button>
-        <button class="btn ghost sm icon" id="btn-reset" type="button" title="운영 탭을 기준 상태로 되돌리기" aria-label="운영 탭을 기준 상태로 되돌리기">↺</button>
-      </div>
-    </div>
+      <span class="brand-txt"><strong>엄지푸드</strong><span>신선과일 위탁판매 · 운영 엄지푸드(박상정)</span></span>
+    </a>
+    <div class="topbar-right"><span class="badge-date">기준 2026-12-13 (일)</span></div>
   </div>
+  <nav class="nav" aria-label="페이지">
+    <a href="./index.html" aria-current="page">홈</a>
+    <a href="./dec.html">품목</a>
+    <a href="./sourcing.html">공급처</a>
+    <a href="./supply-research.html">채널 조사</a>
+    <a href="./plan.html">실행 계획</a>
+  </nav>
 </header>
 
-<main id="view" class="wrap">
+<main class="wrap">
 
-  <nav class="page-nav" aria-label="페이지 안 이동">
-    <a href="#items">① 12월 품목 판정</a>
-    <a href="#suppliers">② 공급처 비교</a>
-    <a href="#pipeline">③ 진행 파이프라인</a>
-    <a href="#ops">④ 운영(단계·발주·승인)</a>
-    <a href="#channels">⑤ 판매처·공급처 계정</a>
-    <a href="./supply-research.html">⑥ 공급처 확대 조사</a>
-    <span class="day-total" id="updated" style="margin-left:auto;align-self:center"></span>
-  </nav>
-
-  <div id="hero"></div>
-
-  <section class="card" id="items">
-    <div class="sec-head">
-      <div>
-        <h2><span class="n">1</span>12월 품목 판정 — 단일 표</h2>
-        <p class="sec-sub">품목 8개 · 같은 기준(쿠팡 최저가) 하나. 공급가는 팡이유통 12/5 단가표(택배 포함), 한라봉은 월억도전(택배 포함).</p>
-      </div>
-      <span class="day-total" id="count-badge"></span>
+  <section class="card hero">
+    <p class="eyebrow">지금 상태 · 2026-12-13</p>
+    <h1>판매 게시 <b>0건</b> — 다음 결정은 <b>판매 개시</b>입니다</h1>
+    <p class="lede">
+      쿠팡윙에 등록해 둔 2상품(설향딸기·하우스 한라봉 3kg)은 <b>둘 다 판매중지</b>이고,
+      네이버 스마트스토어는 12-08 가입 승인만 난 상태로 <b>게시한 상품이 없습니다</b>.
+      이번 주에 마감이 있는 일은 12-14(월) 스마트스토어 정산금 출금 신청 하나입니다.
+    </p>
+    <div class="hero-meta">
+      <span class="pill off">쿠팡윙 2상품 판매중지</span>
+      <span class="pill ok">스마트스토어 가입 승인 · 운영중</span>
+      <span class="pill brand">12~2월 세트 2상품</span>
+      <span class="pill ok">지금 발주 가능한 공급처 4곳</span>
     </div>
-    <div id="items-body"><p class="src-note">불러오는 중…</p></div>
   </section>
 
-  <section class="card" id="suppliers">
-    <div class="sec-head">
-      <div>
-        <h2><span class="n">2</span>공급처 비교 — 출고 가능 요일 포함</h2>
-        <p class="sec-sub">조사한 19곳 전부. 단가·조건이 확인된 것만 값이 있고, 출고 요일은 확인된 곳만 적었습니다.</p>
-      </div>
-    </div>
-    <div id="suppliers-body"><p class="src-note">불러오는 중…</p></div>
+  <section class="card urgent" aria-labelledby="settle-h">
+    <span class="tag-now">12-14(월)</span>
+    <h2 id="settle-h">스마트스토어 정산금 — 비즈월렛에서 출금 신청</h2>
+    <p>
+      12-10 09:11 정산중지 안내가 왔고 <b>2026-12-11 자로 정산중지가 해제</b>됐습니다(정산 재개는 종료일 +1영업일).
+      중지 기간에 쌓인 미정산 금액 전액이 <b>비즈월렛으로 정산되고 12-14(월) 입금 예정</b>입니다.
+      입금을 확인한 뒤 <b>출금을 신청해야</b> 계좌로 받습니다 — 출금 신청일 +1영업일에 입금됩니다.
+    </p>
+    <span class="path">스마트스토어센터 &gt; 정산관리 &gt; 비즈월렛 관리 &gt; 출금 신청</span>
   </section>
 
-  <section class="card" id="pipeline">
+  <section class="card" id="now">
     <div class="sec-head">
       <div>
-        <h2><span class="n">3</span>진행 파이프라인 — 품목마다 한 줄</h2>
-        <p class="sec-sub">품목 확정 → 썸네일·상세페이지 → 쿠팡윙 등록 → 공급처 발주·결제 → 판매중</p>
+        <h2><span class="n">1</span>지금 상태</h2>
+        <p class="sec-sub">판매 채널 2곳 · 등록 상품 2건(모두 판매중지) · 세트 2상품 · 공급처 21곳 중 지금 발주 가능 4곳</p>
       </div>
     </div>
-    <div id="pipeline-body"><p class="src-note">불러오는 중…</p></div>
+
+    <div class="grid-2">
+      <div class="tile">
+        <h3>네이버 스마트스토어 <span class="pill ok">가입 승인 · 운영중</span></h3>
+        <p class="sub">엄지푸드 신선과일 · smartstore.naver.com/eomjifood</p>
+        <ul>
+          <li>2026-12-08 <b>가입 승인 완료</b> + 네이버 가격비교 입점 통보</li>
+          <li><b>게시 상품 0건</b> — 승인만 난 상태</li>
+          <li>정산중지 <b>12-11 해제</b> → 미정산 금액 <b>12-14(월) 비즈월렛 입금 예정</b>, 출금 신청 필요</li>
+        </ul>
+        <a class="go" href="https://smartstore.naver.com/eomjifood" target="_blank" rel="noopener noreferrer">스토어 열기 ↗</a>
+      </div>
+
+      <div class="tile">
+        <h3>쿠팡윙 <span class="pill off">2상품 모두 판매중지</span></h3>
+        <p class="sub">판매자 권준오, 엄지푸드 · wing.coupang.com</p>
+        <ul>
+          <li>설향딸기 <code>16496571336</code> — (상)750g 19,500원 / 1kg 24,900원 · <b>판매중지</b></li>
+          <li>하우스 한라봉 3kg <code>16497029092</code> — 21,880원 · 마진 10.01% · <b>판매중지</b></li>
+          <li>소비자상담 번호 반영 완료 · 자동가격조정 OFF</li>
+        </ul>
+      </div>
+
+      <div class="tile">
+        <h3>12월~2월 세트 <span class="pill brand">2상품</span></h3>
+        <p class="sub">딸기 · 한라봉 — 나머지는 사유를 붙여 제외</p>
+        <ul>
+          <li><b>설향딸기</b> (상)750g · 1kg — 12~2월</li>
+          <li><b>하우스 한라봉 3kg</b> — 12~1월</li>
+          <li>제외: 부사사과(역마진) · 황금향 5kg(1월 초 출하 종료) · 햇밤 · 노지감귤(세트 제외)</li>
+        </ul>
+        <a class="go" href="./dec.html">품목·경쟁가 보기 →</a>
+      </div>
+
+      <div class="tile">
+        <h3>공급처 <span class="pill ok">발주 가능 4곳</span></h3>
+        <p class="sub">조사 19곳 + 신규 계정 2곳 = 21곳</p>
+        <ul>
+          <li><b>팡이유통</b> — 주 공급처 · 택배비 포함 문의 답장 없음(조건 미확인)</li>
+          <li><b>월억도전</b> — 한라봉 3kg 발주 기준</li>
+          <li><b>행운프레시 · 휘프레시</b> — 승인·즉시이용</li>
+          <li><b>황금곳간</b> — 가입 신청 · <b>승인 대기</b></li>
+        </ul>
+        <a class="go" href="./sourcing.html">공급처 파이프라인 →</a>
+      </div>
+    </div>
   </section>
 
-  <section class="card" id="ops">
+  <section class="card">
     <div class="sec-head">
       <div>
-        <h2><span class="n">4</span>운영 — 단계 · 발주 · 승인</h2>
-        <p class="sec-sub">프로젝트 단계와 승인 대기·발주 기록입니다. 품목·공급가는 위 ①·② 한 벌만 고칩니다.</p>
+        <h2><span class="n">2</span>다음 결정 — 최우선</h2>
+        <p class="sec-sub">지금은 등록만 끝나 있고 판매가 시작되지 않은 상태입니다</p>
       </div>
     </div>
-    <div class="ops-tabs" id="tabs" role="tablist" aria-label="운영 탭">
-      <button role="tab" class="tab is-on" data-tab="overview" aria-selected="true">개요</button>
-      <button role="tab" class="tab" data-tab="content" aria-selected="false">콘텐츠</button>
-      <button role="tab" class="tab" data-tab="listing" aria-selected="false">쿠팡윙 등록</button>
-      <button role="tab" class="tab" data-tab="orders" aria-selected="false">발주·결제<span class="tab-badge" id="tab-badge" hidden>0</span></button>
-      <button role="tab" class="tab" data-tab="ledger" aria-selected="false">발주 기록</button>
-    </div>
-    <div id="ops-view" aria-live="polite" class="ops-body" style="display:grid;gap:14px"></div>
+    <ul class="list">
+      <li><span class="when">1순위</span><span><b>판매 개시 여부·시점</b> — 쿠팡윙 두 상품이 모두 판매중지입니다. 딸기·한라봉 중 어느 것부터, 언제 열지 정해야 합니다.</span></li>
+      <li><span class="when">2순위</span><span><b>스마트스토어 게시 시작</b> — 가입 승인은 났고 게시 상품이 0건입니다. 쿠팡윙 상품을 그대로 옮길지, 가격을 달리할지.</span></li>
+      <li><span class="when">3순위</span><span><b>1월 추가 라인</b> — 레드향·천혜향·사과 1월 단가를 확인한 뒤 세트에 넣을지 결정합니다.</span></li>
+    </ul>
   </section>
 
-  <section class="card" id="channels">
+  <section class="card">
     <div class="sec-head">
       <div>
-        <h2><span class="n">5</span>판매처·공급처 계정 현황</h2>
-        <p class="sec-sub">엄지푸드(사업자 409-47-64773 · 통신판매업 2026-서울용산-0969) 명의로 가입한 계정입니다. 비밀번호·정산계좌는 이 페이지에 넣지 않았습니다.</p>
-        <p class="sec-sub" style="font-weight:700">판매 채널 2곳 · 도매 공급처 5곳 · 2026-12-06 08:10 KST 기준</p>
+        <h2><span class="n">3</span>오늘·이번 주 할 일</h2>
+        <p class="sec-sub">위에서부터 마감이 가까운 순서</p>
       </div>
     </div>
+    <ul class="list">
+      <li><span class="when">12-14 (월)</span><span><b>정산금 입금 확인 → 비즈월렛 출금 신청</b> — 신청하면 +1영업일 뒤 계좌 입금.</span></li>
+      <li><span class="when">이번 주</span><span><b>판매 개시 결정</b> — 두 상품 모두 판매중지 상태로 등록만 되어 있습니다.</span></li>
+      <li><span class="when">개시 전</span><span><b>딸기 상세페이지 '등록 전 시안' 문구 정리</b> — 29,900원으로 적힌 등록 전 문구가 남아 있습니다.</span></li>
+      <li><span class="when">확인 중</span><span><b>팡이유통 택배비 포함 문의 답장</b> — 보낸 메일(<code>1a247e23cbb95625</code>)에 아직 답장이 없습니다. 제주·도서산간·합배송 예외도 같은 답변에서 확인됩니다.</span></li>
+      <li><span class="when">확인 중</span><span><b>황금곳간 승인 알림</b> — 승인 문자가 오면 단가를 확인해 비교표에 반영합니다.</span></li>
+    </ul>
+  </section>
 
-    <div class="ch-group">
-      <h3>판매 채널 <span class="cnt">2</span></h3>
-      <table class="uni-table ch-table">
+  <section class="card">
+    <div class="sec-head">
+      <div>
+        <h2><span class="n">4</span>12월~2월 세트 — 2상품</h2>
+        <p class="sec-sub">판매가는 쿠팡윙 등록가 · 마진율은 12-05 수급 단가 기준</p>
+      </div>
+      <a class="go" href="./dec.html">전체 표·경쟁가 →</a>
+    </div>
+    <div class="table-wrap">
+      <table>
         <thead>
-          <tr><th>채널</th><th>계정</th><th>상태</th><th>지금 상태·확인된 것</th><th>바로가기</th></tr>
+          <tr><th>품목</th><th>규격·판매가</th><th>마진율</th><th>상태</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td class="name" data-label="채널">쿠팡윙<span class="sub">wing.coupang.com · 판매자 권준오, 엄지푸드</span></td>
-            <td data-label="계정"><code>wnsdh98</code></td>
-            <td data-label="상태"><span class="node done">가입 완료</span></td>
-            <td class="memo-cell" data-label="확인된 것">설향딸기 <span class="t5">16496571336</span> (상)750g 19,500원·1kg 24,900원 <b>판매중지</b> · 한라봉 3kg <span class="t5">16497029092</span> 21,880원 <b>판매중지</b>(승인 뒤 전환 완료)<span class="sub">소비자상담 번호 010-7298-4316 반영·검수 완료(12-06) · 판매중: 사과배 선물세트 · 햇감자 / 임시저장: 태추단감</span></td>
-            <td data-label="바로가기"><a class="ch-link" href="https://wing.coupang.com" target="_blank" rel="noopener noreferrer">판매자센터 ↗</a></td>
+            <td class="name">설향딸기<span class="sub">쿠팡 16496571336</span></td>
+            <td data-label="규격·판매가">(상)750g 19,500원<span class="sub">1kg 24,900원</span></td>
+            <td data-label="마진율" class="num">14.0% · 10.8%</td>
+            <td data-label="상태"><span class="pill off">판매중지</span></td>
           </tr>
           <tr>
-            <td class="name" data-label="채널">네이버 스마트스토어<span class="sub">엄지푸드 신선과일 · smartstore.naver.com/eomjifood</span></td>
-            <td data-label="계정"><code>rnjswnsdh@gmail.com</code></td>
-            <td data-label="상태"><span class="node progress">심사중 · 서류 2/2건 제출 완료</span></td>
-            <td class="memo-cell" data-label="확인된 것">사업자 409-47-64773 · 통신판매업 2026-서울용산-0969 · 정산계좌 하나은행 인증 통과(통장사본 면제) · 대표자 휴대전화 인증(인감증명서 면제) · 사업자등록증 사본 + 홈택스 사업자등록증명원 <b>2/2건 제출 완료</b><span class="sub">사업자등록증명원 1940-728-6822-912 (2026-12-06 용산세무서 발급 · 주민번호 마스킹) 업로드 완료 / 3영업일 이내(12-09 전후) 심사 결과 메일·SMS 통보 / 심사 중에도 상품 등록 가능, 승인 후 노출</span></td>
-            <td data-label="바로가기"><a class="ch-link" href="https://smartstore.naver.com/eomjifood" target="_blank" rel="noopener noreferrer">스토어 ↗</a><a class="ch-link" href="https://sell.smartstore.naver.com" target="_blank" rel="noopener noreferrer">판매자센터 ↗</a></td>
+            <td class="name">하우스 한라봉 3kg<span class="sub">쿠팡 16497029092</span></td>
+            <td data-label="규격·판매가">가정용 혼합과 21,880원</td>
+            <td data-label="마진율" class="num">10.01%</td>
+            <td data-label="상태"><span class="pill off">판매중지</span></td>
           </tr>
         </tbody>
       </table>
     </div>
-
-    <div class="ch-group">
-      <h3>도매 공급처 <span class="cnt">5</span></h3>
-      <table class="uni-table ch-table">
-        <thead>
-          <tr><th>공급처</th><th>계정</th><th>상태</th><th>지금 상태·확인된 것</th><th>바로가기</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="name" data-label="공급처">월억도전<span class="sub">walldob2b.com</span></td>
-            <td data-label="계정"><code>djawlfood</code></td>
-            <td data-label="상태"><span class="node done">가입 완료</span></td>
-            <td class="memo-cell" data-label="확인된 것">한라봉 3kg 가정용 혼합과 <b>16,700원</b> 확인<span class="sub">무료배송 · 자체물류 출고</span></td>
-            <td data-label="바로가기"><a class="ch-link" href="https://walldob2b.com" target="_blank" rel="noopener noreferrer">열기 ↗</a></td>
-          </tr>
-          <tr>
-            <td class="name" data-label="공급처">마루채움<span class="sub">maruchaeum.adminplus.co.kr</span></td>
-            <td data-label="계정"><code>djawlfood</code></td>
-            <td data-label="상태"><span class="node done">가입 완료</span></td>
-            <td class="memo-cell" data-label="확인된 것">계정 보유 — 단가는 로그인 후 열람</td>
-            <td data-label="바로가기"><a class="ch-link" href="https://maruchaeum.adminplus.co.kr" target="_blank" rel="noopener noreferrer">열기 ↗</a></td>
-          </tr>
-          <tr>
-            <td class="name" data-label="공급처">행운프레시<span class="sub">luckyfresh.co.kr</span></td>
-            <td data-label="계정"><code>umji2026</code></td>
-            <td data-label="상태"><span class="node done">가입 · 자동승인 완료</span></td>
-            <td class="memo-cell" data-label="확인된 것">사업자 인증 후 자동승인 — <b>즉시 이용</b>, 공급가 열람 가능<span class="sub">설향딸기 13,500원~ · 타이벡감귤 6,400원~ · 예치금 0원</span></td>
-            <td data-label="바로가기"><a class="ch-link" href="https://luckyfresh.co.kr" target="_blank" rel="noopener noreferrer">열기 ↗</a></td>
-          </tr>
-          <tr>
-            <td class="name" data-label="공급처">휘프레시<span class="sub">shop.baljuora.com/hwifresh50</span></td>
-            <td data-label="계정"><code>umji2026</code></td>
-            <td data-label="상태"><span class="node done">이용신청 완료 · 즉시 이용</span></td>
-            <td class="memo-cell" data-label="확인된 것">이용신청 완료 — 승인 대기 없이 상품·주문·정산 메뉴 열림</td>
-            <td data-label="바로가기"><a class="ch-link" href="https://shop.baljuora.com/hwifresh50" target="_blank" rel="noopener noreferrer">열기 ↗</a></td>
-          </tr>
-          <tr>
-            <td class="name" data-label="공급처">황금곳간<span class="sub">goldgotgan.com</span></td>
-            <td data-label="계정"><code>umji2026</code></td>
-            <td data-label="상태"><span class="node progress">가입 신청 접수 · 승인 대기</span></td>
-            <td class="memo-cell" data-label="확인된 것">관리자 승인(문자 통보) 뒤 로그인·발주 · 예치금 무통장 선입금</td>
-            <td data-label="바로가기"><a class="ch-link" href="https://goldgotgan.com" target="_blank" rel="noopener noreferrer">열기 ↗</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="switch-box">
-      <p class="switch-h">계정 쪽 남은 일</p>
-      <ul>
-        <li><b>쿠팡윙</b> — 두 상품 모두 판매중지. 소비자상담 번호 010-7298-4316 반영·검수 완료(12-06). 남은 것은 판매 개시 전 가격 재확인과 팡이 배송 예외.</li>
-        <li><b>네이버</b> — 서류 2/2건 제출 완료, <b>심사 결과 대기(12-09 전후)</b>. 결과는 메일·SMS로 오고, 승인 전에도 상품 등록은 되지만 노출은 승인 후.</li>
-        <li><b>황금곳간</b> — 관리자 승인(문자) 뒤 예치금 충전하고 단가 확인.</li>
-        <li><b>팡이유통</b> — 공급가는 택배비 포함 확인(단가표 2행). 제주·도서산간·합배송·수산 예외는 문의 메일 답장을 매시간 감시 중, 12/7(월) 10:00까지 답장이 없으면 전화로 확인 예약.</li>
-        <li><b>행운프레시·휘프레시</b> — 확보한 단가를 품목표에 반영할지 결정.</li>
-      </ul>
-    </div>
-
-    <p class="src-note" style="margin:12px 0 0">상태는 2026-12-06 08:10 KST 기준입니다. 계정 아이디까지만 적고 비밀번호·계좌번호는 넣지 않았습니다. 전화번호는 쿠팡 고시에 넣은 공개용 소비자상담 번호(010-7298-4316)만 표기했습니다.</p>
+    <p class="t-foot">마진율은 12-05 수급 단가와 판매가로 계산한 값입니다. 공급단가·원가는 이 페이지에 싣지 않습니다.</p>
   </section>
 
-  <p class="foot">
-    기준 <span id="foot-updated">2026-12-06</span> · 이 페이지는 공개 주소(github.io)로 열립니다. 공급가는 화면에 그대로 표시되니 주소 공유에 주의하세요.<br />
-    쿠팡윙 등록·공급처 결제는 준오님이 합니다. 이 페이지는 상태만 표시합니다.
-  </p>
+  <section class="card">
+    <div class="sec-head">
+      <div>
+        <h2><span class="n">5</span>페이지 바로가기</h2>
+        <p class="sec-sub">같은 사실을 한 벌로 — 페이지마다 상태 값이 다르지 않습니다</p>
+      </div>
+    </div>
+    <div class="links">
+      <a href="./dec.html"><b>품목</b><span>12~2월 2상품·경쟁가·제외 사유</span></a>
+      <a href="./sourcing.html"><b>공급처</b><span>21곳 파이프라인 단계·확인일</span></a>
+      <a href="./supply-research.html"><b>채널 조사</b><span>후보 26건 결론·주말 대응</span></a>
+      <a href="./plan.html"><b>실행 계획</b><span>12~2월 절차·주차 계획</span></a>
+    </div>
+  </section>
+
 </main>
 
-<div class="modal" id="modal" hidden>
-  <div class="modal-back" data-close="1"></div>
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal-box"></div>
-</div>
-
-<div class="toast" id="toast" hidden></div>
-<input type="file" id="import-file" accept="application/json,.json" hidden />
-<noscript><p style="padding:24px;font-family:sans-serif">이 화면은 자바스크립트가 필요합니다.</p></noscript>
-
-<script src="assets/api.js?v=20261205n"></script>
-<script src="assets/calc.js?v=20261205n"></script>
-<script src="assets/store.js?v=20261205n"></script>
-<script src="assets/umji.js?v=20261205n"></script>
-<script src="assets/app.js?v=20261205n"></script>
+<footer class="foot">
+  <b>엄지푸드</b> · 운영 엄지푸드(박상정) · 기준 2026-12-13 (일)<br />
+  이 주소는 공개 페이지입니다. 공급단가·원가·마진 원화·계좌·연락처는 싣지 않습니다.
+</footer>
 </body>
 </html>
